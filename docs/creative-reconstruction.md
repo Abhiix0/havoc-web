@@ -37,3 +37,7 @@ Reviewed Chromium screenshots from a 1440 × 900 desktop and a 390 × 844 mobile
 ## V03 problem manifesto
 
 The Glacier section uses three statements and leaves the contradiction to the typography and skeptical pose. The second anchor gives the existing controller a reversible route. Its vertical arc is limited by viewport width and the outline stays the same as the hero. Scroll down through the section boundary and reverse direction halfway through to inspect how the position is derived from scroll rather than queued animation.
+
+## V04 verification workspace
+
+The five views share one boundary-test example. The passing execution, surviving comparison mutant and the expected boundary result refer to the same behavior. The tablist uses one keyboard entry point, arrow keys and Home/End. Panels are associated with their tabs and hidden when inactive. The detective uses the shared SVG with a separate lens group. To review, move through the tabs by arrow key and tab into the selected panel.

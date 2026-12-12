@@ -1,4 +1,4 @@
-﻿import { expect, test } from '@playwright/test'
+import { expect, test } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 
 test('homepage renders its major sections', async ({ page }) => {
@@ -6,7 +6,7 @@ test('homepage renders its major sections', async ({ page }) => {
 
   await expect(page.getByRole('heading', { name: /your code works/i })).toBeVisible()
   await expect(page.getByRole('heading', { name: /tests pass/i })).toBeVisible()
-  await expect(page.getByRole('heading', { name: /explore havoc/i })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /investigate/i })).toBeVisible()
   await expect(page.getByRole('heading', { name: /your agent writes/i })).toBeVisible()
   await expect(page.getByRole('heading', { name: /get havoc/i })).toBeVisible()
 })
@@ -94,3 +94,20 @@ test('homepage has no serious or critical accessibility violations', async ({ pa
   expect(violations).toEqual([])
 })
 
+
+
+test('verification views support click and roving keyboard focus', async ({ page }) => {
+  await page.goto('/#workspace')
+  const view = (name: string) => page.getByRole('tab', { name, exact: true })
+  await expect(view('Analysis')).toHaveAttribute('aria-selected', 'true')
+  await view('Mutation').click()
+  await expect(page.getByRole('tabpanel')).toContainText('Inclusive comparison')
+  await view('Mutation').press('ArrowRight')
+  await expect(view('Findings')).toBeFocused()
+  await expect(page.getByRole('tabpanel')).toContainText('Boundary condition untested')
+  await view('Findings').press('End')
+  await expect(view('Evidence')).toHaveAttribute('aria-selected', 'true')
+  await expect(page.getByRole('tabpanel')).toContainText('Mutated outcome')
+  await view('Evidence').press('Home')
+  await expect(view('Analysis')).toBeFocused()
+})

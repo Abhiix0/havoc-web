@@ -28,6 +28,10 @@
   gap: clamp(1.25rem, 3vw, 2.5rem);
 }
 
+.navigation__menu {
+  display: none;
+}
+
 .navigation__links a {
   color: var(--text-primary);
   font-size: 0.875rem;
@@ -60,11 +64,42 @@
   .navigation__inner {
     width: calc(100% - (2 * var(--space-3)));
     min-height: 4.25rem;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 1fr auto auto;
+  }
+
+  .navigation__menu {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.42rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-small);
+    color: var(--text-primary);
+    background: transparent;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    text-transform: uppercase;
+  }
+
+  .navigation__menu span {
+    width: 0.75rem;
+    height: 1px;
+    background: currentColor;
   }
 
   .navigation__links {
+    position: absolute;
+    top: 4.25rem;
+    right: var(--space-3);
     display: none;
+    min-width: 10.5rem;
+    border: 1px solid var(--border-strong);
+    background: var(--ghost-carbon);
+    padding: 0.75rem;
+  }
+
+  .navigation__links--open {
+    display: grid;
   }
 
   .navigation__download {

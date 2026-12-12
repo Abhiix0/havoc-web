@@ -1,8 +1,11 @@
 import { product } from '../../config/product'
+import { useState } from 'react'
 import { Wordmark } from '../ui/Wordmark'
 import './Navigation.css'
 
 export function Navigation() {
+  const [menuOpen, setMenuOpen] = useState(false)
+
   return (
     <header className="navigation">
       <nav className="navigation__inner" aria-label="Primary navigation">
@@ -10,7 +13,22 @@ export function Navigation() {
           <Wordmark compact />
         </a>
 
-        <div className="navigation__links">
+        <button
+          className="navigation__menu"
+          type="button"
+          aria-expanded={menuOpen}
+          aria-controls="primary-menu"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <span aria-hidden="true" />
+          <span aria-hidden="true" />
+          Menu
+        </button>
+
+        <div
+          className={`navigation__links${menuOpen ? ' navigation__links--open' : ''}`}
+          id="primary-menu"
+        >
           <a href="#problem">Problem</a>
           <a href="#workspace">Workspace</a>
           <a href="#mcp">MCP</a>

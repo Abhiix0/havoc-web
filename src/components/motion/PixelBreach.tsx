@@ -16,35 +16,57 @@ type Cell = {
   driftY: number
 }
 
+function readSessionFlag() {
+  try {
+    return sessionStorage.getItem(SESSION_KEY) === 'true'
+  } catch {
+    return false
+  }
+}
+
+function writeSessionFlag() {
+  try {
+    sessionStorage.setItem(SESSION_KEY, 'true')
+  } catch {
+    // Storage is optional; the animation can still complete.
+  }
+}
+
 export function PixelBreach({ onComplete }: PixelBreachProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
     let frame = 0
     let disposed = false
+    let completed = false
+
+    const complete = () => {
+      if (completed) return
+      completed = true
+      writeSessionFlag()
+      onComplete()
+    }
 
     try {
-      if (sessionStorage.getItem(SESSION_KEY) === 'true') {
-        onComplete()
+      if (readSessionFlag()) {
+        complete()
         return
       }
 
-      sessionStorage.setItem(SESSION_KEY, 'true')
-
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        onComplete()
+        complete()
         return
       }
 
       const canvas = canvasRef.current
       if (!canvas) {
-        onComplete()
+        complete()
         return
       }
 
       const context = canvas.getContext('2d')
       if (!context) {
-        onComplete()
+        complete()
         return
       }
 
@@ -95,14 +117,14 @@ export function PixelBreach({ onComplete }: PixelBreachProps) {
 
         const elapsed = now - start
         context.clearRect(0, 0, width, height)
-        context.fillStyle = '#8BD4E3'
-        context.fillRect(0, 0, width, height)
-
-        context.fillStyle = '#ECEDEF'
+        const wordmarkOpacity = elapsed < 650 ? 1 - Math.max(0, elapsed - 420) / 230 : 0
+        context.globalAlpha = wordmarkOpacity
+        context.fillStyle = '#0C0E10'
         context.font = `700 ${Math.max(42, Math.min(110, width * 0.08))}px Fraunces, Georgia, serif`
         context.textAlign = 'center'
         context.textBaseline = 'middle'
         context.fillText('HAVOC', width / 2, height / 2)
+        context.globalAlpha = 1
 
         for (const cell of cells) {
           const age = elapsed - cell.delay
@@ -112,23 +134,23 @@ export function PixelBreach({ onComplete }: PixelBreachProps) {
             continue
           }
 
-          const progress = Math.min(1, age / 380)
-          if (progress >= 1) continue
-
-          context.fillStyle = `rgba(236, 237, 239, ${1 - progress})`
-          context.fillRect(
-            cell.x + cell.driftX * progress,
-            cell.y + cell.driftY * progress,
-            cell.size,
-            cell.size,
-          )
+          const progress = Math.min(1, age / 520)
+          if (progress < 1) {
+            context.fillStyle = '#8BD4E3'
+            context.fillRect(
+              cell.x + cell.driftX * progress,
+              cell.y + cell.driftY * progress,
+              cell.size * (1 - progress * 0.35),
+              cell.size * (1 - progress * 0.35),
+            )
+          }
         }
 
         if (elapsed < duration) {
           frame = requestAnimationFrame(draw)
         } else {
           window.removeEventListener('resize', resize)
-          onComplete()
+          complete()
         }
       }
 
@@ -140,7 +162,7 @@ export function PixelBreach({ onComplete }: PixelBreachProps) {
         window.removeEventListener('resize', resize)
       }
     } catch {
-      onComplete()
+      complete()
     }
   }, [onComplete])
 

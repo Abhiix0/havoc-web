@@ -1,0 +1,113 @@
+.problem {
+  overflow: hidden;
+  background: var(--ghost-glacier);
+  color: var(--ghost-void);
+  scroll-margin-top: 4.75rem;
+}
+
+.problem__inner {
+  position: relative;
+  min-height: 34rem;
+  width: min(calc(100% - (2 * var(--space-5))), var(--content-wide));
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  align-items: center;
+  gap: var(--space-7);
+  margin-inline: auto;
+  padding-block: var(--space-7);
+}
+
+.problem__label {
+  margin: 0 0 var(--space-4);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.problem h2 {
+  margin: 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(3.5rem, 7vw, 7.25rem);
+  line-height: 0.86;
+  letter-spacing: -0.06em;
+}
+
+.problem h2 span,
+.problem h2 strong {
+  display: block;
+}
+
+.problem h2 strong {
+  width: fit-content;
+  margin-top: 0.08em;
+  color: var(--ghost-porcelain);
+  background: var(--ghost-void);
+  padding: 0.04em 0.12em 0.08em;
+  font-weight: 700;
+}
+
+.problem__evidence {
+  align-self: end;
+  max-width: 24rem;
+  padding-bottom: var(--space-4);
+  border-left: 1px solid rgb(12 14 16 / 28%);
+  padding-left: var(--space-5);
+}
+
+.problem__evidence p {
+  font-size: clamp(1rem, 1.3vw, 1.25rem);
+  line-height: 1.55;
+}
+
+.problem__evidence ul {
+  display: grid;
+  gap: 0.55rem;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+}
+
+.problem__evidence li::before {
+  content: '/ ';
+  font-weight: 700;
+}
+
+.problem__ghost {
+  position: absolute;
+  right: 21%;
+  bottom: -2.5rem;
+  width: 8.5rem;
+  fill: var(--ghost-porcelain);
+  transform: rotate(-8deg);
+  opacity: 0.95;
+}
+
+@media (max-width: 768px) {
+  .problem__inner {
+    min-height: 42rem;
+    width: calc(100% - (2 * var(--space-3)));
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: var(--space-5);
+  }
+
+  .problem h2 {
+    font-size: clamp(3.2rem, 15vw, 5rem);
+  }
+
+  .problem__evidence {
+    align-self: start;
+    max-width: 28rem;
+    padding-left: var(--space-3);
+  }
+
+  .problem__ghost {
+    right: 4%;
+    width: 6.5rem;
+  }
+}

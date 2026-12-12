@@ -84,6 +84,27 @@
   transform: translateY(-0.22rem) rotate(45deg);
 }
 
+.mcp__feedback {
+  width: min(24rem, 70%);
+  min-height: 2.75rem;
+  display: grid;
+  grid-template-columns: 1fr 3.5rem;
+  align-items: center;
+  margin: 1.5rem auto 0;
+  border-top: 1px dashed var(--ghost-alloy);
+  color: var(--ghost-ash);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  text-transform: uppercase;
+}
+
+.mcp__feedback i {
+  height: 1px;
+  background: var(--ghost-alloy);
+  transform: rotate(-18deg);
+  transform-origin: left center;
+}
+
 .mcp__note {
   margin: var(--space-4) 0 0;
   color: var(--ghost-ash);

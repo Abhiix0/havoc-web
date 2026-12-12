@@ -64,6 +64,17 @@
   background: var(--ghost-slate);
 }
 
+.workspace__topbar i.workspace__file {
+  width: auto;
+  height: auto;
+  margin-left: 1.25rem;
+  color: var(--text-secondary);
+  background: none;
+  font-style: normal;
+  font-size: 0.58rem;
+  text-transform: uppercase;
+}
+
 .workspace__topbar i:last-child {
   margin-left: auto;
   background: var(--ghost-alloy);

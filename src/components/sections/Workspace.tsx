@@ -2,9 +2,9 @@ import { Ghost } from '../ui/Ghost'
 import './Workspace.css'
 
 const panes = [
-  ['Repository', 'Evidence', 'Findings'],
-  ['Execution', 'Mutations', 'Failures'],
-  ['Verification', 'Readiness', 'Context'],
+  ['Repository analysis', 'Controlled execution', 'Evidence'],
+  ['Mutation analysis', 'Failure paths', 'Findings'],
+  ['Verification output', 'Readiness context', 'Review gaps'],
 ]
 
 export function Workspace() {
@@ -21,7 +21,7 @@ export function Workspace() {
         <div className="workspace__frame" aria-label="Illustrative HAVOC workspace">
           <div className="workspace__topbar">
             <span>HAVOC</span>
-            <i />
+            <i className="workspace__file">workspace / verification</i>
             <i />
           </div>
           <div className="workspace__body">

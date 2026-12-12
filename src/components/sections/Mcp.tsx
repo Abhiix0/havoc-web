@@ -20,6 +20,11 @@ export function Mcp() {
           <div><span>04</span><b>Evidence returned</b></div>
         </div>
 
+        <div className="mcp__feedback" aria-label="Conceptual evidence feedback loop">
+          <span>Evidence informs the next agent decision</span>
+          <i aria-hidden="true" />
+        </div>
+
         <p className="mcp__note">
           Conceptual integration only. No MCP compatibility or automated code
           changes are claimed until verified.

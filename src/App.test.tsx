@@ -21,7 +21,7 @@ describe('HAVOC homepage', () => {
       screen.getByRole('heading', { name: /investigate/i }),
     ).toBeInTheDocument()
     expect(
-      screen.getByRole('heading', { name: /your agent writes/i }),
+      screen.getByRole('heading', { name: /your agent builds/i }),
     ).toBeInTheDocument()
     expect(
       screen.getByRole('heading', { name: /get havoc/i }),

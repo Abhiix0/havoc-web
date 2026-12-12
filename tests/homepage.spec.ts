@@ -7,7 +7,7 @@ test('homepage renders its major sections', async ({ page }) => {
   await expect(page.getByRole('heading', { name: /your code works/i })).toBeVisible()
   await expect(page.getByRole('heading', { name: /tests pass/i })).toBeVisible()
   await expect(page.getByRole('heading', { name: /investigate/i })).toBeVisible()
-  await expect(page.getByRole('heading', { name: /your agent writes/i })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /your agent builds/i })).toBeVisible()
   await expect(page.getByRole('heading', { name: /get havoc/i })).toBeVisible()
 })
 

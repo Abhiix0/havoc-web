@@ -41,3 +41,7 @@ The Glacier section uses three statements and leaves the contradiction to the ty
 ## V04 verification workspace
 
 The five views share one boundary-test example. The passing execution, surviving comparison mutant and the expected boundary result refer to the same behavior. The tablist uses one keyboard entry point, arrow keys and Home/End. Panels are associated with their tabs and hidden when inactive. The detective uses the shared SVG with a separate lens group. To review, move through the tabs by arrow key and tab into the selected panel.
+
+## V05 MCP evidence loop
+
+The SVG uses one viewBox for the nodes, connectors and travelling signal. The black Ghost pose sits on an anchor aligned to its node. The signal runs once when the diagram comes into view. Arrowheads, labels and the accessible description communicate the loop in the resting diagram. The caption identifies the diagram as conceptual. Review it with motion enabled and again with reduced motion.

@@ -1,143 +1,32 @@
-.mcp {
-  background: var(--ghost-porcelain);
-  color: var(--ghost-void);
-  scroll-margin-top: 4.75rem;
-}
-
-.mcp__inner {
-  width: min(calc(100% - (2 * var(--space-5))), var(--content-wide));
-  margin-inline: auto;
-  padding-block: var(--space-8);
-}
-
-.mcp__label {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.mcp h2 {
-  max-width: 13ch;
-  margin: var(--space-4) 0 var(--space-6);
-  font-family: 'Fraunces', Georgia, serif;
-  font-size: clamp(3.5rem, 7vw, 7.25rem);
-  line-height: 0.86;
-  letter-spacing: -0.055em;
-}
-
-.mcp h2 strong {
-  display: block;
-  color: var(--text-accent);
-  background: var(--ghost-void);
-  width: fit-content;
-  padding: 0.04em 0.12em 0.08em;
-  font-weight: 700;
-}
-
-.mcp__workflow {
-  display: grid;
-  grid-template-columns: minmax(8rem, 1fr) 3.5rem minmax(8rem, 1fr) 3.5rem minmax(10rem, 1.25fr) 3.5rem minmax(8rem, 1fr);
-  align-items: center;
-}
-
-.mcp__workflow div {
-  min-height: 7.5rem;
-  display: grid;
-  align-content: center;
-  gap: 0.65rem;
-  border: 1px solid var(--ghost-slate);
-  border-radius: 0.5rem;
-  padding: 1rem;
-  background: #fff;
-}
-
-.mcp__workflow span {
-  color: var(--ghost-void);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.65rem;
-}
-
-.mcp__workflow b {
-  font-family: 'Inter', sans-serif;
-  font-size: clamp(0.82rem, 1vw, 1rem);
-}
-
-.mcp__workflow .mcp__center {
-  border-color: var(--ghost-glacier);
-  background: var(--ghost-glacier);
-}
-
-.mcp__workflow i {
-  height: 1px;
-  background: var(--ghost-alloy);
-}
-
-.mcp__workflow i::after {
-  content: '';
-  display: block;
-  width: 0.45rem;
-  height: 0.45rem;
-  margin-left: auto;
-  border-top: 1px solid var(--ghost-alloy);
-  border-right: 1px solid var(--ghost-alloy);
-  transform: translateY(-0.22rem) rotate(45deg);
-}
-
-.mcp__feedback {
-  width: min(24rem, 70%);
-  min-height: 2.75rem;
-  display: grid;
-  grid-template-columns: 1fr 3.5rem;
-  align-items: center;
-  margin: 1.5rem auto 0;
-  border-top: 1px dashed var(--ghost-alloy);
-  color: var(--ghost-slate);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.62rem;
-  text-transform: uppercase;
-}
-
-.mcp__feedback i {
-  height: 1px;
-  background: var(--ghost-alloy);
-  transform: rotate(-18deg);
-  transform-origin: left center;
-}
-
-.mcp__note {
-  margin: var(--space-4) 0 0;
-  color: var(--ghost-slate);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.68rem;
-  text-transform: uppercase;
-}
+.mcp { color: var(--ghost-void); background: var(--ghost-porcelain); padding-block: clamp(4rem, 9vw, 9rem); }
+.mcp__inner { width: min(calc(100% - 2 * var(--editorial-gutter)), var(--content-wide)); margin: auto; display: grid; grid-template-columns: minmax(0,.89fr) minmax(0,1.11fr); align-items: center; gap: clamp(1rem, 5vw, 5rem); }
+.mcp__copy { position: relative; z-index: 3; }
+.mcp h2 { font: 700 clamp(3rem, 5.9vw, 7rem)/.91 var(--display-face); letter-spacing: -.063em; margin: 0; }
+.mcp em { color: var(--ink-accent); font-synthesis: style; }
+.mcp p { margin: 1.5rem 0 0; }
+.mcp__diagram { position: relative; margin: 0; width: 100%; }
+.mcp__diagram > svg { display: block; width: 100%; }
+.mcp__paths { fill: none; stroke: var(--ink-accent); stroke-width: 3; }
+.mcp__nodes { fill: var(--ghost-porcelain); stroke: var(--ghost-void); stroke-width: 2; }
+.mcp__nodes .mcp__node-main { fill: var(--ghost-glacier); }
+.mcp__labels { fill: var(--ghost-void); font: 600 24px Inter,sans-serif; }
+.mcp__labels text:last-child { font-size: 21px; }
+.mcp__signals { fill: none; stroke: var(--ghost-void); stroke-width: 5; stroke-linecap: round; opacity: 0; }
+.mcp__ghost { position: absolute; top: 36.8%; left: 11.1%; width: 13%; }
+.mcp figcaption { height: 1.4rem; display: flex; align-items: end; padding-left: 8%; font: .72rem var(--technical-face); color: var(--ink-accent); }
 
 @media (max-width: 768px) {
-  .mcp__inner {
-    width: calc(100% - (2 * var(--space-3)));
-  }
+  .mcp__inner { grid-template-columns: 1fr; gap: 2.25rem; }
+  .mcp h2 { font-size: clamp(3rem, 10vw, 5rem); }
+}
 
-  .mcp h2 {
-    font-size: clamp(3.25rem, 15vw, 5rem);
-  }
+@media (prefers-reduced-motion: no-preference) {
+  .mcp__diagram[data-loop] .mcp__signals { opacity: 1; }
+  .mcp__diagram[data-loop] .mcp__signals path { stroke-dasharray: .14 1; animation: mcp-signal 500ms ease-out both; }
+}
 
-  .mcp__workflow {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-
-  .mcp__workflow i {
-    width: 1px;
-    height: 2.25rem;
-    justify-self: center;
-  }
-
-  .mcp__workflow i::after {
-    transform: translate(-0.22rem, 1.9rem) rotate(135deg);
-  }
-
-  .mcp__workflow div {
-    min-height: 5.5rem;
-  }
+@keyframes mcp-signal {
+  from { stroke-dashoffset: .14; opacity: 0; }
+  18%, 78% { opacity: 1; }
+  to { stroke-dashoffset: -1; opacity: 0; }
 }

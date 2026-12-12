@@ -19,6 +19,8 @@ npm run build
 npm run lint
 npm run typecheck
 npm run preview
+npm test
+npm run test:e2e
 ```
 
 ## Design reference priority
@@ -33,4 +35,13 @@ The PNG references are design concepts, not proof of implemented product functio
 
 ## Implementation status
 
-W00 repository foundation, W01 Ghost design system, and W02 editorial hero are in place. Later S02-S06 marketing sections and the entrance animation have not been implemented.
+W00 through W10 implementation and verification phases are in place. HAVOC distribution metadata remains pre-release until verified release, platform, installation, and license information is available.
+
+## Cloudflare Pages
+
+- Build command: `npm ci && npm run build`
+- Output directory: `dist`
+- Node.js: use the active LTS release
+- No deployment is performed from this repository by the implementation workflow.
+
+Static security headers are in `public/_headers`. The project does not create `robots.txt` or `sitemap.xml` because no verified production URL is available.

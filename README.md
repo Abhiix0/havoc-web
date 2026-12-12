@@ -33,4 +33,4 @@ The PNG references are design concepts, not proof of implemented product functio
 
 ## Implementation status
 
-W00 repository foundation and W01 Ghost design-system preview are in place. The S00-S06 marketing sections, entrance animation, and production imagery have not been implemented. The W01 preview is temporary and should be replaced during section implementation.
+W00 repository foundation, W01 Ghost design system, and W02 editorial hero are in place. Later S02-S06 marketing sections and the entrance animation have not been implemented.

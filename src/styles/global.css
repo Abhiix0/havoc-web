@@ -1,0 +1,50 @@
+:root {
+  font-family: Inter, Arial, sans-serif;
+  color: #ecedef;
+  background: #0c0e10;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+.foundation {
+  min-height: 100vh;
+  display: grid;
+  align-content: center;
+  gap: 1rem;
+  max-width: 52rem;
+  padding: 3rem;
+}
+
+.foundation h1 {
+  margin: 0;
+  font-family: Fraunces, Georgia, serif;
+  font-size: clamp(4rem, 12vw, 8rem);
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+}
+
+.foundation p {
+  max-width: 36rem;
+  margin: 0;
+  color: #939ba1;
+  line-height: 1.6;
+}
+
+.foundation .foundation__eyebrow,
+.foundation .foundation__status {
+  color: #8bd4e3;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}

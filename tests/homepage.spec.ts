@@ -1,11 +1,11 @@
-import { expect, test } from '@playwright/test'
+﻿import { expect, test } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 
 test('homepage renders its major sections', async ({ page }) => {
   await page.goto('/')
 
   await expect(page.getByRole('heading', { name: /your code works/i })).toBeVisible()
-  await expect(page.getByRole('heading', { name: /passing tests/i })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /tests pass/i })).toBeVisible()
   await expect(page.getByRole('heading', { name: /explore havoc/i })).toBeVisible()
   await expect(page.getByRole('heading', { name: /your agent writes/i })).toBeVisible()
   await expect(page.getByRole('heading', { name: /get havoc/i })).toBeVisible()
@@ -93,3 +93,4 @@ test('homepage has no serious or critical accessibility violations', async ({ pa
 
   expect(violations).toEqual([])
 })
+

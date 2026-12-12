@@ -33,3 +33,7 @@ Baseline on Windows and Node v24.13.0: `npm.cmd run lint`, `npm.cmd run typechec
 `PixelBreach.tsx` draws the Glacier cells before the black wordmark, caps the canvas pixel ratio and computes repeatable cell motion. `Hero.tsx` uses real HTML to illustrate a missed boundary test. The example is labeled and requires no data fetch. The console sits in front of the shared Ghost. The product CTA anchors to release information and the repository action requires a verified product URL. `Navigation.tsx` closes the mobile menu on selection or Escape.
 
 Reviewed Chromium screenshots from a 1440 × 900 desktop and a 390 × 844 mobile viewport. The first pass exposed mobile page overflow from the transformed character layer. The layer now lives inside a clipping stage. The hero console gained a covered-case row so the illustrative gap has context. To replay the Breach, open the page in an independent browser tab or clear the tab's session storage and reload.
+
+## V03 problem manifesto
+
+The Glacier section uses three statements and leaves the contradiction to the typography and skeptical pose. The second anchor gives the existing controller a reversible route. Its vertical arc is limited by viewport width and the outline stays the same as the hero. Scroll down through the section boundary and reverse direction halfway through to inspect how the position is derived from scroll rather than queued animation.

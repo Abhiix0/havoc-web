@@ -1,0 +1,208 @@
+.workspace {
+  background: var(--ghost-carbon);
+  scroll-margin-top: 4.75rem;
+}
+
+.workspace__inner {
+  width: min(calc(100% - (2 * var(--space-5))), var(--content-wide));
+  margin-inline: auto;
+  padding-block: var(--space-8);
+}
+
+.workspace__heading {
+  display: grid;
+  grid-template-columns: 0.36fr 1fr;
+  align-items: end;
+  margin-bottom: var(--space-5);
+}
+
+.workspace__heading p {
+  color: var(--text-accent);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.workspace__heading h2 {
+  max-width: 12ch;
+  margin: 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(3.5rem, 7vw, 7rem);
+  line-height: 0.84;
+  letter-spacing: -0.055em;
+}
+
+.workspace__heading strong {
+  color: var(--text-accent);
+  font-weight: 700;
+}
+
+.workspace__frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgb(139 212 227 / 58%);
+  border-radius: 0.75rem;
+  background: var(--ghost-void);
+  box-shadow: 0 2.5rem 5rem rgb(0 0 0 / 28%);
+}
+
+.workspace__topbar {
+  height: 3.25rem;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-inline: 1.25rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+}
+
+.workspace__topbar i {
+  width: 3.5rem;
+  height: 0.45rem;
+  margin-left: 1rem;
+  background: var(--ghost-slate);
+}
+
+.workspace__topbar i:last-child {
+  margin-left: auto;
+  background: var(--ghost-alloy);
+}
+
+.workspace__body {
+  min-height: 34rem;
+  display: grid;
+  grid-template-columns: 5.5rem 1fr 14.5rem;
+}
+
+.workspace__rail {
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+  border-right: 1px solid var(--border-subtle);
+  padding: 2rem 1.25rem;
+  color: var(--text-secondary);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+}
+
+.workspace__panes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--border-subtle);
+}
+
+.workspace__pane {
+  display: grid;
+  align-content: start;
+  gap: 1.1rem;
+  background: var(--ghost-carbon);
+  padding: 2rem 1.25rem;
+}
+
+.workspace__pane span {
+  height: 0.55rem;
+  border-radius: 999px;
+  background: var(--ghost-slate);
+  color: transparent;
+}
+
+.workspace__pane:nth-child(1) span:nth-child(1),
+.workspace__pane:nth-child(2) span:nth-child(2),
+.workspace__pane:nth-child(3) span:nth-child(3) {
+  background: var(--ghost-glacier);
+}
+
+.workspace__analysis {
+  display: grid;
+  align-content: start;
+  gap: 1.5rem;
+  border-left: 1px solid var(--border-subtle);
+  padding: 2rem 1.25rem;
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+}
+
+.workspace__analysis b {
+  width: fit-content;
+  color: var(--text-accent);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+}
+
+.workspace__bars {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.workspace__bars i {
+  height: 0.55rem;
+  background: var(--ghost-slate);
+}
+
+.workspace__bars i:nth-child(2) {
+  background: var(--ghost-glacier);
+}
+
+.workspace__ghost {
+  position: absolute;
+  right: 12.5rem;
+  bottom: -0.5rem;
+  width: 4.5rem;
+  transform: rotate(-6deg);
+}
+
+.workspace__caption {
+  margin: var(--space-3) 0 0;
+  color: var(--text-secondary);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+@media (max-width: 768px) {
+  .workspace__inner {
+    width: calc(100% - (2 * var(--space-3)));
+  }
+
+  .workspace__heading {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+
+  .workspace__heading h2 {
+    font-size: clamp(3.25rem, 15vw, 5rem);
+  }
+
+  .workspace__body {
+    min-height: 25rem;
+    grid-template-columns: 3.25rem 1fr;
+  }
+
+  .workspace__rail {
+    padding-inline: 0.75rem;
+  }
+
+  .workspace__panes {
+    grid-template-columns: 1fr;
+  }
+
+  .workspace__pane {
+    display: none;
+  }
+
+  .workspace__pane:first-child {
+    display: grid;
+  }
+
+  .workspace__analysis {
+    display: none;
+  }
+
+  .workspace__ghost {
+    right: 1.5rem;
+  }
+}

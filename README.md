@@ -35,7 +35,18 @@ The PNG references are design concepts, not proof of implemented product functio
 
 ## Implementation status
 
-W00 through W10 implementation and verification phases are in place. HAVOC distribution metadata remains pre-release until verified release, platform, installation, and license information is available.
+The R01–R08 creative reconstruction is implemented. HAVOC distribution metadata remains pre-release until verified release, platform, installation, and license information is available.
+
+## Visual reconstruction phases
+
+- R01: baseline and visual audit
+- R02: brand and typography
+- R03: hero and product showcase
+- R04: Pixel Breach lifecycle
+- R05: homepage sections
+- R06: responsive interactions
+- R07: product integrity and verification
+- R08: final release candidate
 
 ## Cloudflare Pages
 

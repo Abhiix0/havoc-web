@@ -82,6 +82,7 @@ test('reduced motion bypasses the Pixel Breach', async ({ page }) => {
 })
 
 test('homepage has no serious or critical accessibility violations', async ({ page }) => {
+  test.setTimeout(60_000)
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
 

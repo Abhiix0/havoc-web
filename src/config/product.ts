@@ -1,7 +1,7 @@
 export type ProductDistribution = {
   releaseUrl: string | null
   documentationUrl: string | null
-  repositoryUrl: string
+  releaseState: 'pre-release' | 'available' | 'platform-unsupported'
   license: string | null
   releaseVersion: string | null
   installerAvailable: boolean
@@ -27,7 +27,7 @@ export const product: ProductMetadata = {
   distribution: {
     releaseUrl: null,
     documentationUrl: null,
-    repositoryUrl: 'https://github.com/Abhiix0/havoc-web',
+    releaseState: 'pre-release',
     license: null,
     releaseVersion: null,
     installerAvailable: false,

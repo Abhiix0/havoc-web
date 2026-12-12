@@ -16,7 +16,7 @@ export function GetHavoc() {
             target="_blank"
             rel="noreferrer"
           >
-            View repository ↗
+            {product.productRepositoryUrl ? 'View product repository' : 'View website source'} ↗
           </a>
           {product.distribution.documentationUrl && (
             <a href={product.distribution.documentationUrl}>Documentation</a>

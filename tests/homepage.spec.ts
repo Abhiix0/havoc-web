@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import AxeBuilder from '@axe-core/playwright'
 
 test('homepage renders its major sections', async ({ page }) => {
   await page.goto('/')
@@ -26,4 +27,70 @@ test('download state remains unavailable', async ({ page }) => {
 
   await expect(page.getByText('Release unavailable')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Download HAVOC' })).toBeDisabled()
+})
+
+test('primary section links resolve to landmarks', async ({ page }) => {
+  await page.goto('/')
+  const menu = page.getByRole('button', { name: 'Menu' })
+  if (await menu.isVisible()) {
+    await menu.click()
+  }
+
+  for (const [name, id] of [
+    ['Problem', 'problem'],
+    ['Workspace', 'workspace'],
+    ['MCP', 'mcp'],
+  ]) {
+    const nav = page.getByRole('navigation', { name: 'Primary navigation' })
+    await nav.getByRole('link', { name }).click()
+    await expect(page.locator(`#${id}`)).toBeVisible()
+  }
+})
+
+test('mobile navigation expands accessibly', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/')
+
+  const menu = page.getByRole('button', { name: 'Menu' })
+  await expect(menu).toBeVisible()
+  await menu.click()
+  await expect(menu).toHaveAttribute('aria-expanded', 'true')
+  await expect(
+    page.getByRole('navigation', { name: 'Primary navigation' })
+      .getByRole('link', { name: 'Problem' }),
+  ).toBeVisible()
+})
+
+test('Pixel Breach completes and replay is session-gated', async ({ page }) => {
+  await page.goto('/')
+  await page.evaluate(() => sessionStorage.clear())
+  await page.reload()
+
+  await expect(page.locator('.pixel-breach')).toBeAttached()
+  await expect(page.locator('.pixel-breach')).toBeHidden({ timeout: 3000 })
+
+  await page.reload()
+  await expect(page.locator('.pixel-breach')).toHaveCount(0)
+})
+
+test('reduced motion bypasses the Pixel Breach', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.addInitScript(() => sessionStorage.clear())
+  await page.goto('/')
+
+  await expect(page.locator('.pixel-breach')).toHaveCount(0)
+})
+
+test('homepage has no serious or critical accessibility violations', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+
+  const results = await new AxeBuilder({ page }).analyze()
+  const violations = results.violations.filter(
+    (violation) => violation.id === 'color-contrast'
+      || violation.impact === 'serious'
+      || violation.impact === 'critical',
+  )
+
+  expect(violations).toEqual([])
 })

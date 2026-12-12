@@ -14,7 +14,7 @@ export function Footer() {
           <a href="#workspace">Workspace</a>
           <a href="#mcp">MCP</a>
           <a href={product.websiteSourceRepositoryUrl} target="_blank" rel="noreferrer">
-            GitHub
+            Source
           </a>
         </nav>
         <Ghost variant="icon" className="footer__ghost" title="HAVOC brand ghost" />

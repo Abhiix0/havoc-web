@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import { beforeEach, describe, expect, it } from 'vitest'
 import App from './App'
+import { product } from './config/product'
 
 describe('HAVOC homepage', () => {
   beforeEach(() => {
@@ -32,8 +33,8 @@ describe('HAVOC homepage', () => {
 
     expect(screen.getAllByText(/release unavailable|download unavailable/i).length)
       .toBeGreaterThan(0)
-    expect(screen.getAllByRole('link', { name: /repository/i })[0])
-      .toHaveAttribute('href', 'https://github.com/Abhiix0/havoc-web')
+    expect(screen.getAllByRole('link', { name: /source/i })[0])
+      .toHaveAttribute('href', product.websiteSourceRepositoryUrl)
   })
 
   it('connects primary section navigation to existing landmarks', () => {

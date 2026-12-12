@@ -255,7 +255,7 @@
 
 .product-showcase figcaption {
   margin-top: 0.65rem;
-  color: var(--text-secondary);
+  color: var(--ghost-void);
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.58rem;
   letter-spacing: 0.08em;

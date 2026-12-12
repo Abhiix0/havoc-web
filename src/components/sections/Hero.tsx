@@ -39,7 +39,7 @@ export function Hero() {
               target="_blank"
               rel="noreferrer"
             >
-              View GitHub
+              View source
               <span aria-hidden="true">↗</span>
             </a>
           </div>

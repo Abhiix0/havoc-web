@@ -49,3 +49,7 @@ The SVG uses one viewBox for the nodes, connectors and travelling signal. The bl
 ## V06 The Uncharted
 
 The release section layers irregular SVG contours, oversized type, the scarf pose and an angular foreground. The terrain sits above the shared Ghost, placing the lower silhouette behind the ridge. Contour and headline motion follow entry where scroll-driven CSS is supported. The release CTA requires an available release with a configured URL. The pre-release composition shows availability as text. Compare the position of the Ghost and topographic lines at desktop and mobile widths.
+
+## V07 signature
+
+The footer sets the wordmark in SVG text so it can occupy the width while remaining an accessible graphic. The shared character approaches behind the foreground lettering. The scarf survives the pose change. A transparent native button activates a short duck on the shared SVG using Web Animations, and the reduced-motion view presents the static farewell. Tab to the Ghost control, press Enter and then use Back to top to verify the journey restores the opening pose.

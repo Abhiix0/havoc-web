@@ -6,6 +6,7 @@ import { Mcp } from './components/sections/Mcp'
 import { GetHavoc } from './components/sections/GetHavoc'
 import { Footer } from './components/sections/Footer'
 import { PixelBreach } from './components/motion/PixelBreach'
+import { GhostJourney } from './components/motion/GhostJourney'
 
 function App() {
   const [breachComplete, setBreachComplete] = useState(false)
@@ -14,12 +15,16 @@ function App() {
   return (
     <>
       {!breachComplete && <PixelBreach onComplete={completeBreach} />}
-      <Hero />
-      <Problem />
-      <Workspace />
-      <Mcp />
-      <GetHavoc />
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <main id="main-content" tabIndex={-1}>
+        <Hero />
+        <Problem />
+        <Workspace />
+        <Mcp />
+        <GetHavoc />
+      </main>
       <Footer />
+      <GhostJourney />
     </>
   )
 }

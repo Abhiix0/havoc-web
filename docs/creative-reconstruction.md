@@ -21,3 +21,9 @@ Baseline on Windows and Node v24.13.0: `npm.cmd run lint`, `npm.cmd run typechec
 - V07 integrates the farewell, wordmark occlusion and keyboard-operable Easter egg.
 - V08 checks resize, jumps, reverse scrolling, reduced motion and responsive geometry across the requested widths.
 - V09 measures the production preview, captures the requested states, checks accessibility and interaction, and records actual results and owner review steps.
+
+## V01 Ghost foundation
+
+`src/components/motion/GhostJourney.tsx` defines the SVG character, its pose anchors, and the ScrollTrigger controller. Each anchor includes a static rendering for reduced motion. With motion enabled, only the shared layer is visible. ScrollTrigger measures the anchors in document coordinates and interpolates position, scale and rotation directly on the layer. React owns the section structure. Scroll updates avoid React renders. The media context disposes the trigger and size observer when motion is disabled or the component unmounts. [ScrollTrigger documentation](https://gsap.com/docs/v3/Plugins/ScrollTrigger/)
+
+`src/styles/global.css` defines shared editorial spacing, type families and contrast tokens. `src/App.tsx` adds the main landmark and skip link. The hero provides the first live anchor. To inspect it locally, switch reduced motion on and off and resize the viewport. Subsequent phases supply the remaining resting anchors and foreground occlusion.

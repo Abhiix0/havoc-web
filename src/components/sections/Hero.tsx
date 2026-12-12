@@ -1,4 +1,4 @@
-import { Ghost } from '../ui/Ghost'
+import { GhostAnchor } from '../motion/GhostJourney'
 import { product } from '../../config/product'
 import { Navigation } from './Navigation'
 import { ProductShowcase } from './ProductShowcase'
@@ -46,11 +46,7 @@ export function Hero() {
         </div>
 
         <div className="hero__visual">
-          <Ghost
-            variant="peeking"
-            className="hero__ghost"
-            title="HAVOC ghost peeking behind the workspace preview"
-          />
+          <GhostAnchor pose="curious" className="hero__ghost" />
           <ProductShowcase />
         </div>
       </div>

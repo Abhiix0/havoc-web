@@ -40,11 +40,7 @@ describe('HAVOC homepage', () => {
   it('connects primary section navigation to existing landmarks', () => {
     render(<App />)
 
-    expect(screen.getAllByRole('link', { name: 'Problem' })[0]).toHaveAttribute(
-      'href',
-      '#problem',
-    )
-    expect(screen.getAllByRole('link', { name: 'Workspace' })[0]).toHaveAttribute(
+    expect(screen.getAllByRole('link', { name: 'Product' })[0]).toHaveAttribute(
       'href',
       '#workspace',
     )

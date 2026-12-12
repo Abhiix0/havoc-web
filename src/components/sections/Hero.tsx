@@ -1,55 +1,47 @@
-import { GhostAnchor } from '../motion/GhostJourney'
+﻿import { GhostAnchor } from '../motion/GhostJourney'
 import { product } from '../../config/product'
 import { Navigation } from './Navigation'
-import { ProductShowcase } from './ProductShowcase'
 import './Hero.css'
 
-export function Hero() {
+export function Hero({ entered }: { entered: boolean }) {
   return (
-    <section className="hero" id="top" aria-labelledby="hero-heading">
+    <section className="hero" data-entered={entered} id="top" tabIndex={-1} aria-labelledby="hero-heading">
       <Navigation />
       <div className="hero__glacier" aria-hidden="true" />
-
       <div className="hero__inner">
         <div className="hero__content">
           <h1 id="hero-heading">
             <span>Your code</span>
             <span>works.</span>
-            <span className="hero__accent">But is it</span>
+            <span>But is it</span>
             <span className="hero__accent">ready?</span>
           </h1>
-
-          <p className="hero__positioning">
-            An evidence-driven production readiness workspace for developers
-            and AI coding agents.
-          </p>
-
+          <p className="hero__positioning">Production readiness. Backed by evidence.</p>
           <div className="hero__actions">
-            <button
-              className="hero__action hero__action--download"
-              type="button"
-              disabled
-              title="Release download is not available yet"
-            >
-              Download HAVOC
-            </button>
-            <a
-              className="hero__action hero__action--github"
-              href={product.websiteSourceRepositoryUrl}
-              target="_blank"
-              rel="noreferrer"
-            >
-              View source
-              <span aria-hidden="true">↗</span>
-            </a>
+            <a className="hero__action hero__action--primary" href="#download">Get HAVOC <span aria-hidden="true">↗</span></a>
+            {product.productRepositoryUrl && (
+              <a className="hero__action hero__action--github" href={product.productRepositoryUrl}>GitHub <span aria-hidden="true">↗</span></a>
+            )}
           </div>
         </div>
-
-        <div className="hero__visual">
+        <figure className="hero__visual">
           <GhostAnchor pose="curious" className="hero__ghost" />
-          <ProductShowcase />
-        </div>
+          <div className="hero-console">
+            <div className="hero-console__bar"><b>HAVOC / VERIFICATION</b><span aria-hidden="true">● ● ●</span></div>
+            <div className="hero-console__body">
+              <div className="hero-console__files"><b>REPOSITORY</b><span>example/</span><span>├ src/</span><span>│ └ limits.ts</span><span>└ tests/</span><span> └ limits.test.ts</span></div>
+              <div className="hero-console__detail">
+                <div className="hero-console__crumb">src / limits.ts</div>
+                <pre><code>{'export function withinLimit(value, max) {\n  return value <= max\n}'}</code></pre>
+                <div className="hero-console__check"><span>✓</span> Interior values covered</div>
+                <div className="hero-console__finding"><span>△</span><div><b>Boundary condition untested</b><small>Mutation survived · &lt;= replaced by &lt;</small></div></div>
+              </div>
+            </div>
+          </div>
+          <figcaption>Illustrative verification workspace</figcaption>
+        </figure>
       </div>
     </section>
   )
 }
+

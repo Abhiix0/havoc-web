@@ -49,14 +49,13 @@
   align-items: center;
   justify-content: center;
   border: 1px solid var(--border-strong);
-  border-radius: var(--radius-small);
+  border-radius: 999px;
   padding: 0.55rem 0.85rem;
-  color: var(--text-secondary);
-  background: rgb(12 14 16 / 72%);
+  color: var(--ghost-void);
+  background: var(--ghost-glacier);
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.68rem;
   letter-spacing: 0.04em;
-  text-transform: uppercase;
   text-decoration: none;
 }
 

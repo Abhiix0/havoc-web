@@ -32,18 +32,16 @@ test('download state remains unavailable', async ({ page }) => {
 test('primary section links resolve to landmarks', async ({ page }) => {
   await page.goto('/')
   const menu = page.getByRole('button', { name: 'Menu' })
-  if (await menu.isVisible()) {
-    await menu.click()
-  }
-
   for (const [name, id] of [
-    ['Problem', 'problem'],
-    ['Workspace', 'workspace'],
+    ['Product', 'workspace'],
     ['MCP', 'mcp'],
   ]) {
+    if (await menu.isVisible()) await menu.click()
     const nav = page.getByRole('navigation', { name: 'Primary navigation' })
     await nav.getByRole('link', { name }).click()
     await expect(page.locator(`#${id}`)).toBeVisible()
+    await expect(page).toHaveURL(new RegExp(`#${id}$`))
+    if (await menu.isVisible()) await expect(menu).toHaveAttribute('aria-expanded', 'false')
   }
 })
 
@@ -57,7 +55,7 @@ test('mobile navigation expands accessibly', async ({ page }) => {
   await expect(menu).toHaveAttribute('aria-expanded', 'true')
   await expect(
     page.getByRole('navigation', { name: 'Primary navigation' })
-      .getByRole('link', { name: 'Problem' }),
+      .getByRole('link', { name: 'Product' }),
   ).toBeVisible()
 })
 

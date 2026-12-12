@@ -27,3 +27,9 @@ Baseline on Windows and Node v24.13.0: `npm.cmd run lint`, `npm.cmd run typechec
 `src/components/motion/GhostJourney.tsx` defines the SVG character, its pose anchors, and the ScrollTrigger controller. Each anchor includes a static rendering for reduced motion. With motion enabled, only the shared layer is visible. ScrollTrigger measures the anchors in document coordinates and interpolates position, scale and rotation directly on the layer. React owns the section structure. Scroll updates avoid React renders. The media context disposes the trigger and size observer when motion is disabled or the component unmounts. [ScrollTrigger documentation](https://gsap.com/docs/v3/Plugins/ScrollTrigger/)
 
 `src/styles/global.css` defines shared editorial spacing, type families and contrast tokens. `src/App.tsx` adds the main landmark and skip link. The hero provides the first live anchor. To inspect it locally, switch reduced motion on and off and resize the viewport. Subsequent phases supply the remaining resting anchors and foreground occlusion.
+
+## V02 opening and hero
+
+`PixelBreach.tsx` draws the Glacier cells before the black wordmark, caps the canvas pixel ratio and computes repeatable cell motion. `Hero.tsx` uses real HTML to illustrate a missed boundary test. The example is labeled and requires no data fetch. The console sits in front of the shared Ghost. The product CTA anchors to release information and the repository action requires a verified product URL. `Navigation.tsx` closes the mobile menu on selection or Escape.
+
+Reviewed Chromium screenshots from a 1440 × 900 desktop and a 390 × 844 mobile viewport. The first pass exposed mobile page overflow from the transformed character layer. The layer now lives inside a clipping stage. The hero console gained a covered-case row so the illustrative gap has context. To replay the Breach, open the page in an independent browser tab or clear the tab's session storage and reload.

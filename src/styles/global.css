@@ -108,6 +108,7 @@ html {
 }
 
 body {
+  position: relative;
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
@@ -147,6 +148,7 @@ body {
 .skip-link { position: fixed; top: 0.75rem; left: var(--editorial-gutter); z-index: 100; padding: 0.75rem 1rem; color: var(--ghost-void); background: var(--ghost-glacier); }
 .skip-link:not(:focus) { clip-path: inset(50%); }
 .ghost-journey { display: none; position: absolute; top: 0; left: 0; width: 260px; transform-origin: top left; z-index: 2; pointer-events: none; }
+.ghost-stage { position: absolute; inset: 0; overflow: clip; pointer-events: none; }
 .ghost-journey[data-active] { display: block; }
 :root:has(.ghost-journey[data-active]) .ghost-anchor .journey-ghost { visibility: hidden; }
 .journey-ghost { display: block; width: 100%; overflow: visible; color: var(--ghost-void); }

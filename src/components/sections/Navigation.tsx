@@ -1,20 +1,27 @@
 import { product } from '../../config/product'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Wordmark } from '../ui/Wordmark'
 import './Navigation.css'
 
 export function Navigation() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const menuButton = useRef<HTMLButtonElement>(null)
 
   return (
     <header className="navigation">
-      <nav className="navigation__inner" aria-label="Primary navigation">
+      <nav className="navigation__inner" aria-label="Primary navigation" onKeyDown={(event) => {
+        if (event.key === 'Escape' && menuOpen) {
+          setMenuOpen(false)
+          menuButton.current?.focus()
+        }
+      }}>
         <a className="navigation__brand" href="#top" aria-label="HAVOC home">
           <Wordmark compact />
         </a>
 
         <button
           className="navigation__menu"
+          ref={menuButton}
           type="button"
           aria-expanded={menuOpen}
           aria-controls="primary-menu"
@@ -29,20 +36,19 @@ export function Navigation() {
           className={`navigation__links${menuOpen ? ' navigation__links--open' : ''}`}
           id="primary-menu"
         >
-          <a href="#problem">Problem</a>
-          <a href="#workspace">Workspace</a>
-          <a href="#mcp">MCP</a>
-          {product.distribution.documentationUrl && (
-            <a href={product.distribution.documentationUrl}>Docs</a>
+          <a href="#workspace" onClick={() => setMenuOpen(false)}>Product</a>
+          <a href="#mcp" onClick={() => setMenuOpen(false)}>MCP</a>
+          {product.productRepositoryUrl && (
+            <a href={product.productRepositoryUrl} onClick={() => setMenuOpen(false)}>GitHub</a>
           )}
         </div>
 
         <a
-          className="navigation__download navigation__download--unavailable"
+          className="navigation__download"
           href="#download"
-          title="Release download is not available yet"
+          onClick={() => setMenuOpen(false)}
         >
-          Download unavailable
+          Get HAVOC
         </a>
       </nav>
     </header>

@@ -76,7 +76,7 @@ export function PixelBreach({ onComplete }: PixelBreachProps) {
       let cells: Cell[] = []
 
       const buildCells = () => {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2)
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
         canvas.width = Math.floor(width * dpr)
         canvas.height = Math.floor(height * dpr)
         canvas.style.width = `${width}px`
@@ -87,14 +87,14 @@ export function PixelBreach({ onComplete }: PixelBreachProps) {
         for (let y = 0; y < height + cellSize; y += cellSize) {
           for (let x = 0; x < width + cellSize; x += cellSize) {
             const distance = Math.abs(x - width * 0.42) + Math.abs(y - height * 0.5)
-            const irregularity = Math.random() * 620
+            const irregularity = ((x * 13 + y * 7) % 101) * 2.1
             cells.push({
               x,
               y,
               size: cellSize,
-              delay: Math.min(900, distance * 0.36 + irregularity),
-              driftX: (Math.random() - 0.5) * 30,
-              driftY: (Math.random() - 0.5) * 42,
+              delay: Math.min(920, 310 + distance * 0.30 + irregularity),
+              driftX: (x < width * 0.42 ? -1 : 1) * 16,
+              driftY: (y < height * 0.5 ? -1 : 1) * 10,
             })
           }
         }
@@ -117,15 +117,6 @@ export function PixelBreach({ onComplete }: PixelBreachProps) {
 
         const elapsed = now - start
         context.clearRect(0, 0, width, height)
-        const wordmarkOpacity = elapsed < 650 ? 1 - Math.max(0, elapsed - 420) / 230 : 0
-        context.globalAlpha = wordmarkOpacity
-        context.fillStyle = '#0C0E10'
-        context.font = `700 ${Math.max(42, Math.min(110, width * 0.08))}px Fraunces, Georgia, serif`
-        context.textAlign = 'center'
-        context.textBaseline = 'middle'
-        context.fillText('HAVOC', width / 2, height / 2)
-        context.globalAlpha = 1
-
         for (const cell of cells) {
           const age = elapsed - cell.delay
           if (age < 0) {
@@ -144,6 +135,16 @@ export function PixelBreach({ onComplete }: PixelBreachProps) {
               cell.size * (1 - progress * 0.35),
             )
           }
+        }
+
+        if (elapsed < 560) {
+          context.globalAlpha = 1 - Math.max(0, elapsed - 320) / 240
+          context.fillStyle = '#0C0E10'
+          context.font = `700 ${Math.max(64, width * 0.18)}px Fraunces, Georgia, serif`
+          context.textAlign = 'center'
+          context.textBaseline = 'middle'
+          context.fillText('HAVOC', width / 2, height / 2)
+          context.globalAlpha = 1
         }
 
         if (elapsed < duration) {

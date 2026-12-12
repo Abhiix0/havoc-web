@@ -107,5 +107,9 @@ export function GhostJourney() {
     return () => media.revert()
   }, [])
 
-  return <div className="ghost-journey" ref={layer} aria-hidden="true"><Character /></div>
+  return (
+    <div className="ghost-stage" aria-hidden="true">
+      <div className="ghost-journey" ref={layer}><Character /></div>
+    </div>
+  )
 }

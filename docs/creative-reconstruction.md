@@ -57,3 +57,67 @@ The footer sets the wordmark in SVG text so it can occupy the width while remain
 ## V08 responsive integration
 
 The journey now settles briefly at its anchors, limits lateral travel at viewport edges and recalculates after font loading. A second browser review exposed a clipped footer wordmark and Ghost hands that sat too far above it. The SVG text now leaves room for italic overhang and the anchor sits closer to the capitals. The Workspace headline emphasis is smaller so it can fit on one line at typical desktop widths. Licensed WOFF2 assets supply actual Fraunces Black and italic, Inter and JetBrains Mono. The unused showcase and superseded TTFs were removed.
+
+## V09 production review
+
+Production references are still centralized in `src/config/product.ts`. The public experience labels the sample verification records and the conceptual MCP loop. The site leaves download and GitHub links out of the rendered actions when their source URLs are unavailable. Cloudflare Pages still serves `dist`. Playwright applies the existing Cloudflare headers to the local document and checks stylesheet, font, module and browser errors.
+
+The static SVG artwork loads with the content. The ScrollTrigger controller downloads in a separate chunk after the opening. The Breach uses a CSS wordmark above the Canvas cells so the canvas only paints the pixel surface. In the footer, the foreground palms use the same transform as the body and overlap the lettering. The final motion review revealed that the original scale setter left the visible SVG at its intrinsic width. The controller now writes one complete transform and a browser test checks the rendered Ghost width at the MCP node and footer. Section anchors provide a static fallback if the motion chunk fails to load.
+
+The first mobile Lighthouse pass identified contrast findings where the Glacier element's bounding box crossed readable content. The hero now bounds that shape and uses opaque backgrounds behind the header and headline. The Problem reveal uses clipping with opaque letters. A host-independent `robots.txt` also prevents the preview's HTML fallback from returning an invalid crawler policy.
+
+### Technical checks
+
+| Command | Result on Node v24.13.0 |
+| --- | --- |
+| `npm run lint` | Passed |
+| `npm run typecheck` | Passed |
+| `npm test` | 3 passed |
+| `npm run build` | Passed. Gzip output was 75.83 kB for the initial JavaScript, 45.41 kB for the separate Ghost motion chunk and 5.76 kB for CSS. |
+| `npm run test:e2e` | 26 passed across Chromium desktop and Pixel 7 emulation. No configured color-contrast, serious or critical axe findings in either profile. The suite checks all seven widths, landscape resize, reduced motion, scroll jumps, reverse travel, session gating, the footer interaction and the Cloudflare headers. |
+
+Separate browser keyboard review covered the primary skip link, mobile menu Escape and selection, tab navigation to the evidence panel and Back to top focus. Browser verification used local Chromium with viewport emulation. Hardware mobile devices, Safari and Firefox were outside this run. Automated checks cover selected rules and behaviors.
+
+### Performance
+
+Lighthouse 13.8.0 ran against the local production preview at `http://127.0.0.1:4173/` in headless Playwright Chromium 160 on Windows. The final run used Lighthouse's mobile simulation with 150 ms RTT, 1,638.4 kbps throughput and 4× CPU slowdown. The raw result is `playwright-report/reconstruction/lighthouse-mobile-final.json`.
+
+| Metric | Final | Target |
+| --- | ---: | ---: |
+| Performance | 83 | 90+ |
+| Accessibility | 100 | 95+ |
+| Best practices | 100 | 95+ |
+| SEO | 100 | 95+ |
+| Largest contentful paint | 0.766 s | ≤ 2.5 s |
+| Cumulative layout shift | 0 | ≤ 0.1 |
+| Total blocking time | 711 ms | — |
+
+Main-thread blocking remains the performance gap in the simulated mobile run. The initial reconstruction audit scored 81, and the subsequent run before the opening refinements scored 80. The final run used normal headless Chrome rendering, while the previous runs also passed `--disable-gpu`. These lab results describe the local preview and do not establish field performance.
+
+### Browser artifacts
+
+Artifacts are in `playwright-report/reconstruction/`, which Git ignores. The desktop captures use 1440 × 900 and the mobile captures use 390 × 844.
+
+| Capture | Files |
+| --- | --- |
+| Baseline from `fe8a4fe` | `v00-desktop.png`, `v00-mobile.png` |
+| Hero and Uncharted refinement passes | `v02-hero-desktop.png`, `v02-hero-mobile.png`, `v03-hero-1440.png`, `v03-hero-390.png`, `v06-uncharted-1440.png`, `v06-uncharted-390.png` |
+| Final full-page compositions | `final-desktop.png`, `final-mobile.png` |
+| All six sections at both sizes | `final-desktop-{top,problem,workspace,mcp,download,footer}.png` and `final-mobile-{top,problem,workspace,mcp,download,footer}.png` |
+| Motion captures | `opening-breach.png`, `opening-breach-breakup.png`, `mcp-loop.png`, `footer-motion-rest.png` |
+| Intermediate Ghost journeys | `ghost-hero-to-problem.png`, `ghost-problem-to-workspace.png`, `ghost-workspace-to-mcp.png`, `ghost-mcp-to-uncharted.png`, `ghost-uncharted-to-footer.png` |
+| Workspace snapshots | `workspace-analysis.png`, `workspace-execution.png`, `workspace-mutation.png`, `workspace-findings.png`, `workspace-evidence.png` |
+
+## Owner review
+
+1. Run `npm ci` and `npm run dev`. For the production build, run `npm run build` and `npm run preview`.
+2. Open the address in a fresh tab. Inspect the opening wordmark, then reload the same tab to check the session gate.
+3. Scroll down slowly and reverse halfway between sections. Check the skeptical brows, detective lens, small black MCP pose, scarf and footer wink. Jump between Product, MCP and Get HAVOC to check recovery.
+4. Select each Workspace tab. Tab into the group, use Left and Right or Home and End, then Tab into the active panel.
+5. Reload at the top and scroll to MCP. Follow the signal from the agent to HAVOC, to the repository and back with evidence.
+6. Inspect the contour field, face, scarf and foreground ridge at Get HAVOC. Verify the release state is clear.
+7. At the footer, Tab to Play Ghost farewell and press Enter. Activate Back to top and check that focus returns to the hero and the Breach stays settled.
+8. Repeat with a mobile viewport in portrait and landscape, and with reduced motion enabled. Check that navigation closes after selection and the static mascot poses still read correctly.
+9. Run `npm run lint`, `npm run typecheck`, `npm test`, `npm run build` and `npm run test:e2e`.
+
+Owner visual acceptance is pending.

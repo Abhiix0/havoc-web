@@ -1,19 +1,20 @@
-﻿import { useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { product } from '../../config/product'
-import { GhostAnchor } from '../motion/GhostJourney'
+import { GhostAnchor } from '../motion/GhostCharacter'
 import './Footer.css'
 
 export function Footer() {
-  const duck = useRef<Animation | null>(null)
+  const duck = useRef<Animation[]>([])
 
-  useEffect(() => () => duck.current?.cancel(), [])
+  useEffect(() => () => duck.current.forEach((animation) => animation.cancel()), [])
 
   function playFarewell() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const ghost = document.querySelector('.ghost-journey[data-active] [data-pose="farewell"]')
-    if (!ghost) return
-    duck.current?.cancel()
-    duck.current = ghost.animate(
+    const layers = document.querySelectorAll(
+      '.ghost-journey[data-active] [data-pose="farewell"], .ghost-journey__hands:not([hidden]) svg',
+    )
+    duck.current.forEach((animation) => animation.cancel())
+    duck.current = Array.from(layers, (layer) => layer.animate(
       [
         { transform: 'translateY(0)', opacity: 1 },
         { transform: 'translateY(65%)', opacity: 0, offset: .39 },
@@ -21,7 +22,7 @@ export function Footer() {
         { transform: 'translateY(0)', opacity: 1 },
       ],
       { duration: 660, easing: 'ease-in-out' },
-    )
+    ))
   }
 
   return (

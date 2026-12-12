@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { GhostAnchor } from '../motion/GhostJourney'
+import { GhostAnchor } from '../motion/GhostCharacter'
 import './Mcp.css'
 
 export function Mcp() {
@@ -21,7 +21,7 @@ export function Mcp() {
     <section className="mcp" id="mcp" tabIndex={-1} aria-labelledby="mcp-heading">
       <div className="mcp__inner">
         <div className="mcp__copy">
-          <h2 id="mcp-heading">Your agent builds.<br /><em>HAVOC</em> challenges it.</h2>
+          <h2 id="mcp-heading">Your agent builds.<br />{' '}<em>HAVOC</em> challenges it.</h2>
           <p>Evidence, not another completion report.</p>
         </div>
         <figure className="mcp__diagram" ref={diagram}>

@@ -125,6 +125,7 @@ body {
 .skip-link:not(:focus) { clip-path: inset(50%); }
 .ghost-journey { display: none; position: absolute; top: 0; left: 0; width: 260px; transform-origin: top left; z-index: 2; pointer-events: none; }
 .ghost-stage { position: absolute; inset: 0; overflow: clip; pointer-events: none; }
+.ghost-journey__hands { position: absolute; top: 0; left: 0; width: 260px; transform-origin: top left; pointer-events: none; z-index: 4; }
 .ghost-journey[data-active] { display: block; }
 :root:has(.ghost-journey[data-active]) .ghost-anchor .journey-ghost { visibility: hidden; }
 .journey-ghost { display: block; width: 100%; overflow: visible; color: var(--ghost-void); }
@@ -140,6 +141,8 @@ body {
 [data-pose='symbol'] .journey-body { fill: var(--ghost-void); }
 [data-pose='symbol'] .journey-eyes { fill: var(--ghost-porcelain); }
 .journey-scarf-tail { transform-origin: 155px 99px; }
+[data-pose='farewell'] .journey-hands { opacity: 0; }
+[data-pose='farewell'] .journey-body { clip-path: inset(0 0 27%); }
 
 @media (prefers-reduced-motion: no-preference) {
   .ghost-journey [data-pose='heroic'] .journey-scarf-tail { animation: scarf-unfurl 550ms ease-out both; }

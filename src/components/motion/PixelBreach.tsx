@@ -37,6 +37,7 @@ export function PixelBreach({ onComplete }: PixelBreachProps) {
 
   useEffect(() => {
     let frame = 0
+    let hold = 0
     let disposed = false
     let completed = false
 
@@ -72,16 +73,14 @@ export function PixelBreach({ onComplete }: PixelBreachProps) {
 
       let width = window.innerWidth
       let height = window.innerHeight
-      const cellSize = width < 768 ? 24 : 32
+      const cellSize = width < 768 ? 30 : 36
       let cells: Cell[] = []
 
       const buildCells = () => {
-        const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
-        canvas.width = Math.floor(width * dpr)
-        canvas.height = Math.floor(height * dpr)
+        canvas.width = width
+        canvas.height = height
         canvas.style.width = `${width}px`
         canvas.style.height = `${height}px`
-        context.setTransform(dpr, 0, 0, dpr, 0, 0)
 
         cells = []
         for (let y = 0; y < height + cellSize; y += cellSize) {
@@ -117,17 +116,16 @@ export function PixelBreach({ onComplete }: PixelBreachProps) {
 
         const elapsed = now - start
         context.clearRect(0, 0, width, height)
+        context.fillStyle = '#8BD4E3'
         for (const cell of cells) {
           const age = elapsed - cell.delay
           if (age < 0) {
-            context.fillStyle = '#8BD4E3'
             context.fillRect(cell.x, cell.y, cell.size, cell.size)
             continue
           }
 
           const progress = Math.min(1, age / 520)
           if (progress < 1) {
-            context.fillStyle = '#8BD4E3'
             context.fillRect(
               cell.x + cell.driftX * progress,
               cell.y + cell.driftY * progress,
@@ -137,17 +135,9 @@ export function PixelBreach({ onComplete }: PixelBreachProps) {
           }
         }
 
-        if (elapsed < 560) {
-          context.globalAlpha = 1 - Math.max(0, elapsed - 320) / 240
-          context.fillStyle = '#0C0E10'
-          context.font = `900 ${Math.max(64, width * 0.18)}px Fraunces, Georgia, serif`
-          context.textAlign = 'center'
-          context.textBaseline = 'middle'
-          context.fillText('HAVOC', width / 2, height / 2)
-          context.globalAlpha = 1
-        }
-
-        if (elapsed < duration) {
+        if (elapsed === 0) {
+          hold = window.setTimeout(() => { frame = requestAnimationFrame(draw) }, 300)
+        } else if (elapsed < duration) {
           frame = requestAnimationFrame(draw)
         } else {
           window.removeEventListener('resize', resize)
@@ -155,10 +145,11 @@ export function PixelBreach({ onComplete }: PixelBreachProps) {
         }
       }
 
-      frame = requestAnimationFrame(draw)
+      draw(start)
 
       return () => {
         disposed = true
+        window.clearTimeout(hold)
         cancelAnimationFrame(frame)
         window.removeEventListener('resize', resize)
       }
@@ -170,6 +161,7 @@ export function PixelBreach({ onComplete }: PixelBreachProps) {
   return (
     <div className="pixel-breach" role="presentation" aria-hidden="true">
       <canvas ref={canvasRef} className="pixel-breach__canvas" />
+      <span className="pixel-breach__wordmark">HAVOC</span>
     </div>
   )
 }

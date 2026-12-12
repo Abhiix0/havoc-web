@@ -25,28 +25,15 @@ npm run test:e2e
 
 ## Design reference priority
 
-1. `references/Ghostly IDE Dashboard in Glacier Blue-1.png`
-2. `references/HAVOC Website UX Blueprint Poster-3.png`
-3. `references/HAVOC Ghostlit IDE Workspace-5.png`
-4. `references/HAVOC Glacier Ghost Brand Moodboard-4.png`
-5. `references/HAVOC Glacier Ghost Dashboard-2.png`
-
-The PNG references are design concepts, not proof of implemented product functionality.
+`references/sections.png` is the approved six-section storyboard. The remaining PNGs are earlier brand and workspace concepts. The product illustrations on the site use example data.
 
 ## Implementation status
 
-The R01–R08 creative reconstruction is implemented. HAVOC distribution metadata remains pre-release until verified release, platform, installation, and license information is available.
+HAVOC distribution metadata is maintained in `src/config/product.ts`. The current configuration has no verified product repository or downloadable release.
 
 ## Visual reconstruction phases
 
-- R01: baseline and visual audit
-- R02: brand and typography
-- R03: hero and product showcase
-- R04: Pixel Breach lifecycle
-- R05: homepage sections
-- R06: responsive interactions
-- R07: product integrity and verification
-- R08: final release candidate
+See [Creative reconstruction](docs/creative-reconstruction.md) for the V00–V09 engineering notes, browser artifacts and owner review procedure.
 
 ## Cloudflare Pages
 
@@ -55,4 +42,4 @@ The R01–R08 creative reconstruction is implemented. HAVOC distribution metadat
 - Node.js: use the active LTS release
 - No deployment is performed from this repository by the implementation workflow.
 
-Static security headers are in `public/_headers`. The project does not create `robots.txt` or `sitemap.xml` because no verified production URL is available.
+Static headers and crawler policy are in `public/_headers` and `public/robots.txt`. A sitemap requires a verified public URL.

@@ -1,4 +1,4 @@
-﻿import { GhostAnchor } from '../motion/GhostJourney'
+import { GhostAnchor } from '../motion/GhostCharacter'
 import { product } from '../../config/product'
 import './GetHavoc.css'
 
@@ -27,7 +27,7 @@ export function GetHavoc() {
         </g>
       </svg>
       <div className="get-havoc__inner">
-        <h2 id="download-heading"><span>Get</span><em>HAVOC.</em></h2>
+        <h2 id="download-heading"><span>Get</span>{' '}<em>HAVOC.</em></h2>
         <div className="uncharted__copy">
           <p>Ship with evidence.</p>
           <div className="get-havoc__actions">

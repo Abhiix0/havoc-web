@@ -23,10 +23,18 @@
 @media (prefers-reduced-motion: no-preference) {
   .mcp__diagram[data-loop] .mcp__signals { opacity: 1; }
   .mcp__diagram[data-loop] .mcp__signals path { stroke-dasharray: .14 1; animation: mcp-signal 500ms ease-out both; }
+  .mcp__diagram[data-loop] .mcp__nodes rect { animation: mcp-node-touch 420ms ease-out both; }
+  .mcp__diagram[data-loop] .mcp__nodes rect:nth-child(2) { animation-delay: 350ms; }
+  .mcp__diagram[data-loop] .mcp__nodes rect:nth-child(3) { animation-delay: 790ms; }
+  .mcp__diagram[data-loop] .mcp__nodes rect:nth-child(4) { animation-delay: 1230ms; }
 }
 
 @keyframes mcp-signal {
   from { stroke-dashoffset: .14; opacity: 0; }
   18%, 78% { opacity: 1; }
   to { stroke-dashoffset: -1; opacity: 0; }
+}
+
+@keyframes mcp-node-touch {
+  45% { stroke: var(--ink-accent); stroke-width: 4; }
 }

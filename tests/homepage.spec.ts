@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
+import { readFileSync } from 'node:fs'
 
 test('homepage renders its major sections', async ({ page }) => {
   await page.goto('/')
@@ -111,4 +112,87 @@ test('verification views support click and roving keyboard focus', async ({ page
   await expect(page.getByRole('tabpanel')).toContainText('Mutated outcome')
   await view('Evidence').press('Home')
   await expect(view('Analysis')).toBeFocused()
+})
+
+test('production assets load under the configured Cloudflare headers', async ({ page }) => {
+  const headers = Object.fromEntries(
+    readFileSync('public/_headers', 'utf8').split(/\r?\n/).flatMap((line) => {
+      const separator = line.indexOf(':')
+      return separator < 0 ? [] : [[line.slice(0, separator).trim(), line.slice(separator + 1).trim()]]
+    }),
+  )
+  await page.route((url) => url.pathname === '/', async (route) => {
+    const response = await route.fetch()
+    await route.fulfill({ response, headers: { ...response.headers(), ...headers } })
+  })
+
+  const errors: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(message.text())
+  })
+  page.on('response', (response) => {
+    if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`)
+  })
+  await page.goto('/')
+  await page.evaluate(async () => {
+    await document.fonts.ready
+    await document.fonts.load('italic 900 24px Fraunces')
+    await document.fonts.load('400 24px "JetBrains Mono"')
+  })
+  await expect(page.getByRole('main')).toBeVisible()
+  await expect(page.locator('.pixel-breach')).toBeHidden()
+  expect(errors).toEqual([])
+})
+
+test('layout fits the seven review widths and an orientation change', async ({ page }) => {
+  await page.goto('/')
+  for (const width of [360, 390, 768, 1024, 1280, 1440, 1920, 844]) {
+    await page.setViewportSize({ width, height: width === 844 ? 390 : 900 })
+    const documentWidth = await page.evaluate(() => document.documentElement.scrollWidth)
+    expect(documentWidth, `layout width at ${width}px`).toBeLessThanOrEqual(width)
+  }
+})
+
+test('Ghost journey survives instant jumps, reversal, and the footer action', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('.pixel-breach')).toBeHidden()
+  const ghost = page.locator('.ghost-journey svg')
+  await expect(ghost).toHaveAttribute('data-pose', 'curious')
+
+  for (const pose of ['skeptical', 'detective', 'symbol', 'heroic', 'farewell', 'symbol', 'curious']) {
+    await page.locator(`[data-ghost-pose="${pose}"]`).evaluate((anchor) => {
+      const top = anchor.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.33
+      window.scrollTo({ top: Math.max(0, top + 1), behavior: 'instant' })
+    })
+    await expect(ghost).toHaveAttribute('data-pose', pose)
+    if (pose === 'symbol' || pose === 'farewell') {
+      await expect.poll(() => ghost.evaluate((svg, name) => {
+        const anchor = document.querySelector(`[data-ghost-pose="${name}"]`)
+        return Math.abs(svg.getBoundingClientRect().width - (anchor?.getBoundingClientRect().width ?? 0))
+      }, pose)).toBeLessThan(2)
+    }
+  }
+
+  await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }))
+  await expect(ghost).toHaveAttribute('data-pose', 'farewell')
+  const farewell = page.getByRole('button', { name: 'Play Ghost farewell' })
+  await farewell.focus()
+  await expect(farewell).toBeFocused()
+  await farewell.press('Enter')
+  await expect.poll(() => ghost.evaluate((item) => item.getAnimations().length)).toBeGreaterThan(0)
+  await page.getByRole('link', { name: 'Back to top' }).click()
+  await expect(page).toHaveURL(/#top$/)
+  await expect(ghost).toHaveAttribute('data-pose', 'curious')
+  await expect(page.locator('.pixel-breach')).toHaveCount(0)
+})
+
+test('reduced motion presents static poses and a working verification panel', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/#workspace')
+  await expect(page.locator('.ghost-journey')).toBeHidden()
+  await expect(page.locator('[data-ghost-pose="detective"] svg')).toBeVisible()
+  await expect(page.locator('.pixel-breach')).toHaveCount(0)
+  await page.getByRole('tab', { name: 'Evidence' }).click()
+  await expect(page.getByRole('tabpanel')).toContainText('Expected outcome')
 })

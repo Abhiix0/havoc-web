@@ -40,5 +40,6 @@
 }
 
 @keyframes problem-line {
-  from { translate: 0 0.2em; opacity: 0.15; }
+  from { translate: 0 0.15em; clip-path: inset(0 0 100%); }
+  to { clip-path: inset(0 -0.15em -0.3em); }
 }

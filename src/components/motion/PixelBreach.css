@@ -12,3 +12,18 @@
   width: 100%;
   height: 100%;
 }
+
+.pixel-breach__wordmark {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--ghost-void);
+  font: 900 clamp(4rem, 18vw, 22rem)/1 var(--display-face);
+  letter-spacing: -.06em;
+  animation: breach-wordmark 240ms 320ms ease-out both;
+}
+
+@keyframes breach-wordmark {
+  to { opacity: 0; }
+}

@@ -1,4 +1,4 @@
-.get-havoc { position: relative; color: var(--ghost-void); background: var(--ghost-glacier); }
+.get-havoc { position: relative; overflow: clip; color: var(--ghost-void); background: var(--ghost-glacier); }
 .get-havoc__inner { position: relative; width: min(calc(100% - 2 * var(--editorial-gutter)), var(--content-wide)); min-height: max(43rem, 87svh); margin: auto; padding-block: clamp(4rem, 8vw, 8rem) 8rem; }
 .get-havoc h2 { position: relative; z-index: 1; width: max-content; max-width: 100%; margin: 0; font: 900 clamp(6rem, 15.3vw, 16rem)/.77 var(--display-face); letter-spacing: -.084em; }
 .get-havoc h2 span { display: block; font-size: .55em; line-height: .88; letter-spacing: -.07em; }
@@ -28,13 +28,13 @@
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .uncharted__contours { animation: uncharted-contours linear both; animation-timeline: view(); animation-range: entry 4% cover 45%; }
-    .uncharted__contours path { stroke-dasharray: 1; animation: uncharted-trace linear both; animation-timeline: view(); animation-range: entry 2% cover 37%; }
+    .uncharted__contours g { stroke-dasharray: 1; animation: uncharted-trace linear both; animation-timeline: view(); animation-range: entry 2% cover 37%; }
     .get-havoc h2 { animation: uncharted-heading linear both; animation-timeline: view(); animation-range: entry 5% cover 25%; }
   }
 }
 
 @keyframes uncharted-contours {
-  from { opacity: .08; scale: .965; }
+  from { opacity: .08; scale: .965; translate: 0 1rem; }
 }
 @keyframes uncharted-trace {
   from { stroke-dashoffset: 1; }

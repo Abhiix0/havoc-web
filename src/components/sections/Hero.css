@@ -14,7 +14,7 @@
   padding-top: 5.5rem;
 }
 
-.hero__content { position: relative; z-index: 3; }
+.hero__content { position: relative; z-index: 3; background: var(--ghost-void); }
 .hero__content h1 { margin: 0; font-family: var(--display-face); font-weight: 900; }
 .hero__content h1 span { display: block; white-space: nowrap; }
 .hero__content h1 .hero__accent { color: var(--ghost-glacier); }
@@ -27,7 +27,7 @@
 .hero__ghost { position: absolute; z-index: 2; }
 
 
-.hero__glacier { position: absolute; z-index: 1; background: var(--ghost-glacier); inset: 0; width: auto; height: auto; transform: none; opacity: 1; clip-path: polygon(100% 12%, 100% 80%, 76% 100%, 31% 100%); }
+.hero__glacier { position: absolute; z-index: 1; background: var(--ghost-glacier); inset: 12% 0 0 31%; clip-path: polygon(100% 0, 100% 77%, 65% 100%, 0 100%); }
 .hero__inner { z-index: auto; width: min(calc(100% - 2 * var(--editorial-gutter)), var(--content-wide)); grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr); }
 .hero__content h1 { font-size: clamp(4.25rem, 8vw, 9rem); line-height: 0.88; letter-spacing: -0.065em; }
 .hero__accent { font-style: italic; }
@@ -59,7 +59,7 @@
   .hero, .hero__inner { min-height: 0; }
   .hero__inner { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding: 6rem 0 2rem; }
   .hero__content h1 { font-size: clamp(3.55rem, 14.5vw, 6.25rem); }
-  .hero__glacier { clip-path: polygon(100% 51%, 100% 100%, 0 100%, 0 80%); }
+  .hero__glacier { inset: 53% 0 0; clip-path: polygon(100% 0, 100% 100%, 0 100%, 0 56%); }
   .hero__ghost { top: -5.5rem; left: 38%; }
   .hero__visual { margin-top: 5rem; }
   .hero-console { transform: rotate(-3deg); font-size: 0.625rem; }

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
-import { GhostAnchor } from '../motion/GhostJourney'
+import { GhostAnchor } from '../motion/GhostCharacter'
 import './Workspace.css'
 
 const views = [
@@ -64,7 +64,7 @@ export function Workspace() {
     <section className="workspace" id="workspace" tabIndex={-1} aria-labelledby="workspace-heading">
       <div className="workspace__inner">
         <div className="workspace__heading">
-          <h2 id="workspace-heading"><span>Investigate.</span><span>Verify.</span><em>Find the gaps.</em></h2>
+          <h2 id="workspace-heading"><span>Investigate.</span>{' '}<span>Verify.</span>{' '}<em>Find the gaps.</em></h2>
           <p>See what your tests missed.</p>
         </div>
         <div className="workspace__visual">

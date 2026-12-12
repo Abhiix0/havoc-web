@@ -1,4 +1,4 @@
-﻿import { GhostAnchor } from '../motion/GhostJourney'
+import { GhostAnchor } from '../motion/GhostCharacter'
 import { product } from '../../config/product'
 import { Navigation } from './Navigation'
 import './Hero.css'
@@ -11,9 +11,9 @@ export function Hero({ entered }: { entered: boolean }) {
       <div className="hero__inner">
         <div className="hero__content">
           <h1 id="hero-heading">
-            <span>Your code</span>
-            <span>works.</span>
-            <span>But is it</span>
+            <span>Your code</span>{' '}
+            <span>works.</span>{' '}
+            <span>But is it</span>{' '}
             <span className="hero__accent">ready?</span>
           </h1>
           <p className="hero__positioning">Production readiness. Backed by evidence.</p>

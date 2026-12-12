@@ -45,3 +45,7 @@ The five views share one boundary-test example. The passing execution, surviving
 ## V05 MCP evidence loop
 
 The SVG uses one viewBox for the nodes, connectors and travelling signal. The black Ghost pose sits on an anchor aligned to its node. The signal runs once when the diagram comes into view. Arrowheads, labels and the accessible description communicate the loop in the resting diagram. The caption identifies the diagram as conceptual. Review it with motion enabled and again with reduced motion.
+
+## V06 The Uncharted
+
+The release section layers irregular SVG contours, oversized type, the scarf pose and an angular foreground. The terrain sits above the shared Ghost, placing the lower silhouette behind the ridge. Contour and headline motion follow entry where scroll-driven CSS is supported. The release CTA requires an available release with a configured URL. The pre-release composition shows availability as text. Compare the position of the Ghost and topographic lines at desktop and mobile widths.

@@ -1,81 +1,40 @@
-.get-havoc {
-  background: var(--ghost-glacier);
-  color: var(--ghost-void);
-  scroll-margin-top: 4.75rem;
-}
-
-.get-havoc__inner {
-  width: min(calc(100% - (2 * var(--space-5))), var(--content-wide));
-  min-height: 24rem;
-  display: grid;
-  grid-template-columns: 0.65fr 1.35fr;
-  grid-template-rows: auto 1fr auto;
-  align-content: center;
-  gap: var(--space-3) var(--space-5);
-  margin-inline: auto;
-  padding-block: var(--space-7);
-}
-
-.get-havoc__inner > p {
-  grid-column: 1 / -1;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.get-havoc h2 {
-  margin: 0;
-  font-family: 'Fraunces', Georgia, serif;
-  font-size: clamp(4.5rem, 9vw, 9rem);
-  line-height: 0.82;
-  letter-spacing: -0.06em;
-}
-
-.get-havoc__actions {
-  display: grid;
-  align-content: start;
-  gap: 0.75rem;
-}
-
-.get-havoc__actions span,
-.get-havoc__actions a {
-  min-height: 3.25rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--ghost-void);
-  border-radius: 0.35rem;
-  font-family: 'Inter', sans-serif;
-  font-size: 0.875rem;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.get-havoc__actions span {
-  border-style: dashed;
-  opacity: 0.58;
-}
-
-.get-havoc__actions a {
-  color: var(--ghost-porcelain);
-  background: var(--ghost-void);
-}
-
-.get-havoc small {
-  grid-column: 1 / -1;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.68rem;
-  text-transform: uppercase;
-}
+.get-havoc { position: relative; color: var(--ghost-void); background: var(--ghost-glacier); }
+.get-havoc__inner { position: relative; width: min(calc(100% - 2 * var(--editorial-gutter)), var(--content-wide)); min-height: max(43rem, 87svh); margin: auto; padding-block: clamp(4rem, 8vw, 8rem) 8rem; }
+.get-havoc h2 { position: relative; z-index: 1; width: max-content; max-width: 100%; margin: 0; font: 700 clamp(6rem, 15.3vw, 16rem)/.77 var(--display-face); letter-spacing: -.084em; }
+.get-havoc h2 span { display: block; font-size: .55em; line-height: .88; letter-spacing: -.07em; }
+.get-havoc h2 em { display: block; font-synthesis: style; }
+.uncharted__copy { position: relative; z-index: 4; width: fit-content; margin-top: clamp(1.25rem, 3vw, 2.75rem); }
+.uncharted__copy p { margin: 0; font-size: clamp(1.05rem, 2.1vw, 1.7rem); font-weight: 500; }
+.get-havoc__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1.05rem; }
+.get-havoc__actions a { font-weight: 600; color: inherit; }
+.get-havoc__actions .uncharted__action { display: inline-flex; min-height: 44px; align-items: center; gap: .6rem; color: var(--ghost-porcelain); background: var(--ghost-void); border: 1px solid var(--ghost-void); padding: .6rem 1.15rem; border-radius: 999px; text-decoration: none; font-size: .85rem; }
+.get-havoc__actions a.uncharted__action:hover { color: var(--ghost-void); background: var(--ghost-glacier); }
+.uncharted__action span { transition: transform 180ms; }
+.uncharted__action:hover span { transform: translate(2px,-2px); }
+.uncharted__ghost { position: absolute; width: clamp(16rem, 36vw, 33rem); right: -2%; bottom: 22%; }
+.uncharted__contours, .uncharted__terrain { position: absolute; width: 100%; pointer-events: none; }
+.uncharted__contours { inset: 0; height: 100%; stroke: var(--ink-accent); stroke-width: 1.15; opacity: .43; }
+.uncharted__terrain { bottom: 0; left: 0; height: 48%; z-index: 3; }
+.uncharted__terrain-lines { fill: none; stroke: var(--ghost-glacier); stroke-width: 1.2; opacity: .58; }
 
 @media (max-width: 768px) {
-  .get-havoc__inner {
-    width: calc(100% - (2 * var(--space-3)));
-    grid-template-columns: 1fr;
-  }
+  .get-havoc__inner { min-height: clamp(36rem, 120vw, 42rem); padding-block: 4.5rem 18rem; }
+  .get-havoc h2 { font-size: clamp(4.7rem, 17.6vw, 8rem); }
+  .get-havoc h2 span { font-size: .73em; }
+  .uncharted__ghost { width: clamp(14rem, 66vw, 22rem); right: 0; bottom: 24%; }
+  .uncharted__terrain { height: 32%; }
+}
 
-  .get-havoc h2 {
-    font-size: clamp(3.75rem, 18vw, 6rem);
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .uncharted__contours { animation: uncharted-contours linear both; animation-timeline: view(); animation-range: entry 4% cover 45%; }
+    .get-havoc h2 { animation: uncharted-heading linear both; animation-timeline: view(); animation-range: entry 5% cover 25%; }
   }
+}
+
+@keyframes uncharted-contours {
+  from { opacity: .08; scale: .965; }
+}
+@keyframes uncharted-heading {
+  from { translate: 0 .16em; }
 }

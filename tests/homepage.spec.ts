@@ -26,7 +26,8 @@ test('download state remains unavailable', async ({ page }) => {
   await page.goto('/')
 
   await expect(page.getByText('Release unavailable')).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Download HAVOC' })).toBeDisabled()
+  await expect(page.getByRole('link', { name: 'Get HAVOC', exact: false }).last()).toHaveAttribute('href', '#download')
+  await expect(page.locator('#download').getByRole('link', { name: /get havoc/i })).toHaveCount(0)
 })
 
 test('primary section links resolve to landmarks', async ({ page }) => {

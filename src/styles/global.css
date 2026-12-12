@@ -144,7 +144,7 @@ body {
   --ink-accent: #14596a;
 }
 
-.ghost-anchor { display: block; width: clamp(110px, 22vw, 360px); aspect-ratio: 26 / 19; }
+:where(.ghost-anchor) { display: block; width: clamp(110px, 22vw, 360px); aspect-ratio: 26 / 19; }
 .skip-link { position: fixed; top: 0.75rem; left: var(--editorial-gutter); z-index: 100; padding: 0.75rem 1rem; color: var(--ghost-void); background: var(--ghost-glacier); }
 .skip-link:not(:focus) { clip-path: inset(50%); }
 .ghost-journey { display: none; position: absolute; top: 0; left: 0; width: 260px; transform-origin: top left; z-index: 2; pointer-events: none; }

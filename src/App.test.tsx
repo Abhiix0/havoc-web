@@ -28,13 +28,13 @@ describe('HAVOC homepage', () => {
     ).toBeInTheDocument()
   })
 
-  it('shows unavailable distribution honestly and links the repository', () => {
+  it('shows unavailable distribution honestly and omits an unverified repository', () => {
     render(<App />)
 
     expect(screen.getAllByText(/release unavailable|download unavailable/i).length)
       .toBeGreaterThan(0)
-    expect(screen.getAllByRole('link', { name: /source/i })[0])
-      .toHaveAttribute('href', product.websiteSourceRepositoryUrl)
+    expect(product.productRepositoryUrl).toBeNull()
+    expect(screen.queryByRole('link', { name: /github/i })).not.toBeInTheDocument()
   })
 
   it('connects primary section navigation to existing landmarks', () => {

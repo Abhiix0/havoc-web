@@ -1,9 +1,9 @@
 .workspace { background: var(--ghost-void); padding-block: clamp(5rem, 12vw, 14rem) clamp(4rem, 9vw, 9rem); }
 .workspace__inner { width: min(calc(100% - 2 * var(--editorial-gutter)), var(--content-wide)); margin: auto; display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); gap: clamp(1.6rem, 4vw, 5rem); align-items: center; }
 .workspace__heading { position: relative; z-index: 3; }
-.workspace__heading h2 { font: 700 clamp(2.8rem, 5.75vw, 7rem)/.94 var(--display-face); letter-spacing: -.064em; margin: 0; }
+.workspace__heading h2 { font: 900 clamp(2.8rem, 5.75vw, 7rem)/.94 var(--display-face); letter-spacing: -.064em; margin: 0; }
 .workspace__heading h2 > * { display: block; }
-.workspace__heading em { color: var(--ghost-glacier); font-synthesis: style; }
+.workspace__heading em { color: var(--ghost-glacier); font-size: .89em; }
 .workspace__heading p { margin: 1.5rem 0 0; }
 .workspace__visual { position: relative; }
 .workspace__ghost { position: absolute; width: clamp(9rem, 17vw, 17rem); top: calc(-1 * clamp(4rem, 9.5vw, 8.8rem)); right: 18%; }

@@ -1,56 +1,32 @@
 @font-face {
   font-family: 'Fraunces';
-  src: url('/fonts/Fraunces-500.ttf') format('truetype');
+  src: url('/fonts/fraunces-latin-wght-normal.woff2') format('woff2');
   font-style: normal;
-  font-weight: 500;
+  font-weight: 100 900;
   font-display: swap;
 }
 
 @font-face {
   font-family: 'Fraunces';
-  src: url('/fonts/Fraunces-700.ttf') format('truetype');
-  font-style: normal;
-  font-weight: 700;
+  src: url('/fonts/fraunces-latin-wght-italic.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 100 900;
   font-display: swap;
 }
 
 @font-face {
   font-family: 'Inter';
-  src: url('/fonts/Inter-400.ttf') format('truetype');
+  src: url('/fonts/inter-latin-wght-normal.woff2') format('woff2');
   font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Inter';
-  src: url('/fonts/Inter-500.ttf') format('truetype');
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Inter';
-  src: url('/fonts/Inter-600.ttf') format('truetype');
-  font-style: normal;
-  font-weight: 600;
+  font-weight: 100 900;
   font-display: swap;
 }
 
 @font-face {
   font-family: 'JetBrains Mono';
-  src: url('/fonts/JetBrainsMono-400.ttf') format('truetype');
+  src: url('/fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2');
   font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'JetBrains Mono';
-  src: url('/fonts/JetBrainsMono-500.ttf') format('truetype');
-  font-style: normal;
-  font-weight: 500;
+  font-weight: 100 800;
   font-display: swap;
 }
 
@@ -153,7 +129,7 @@ body {
 :root:has(.ghost-journey[data-active]) .ghost-anchor .journey-ghost { visibility: hidden; }
 .journey-ghost { display: block; width: 100%; overflow: visible; color: var(--ghost-void); }
 [data-pose='curious'] { clip-path: inset(0 0 26%); }
-.journey-body, .journey-hands { fill: var(--ghost-porcelain); stroke: currentColor; stroke-width: 4; }
+.journey-body, .journey-hands { fill: var(--ghost-porcelain); stroke: currentColor; stroke-width: 4; transition: fill 180ms, opacity 160ms; }
 .journey-eyes { fill: currentColor; }
 .journey-brows, .journey-mouth, .journey-frown, .journey-wink { fill: none; stroke: currentColor; stroke-width: 3.5; stroke-linecap: round; }
 .journey-scarf, .journey-lens { fill: var(--ghost-glacier); stroke: currentColor; stroke-width: 4; stroke-linejoin: round; }
@@ -163,3 +139,24 @@ body {
 [data-pose='farewell'] .journey-right-eye, [data-pose='symbol'] .journey-hands { opacity: 0; }
 [data-pose='symbol'] .journey-body { fill: var(--ghost-void); }
 [data-pose='symbol'] .journey-eyes { fill: var(--ghost-porcelain); }
+.journey-scarf-tail { transform-origin: 155px 99px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ghost-journey [data-pose='heroic'] .journey-scarf-tail { animation: scarf-unfurl 550ms ease-out both; }
+  .ghost-journey [data-pose='farewell'] .journey-right-eye { animation: farewell-eye 520ms both; }
+  .ghost-journey [data-pose='farewell'] .journey-wink { animation: farewell-wink 520ms both; }
+}
+
+@keyframes scarf-unfurl {
+  from { transform: rotate(22deg) scaleX(.65); }
+}
+
+@keyframes farewell-eye {
+  0%, 65% { opacity: 1; }
+  85%, 100% { opacity: 0; }
+}
+
+@keyframes farewell-wink {
+  0%, 65% { opacity: 0; }
+  85%, 100% { opacity: 1; }
+}

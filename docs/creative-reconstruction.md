@@ -53,3 +53,7 @@ The release section layers irregular SVG contours, oversized type, the scarf pos
 ## V07 signature
 
 The footer sets the wordmark in SVG text so it can occupy the width while remaining an accessible graphic. The shared character approaches behind the foreground lettering. The scarf survives the pose change. A transparent native button activates a short duck on the shared SVG using Web Animations, and the reduced-motion view presents the static farewell. Tab to the Ghost control, press Enter and then use Back to top to verify the journey restores the opening pose.
+
+## V08 responsive integration
+
+The journey now settles briefly at its anchors, limits lateral travel at viewport edges and recalculates after font loading. A second browser review exposed a clipped footer wordmark and Ghost hands that sat too far above it. The SVG text now leaves room for italic overhang and the anchor sits closer to the capitals. The Workspace headline emphasis is smaller so it can fit on one line at typical desktop widths. Licensed WOFF2 assets supply actual Fraunces Black and italic, Inter and JetBrains Mono. The unused showcase and superseded TTFs were removed.

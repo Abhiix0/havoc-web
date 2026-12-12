@@ -39,7 +39,7 @@ export function Footer() {
           <GhostAnchor pose="farewell" className="footer__ghost" />
           <button className="footer__farewell" type="button" onClick={playFarewell} aria-label="Play Ghost farewell" />
           <svg className="footer__wordmark" viewBox="0 0 1000 220" role="img" aria-label="HAVOC">
-            <text x="1" y="204" textLength="998" lengthAdjust="spacingAndGlyphs">HAVOC</text>
+            <text x="4" y="204" textLength="963" lengthAdjust="spacingAndGlyphs">HAVOC</text>
           </svg>
         </div>
         <div className="footer__bottom">

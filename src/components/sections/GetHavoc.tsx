@@ -23,7 +23,7 @@ export function GetHavoc() {
     <section className="get-havoc" id="download" tabIndex={-1} aria-labelledby="download-heading">
       <svg aria-hidden="true" className="uncharted__contours" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice">
         <g fill="none" vectorEffect="non-scaling-stroke">
-          {[...summitContours, ...valleyContours].map((path) => <path d={path} key={path} />)}
+          {[...summitContours, ...valleyContours].map((path) => <path d={path} pathLength="1" key={path} />)}
         </g>
       </svg>
       <div className="get-havoc__inner">

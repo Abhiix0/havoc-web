@@ -21,5 +21,8 @@ Copyright 2020 The JetBrains Mono Project Authors.
 The SIL Open Font License 1.1 applies to these font families:
 https://openfontlicense.org/open-font-license-official-text/
 
-Font source:
-https://fonts.google.com/
+The Latin WOFF2 files come from Fontsource Variable. Full license texts are distributed alongside them.
+
+- Fraunces 5.3.2
+- Inter 5.3.2
+- JetBrains Mono 5.3.1

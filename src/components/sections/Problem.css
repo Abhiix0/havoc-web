@@ -18,12 +18,12 @@
   position: relative;
   z-index: 3;
   margin: 0;
-  font: 700 clamp(3rem, 7.9vw, 9rem)/0.92 var(--display-face);
+  font: 900 clamp(3rem, 7.9vw, 9rem)/0.92 var(--display-face);
   letter-spacing: -0.068em;
 }
 
 .problem h2 > * { display: block; }
-.problem em { font-synthesis: style; }
+.problem em { }
 .problem__ghost { width: clamp(10rem, 28vw, 27rem); align-self: end; margin-bottom: -1rem; margin-left: -2rem; }
 
 @media (max-width: 768px) {

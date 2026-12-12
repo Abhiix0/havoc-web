@@ -140,7 +140,7 @@ export function PixelBreach({ onComplete }: PixelBreachProps) {
         if (elapsed < 560) {
           context.globalAlpha = 1 - Math.max(0, elapsed - 320) / 240
           context.fillStyle = '#0C0E10'
-          context.font = `700 ${Math.max(64, width * 0.18)}px Fraunces, Georgia, serif`
+          context.font = `900 ${Math.max(64, width * 0.18)}px Fraunces, Georgia, serif`
           context.textAlign = 'center'
           context.textBaseline = 'middle'
           context.fillText('HAVOC', width / 2, height / 2)

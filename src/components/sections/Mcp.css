@@ -1,8 +1,8 @@
 .mcp { color: var(--ghost-void); background: var(--ghost-porcelain); padding-block: clamp(4rem, 9vw, 9rem); }
 .mcp__inner { width: min(calc(100% - 2 * var(--editorial-gutter)), var(--content-wide)); margin: auto; display: grid; grid-template-columns: minmax(0,.89fr) minmax(0,1.11fr); align-items: center; gap: clamp(1rem, 5vw, 5rem); }
 .mcp__copy { position: relative; z-index: 3; }
-.mcp h2 { font: 700 clamp(3rem, 5.9vw, 7rem)/.91 var(--display-face); letter-spacing: -.063em; margin: 0; }
-.mcp em { color: var(--ink-accent); font-synthesis: style; }
+.mcp h2 { font: 900 clamp(3rem, 5.9vw, 7rem)/.91 var(--display-face); letter-spacing: -.063em; margin: 0; }
+.mcp em { color: var(--ink-accent); }
 .mcp p { margin: 1.5rem 0 0; }
 .mcp__diagram { position: relative; margin: 0; width: 100%; }
 .mcp__diagram > svg { display: block; width: 100%; }

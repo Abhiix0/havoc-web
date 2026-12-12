@@ -13,6 +13,8 @@ export type ProductDistribution = {
 export type ProductMetadata = {
   name: 'HAVOC'
   description: string
+  productRepositoryUrl: string | null
+  websiteSourceRepositoryUrl: string
   distribution: ProductDistribution
 }
 
@@ -20,6 +22,8 @@ export const product: ProductMetadata = {
   name: 'HAVOC',
   description:
     'Evidence-driven production readiness workspace for developers and AI coding agents.',
+  productRepositoryUrl: null,
+  websiteSourceRepositoryUrl: 'https://github.com/Abhiix0/havoc-web',
   distribution: {
     releaseUrl: null,
     documentationUrl: null,

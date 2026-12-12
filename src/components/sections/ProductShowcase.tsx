@@ -15,29 +15,57 @@ export function ProductShowcase() {
             <i />
           </span>
           <span>HAVOC</span>
+          <span className="product-showcase__document">verification / repository</span>
+          <i />
         </div>
 
         <div className="product-showcase__body">
           <aside className="product-showcase__rail" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-            <i />
-            <i />
+            <b>01</b><b>02</b><b>03</b><b>04</b><b>05</b>
           </aside>
 
+          <div className="product-showcase__repository">
+            <span>Repository</span>
+            <b>src / services</b>
+            <b>src / runtime</b>
+            <b>tests / evidence</b>
+            <b>analysis / findings</b>
+          </div>
+
           <div className="product-showcase__editor">
-            <span className="product-showcase__label">WORKSPACE / PREVIEW</span>
-            <div className="product-showcase__code" aria-hidden="true">
-              <i /><i /><i /><i /><i /><i /><i /><i />
+            <div className="product-showcase__editor-head">
+              <span>Verification evidence</span>
+              <i>ILLUSTRATIVE</i>
+            </div>
+            <div className="product-showcase__analysis">
+              <div>
+                <span>Repository analysis</span>
+                <i />
+              </div>
+              <div>
+                <span>Controlled execution</span>
+                <i />
+              </div>
+              <div>
+                <span>Mutation analysis</span>
+                <i />
+              </div>
+              <div>
+                <span>Findings</span>
+                <i />
+              </div>
+            </div>
+            <div className="product-showcase__evidence">
+              <span>Evidence output</span>
+              <b /><b /><b /><b />
             </div>
           </div>
 
           <aside className="product-showcase__status">
-            <strong>Verification</strong>
-            <div><span>Evidence</span><i /></div>
-            <div><span>Failures</span><i /></div>
-            <div><span>Unverified</span><i /></div>
+            <strong>Findings</strong>
+            <div><span>Evidence</span><i className="status-evidence" /></div>
+            <div><span>Needs review</span><i className="status-review" /></div>
+            <div><span>Not observed</span><i className="status-gap" /></div>
             <b>ILLUSTRATIVE</b>
           </aside>
         </div>

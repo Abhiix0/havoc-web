@@ -12,7 +12,7 @@ export function GetHavoc() {
             Release unavailable
           </span>
           <a
-            href={product.distribution.repositoryUrl}
+            href={product.productRepositoryUrl ?? product.websiteSourceRepositoryUrl}
             target="_blank"
             rel="noreferrer"
           >

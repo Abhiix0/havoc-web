@@ -1,4 +1,5 @@
 import { Ghost } from '../ui/Ghost'
+import { product } from '../../config/product'
 import { Navigation } from './Navigation'
 import { ProductShowcase } from './ProductShowcase'
 import './Hero.css'
@@ -34,7 +35,7 @@ export function Hero() {
             </button>
             <a
               className="hero__action hero__action--github"
-              href="https://github.com/Abhiix0/havoc-web"
+              href={product.websiteSourceRepositoryUrl}
               target="_blank"
               rel="noreferrer"
             >

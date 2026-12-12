@@ -13,7 +13,7 @@ export function Footer() {
           <a href="#problem">Problem</a>
           <a href="#workspace">Workspace</a>
           <a href="#mcp">MCP</a>
-          <a href={product.distribution.repositoryUrl} target="_blank" rel="noreferrer">
+          <a href={product.websiteSourceRepositoryUrl} target="_blank" rel="noreferrer">
             GitHub
           </a>
         </nav>

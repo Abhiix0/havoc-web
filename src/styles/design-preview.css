@@ -1,0 +1,111 @@
+.design-preview {
+  min-height: 100vh;
+  background: var(--surface-page);
+}
+
+.design-preview__hero {
+  background: var(--surface-raised);
+}
+
+.design-preview__eyebrow,
+.preview-label,
+.preview-mono,
+.ghost-stage figcaption {
+  color: var(--text-accent);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.design-preview__lede {
+  max-width: var(--content-narrow);
+  margin: var(--space-5) 0 0;
+  color: var(--text-secondary);
+  font-size: clamp(1.125rem, 1.5vw, 1.5rem);
+  line-height: 1.55;
+}
+
+.preview-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.preview-grid article:first-child {
+  grid-column: span 7;
+}
+
+.preview-grid article:last-child {
+  grid-column: 9 / -1;
+}
+
+.preview-grid h1 {
+  margin: var(--space-3) 0 0;
+  max-width: 12ch;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(3.5rem, 9vw, 7.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.055em;
+}
+
+.preview-interface {
+  margin: var(--space-3) 0 var(--space-5);
+  color: var(--text-secondary);
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  line-height: 1.55;
+}
+
+.ghost-stage {
+  min-height: 18rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: var(--space-5);
+}
+
+.ghost-stage figure {
+  min-height: 15rem;
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  margin: 0;
+  border: var(--border-width) solid var(--border-subtle);
+  border-radius: var(--radius-medium);
+  background: var(--surface-panel);
+  padding: var(--space-4);
+}
+
+.ghost-stage .ghost--primary {
+  width: min(100%, 13rem);
+}
+
+.ghost-stage .ghost--peeking {
+  width: min(100%, 11rem);
+}
+
+.ghost-stage .ghost--icon {
+  width: 5.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.interaction-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+@media (max-width: 768px) {
+  .preview-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .preview-grid article:first-child,
+  .preview-grid article:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .ghost-stage {
+    grid-template-columns: 1fr;
+  }
+}

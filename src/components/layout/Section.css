@@ -1,0 +1,10 @@
+.section {
+  width: 100%;
+  border-bottom: var(--border-width) solid var(--border-subtle);
+}
+
+.section__inner {
+  width: min(calc(100% - (2 * var(--space-4))), var(--content-wide));
+  margin-inline: auto;
+  padding-block: var(--space-7);
+}

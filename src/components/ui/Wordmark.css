@@ -1,0 +1,22 @@
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.12em;
+  color: var(--text-primary);
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(2.5rem, 8vw, 7rem);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 0.9;
+}
+
+.wordmark__ghost {
+  width: 0.34em;
+  height: 0.34em;
+  align-self: flex-start;
+  transform: translateY(-0.16em);
+}
+
+.wordmark--compact {
+  font-size: clamp(1.75rem, 4vw, 3.25rem);
+}

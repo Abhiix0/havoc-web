@@ -1,0 +1,5 @@
+.ghost {
+  display: block;
+  fill: var(--ghost-porcelain);
+  overflow: visible;
+}

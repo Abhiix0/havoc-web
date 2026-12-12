@@ -1,3 +1,4 @@
+import { product } from '../../config/product'
 import { Wordmark } from '../ui/Wordmark'
 import './Navigation.css'
 
@@ -10,19 +11,21 @@ export function Navigation() {
         </a>
 
         <div className="navigation__links">
-          <a href="#top">Product</a>
-          <a href="#product-preview" aria-label="View the MCP product preview">
-            MCP
-          </a>
+          <a href="#problem">Problem</a>
+          <a href="#workspace">Workspace</a>
+          <a href="#mcp">MCP</a>
+          {product.distribution.documentationUrl && (
+            <a href={product.distribution.documentationUrl}>Docs</a>
+          )}
         </div>
 
-        <span
+        <a
           className="navigation__download navigation__download--unavailable"
-          aria-disabled="true"
+          href="#download"
           title="Release download is not available yet"
         >
           Download unavailable
-        </span>
+        </a>
       </nav>
     </header>
   )

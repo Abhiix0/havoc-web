@@ -1,5 +1,10 @@
 export type ProductDistribution = {
   releaseUrl: string | null
+  documentationUrl: string | null
+  repositoryUrl: string
+  license: string | null
+  releaseVersion: string | null
+  installerAvailable: boolean
   installationCommand: string | null
   supportedPlatforms: readonly string[]
   supportedLanguages: readonly string[]
@@ -17,6 +22,11 @@ export const product: ProductMetadata = {
     'Evidence-driven production readiness workspace for developers and AI coding agents.',
   distribution: {
     releaseUrl: null,
+    documentationUrl: null,
+    repositoryUrl: 'https://github.com/Abhiix0/havoc-web',
+    license: null,
+    releaseVersion: null,
+    installerAvailable: false,
     installationCommand: null,
     supportedPlatforms: [],
     supportedLanguages: [],

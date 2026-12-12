@@ -23,8 +23,8 @@ export function Ghost({
         viewBox="0 0 64 64"
         role={title ? 'img' : undefined}
       >
-        <path d="M12 50V30C12 15 22 7 33 7s19 8 19 23v20l-9-6-8 6-8-6-9 6z" />
-        <ellipse cx="29" cy="27" rx="4" ry="7" fill="#0C0E10" />
+        <path d="M10 52V31C10 15 21 6 33 6c13 0 21 9 21 24v22l-10-7-8 7-8-7-8 7z" />
+        <ellipse cx="28" cy="27" rx="4" ry="7" fill="#0C0E10" />
         <ellipse cx="40" cy="27" rx="4" ry="7" fill="#0C0E10" />
       </svg>
     )
@@ -38,9 +38,9 @@ export function Ghost({
         viewBox="0 0 180 150"
         role={title ? 'img' : undefined}
       >
-        <path d="M9 137C23 102 28 60 54 31c21-23 57-23 78-5 20 17 28 50 39 111l-28-16-20 16-20-16-20 16-20-16z" />
-        <ellipse cx="87" cy="62" rx="7" ry="11" fill="#0C0E10" />
-        <ellipse cx="108" cy="62" rx="7" ry="11" fill="#0C0E10" />
+        <path d="M8 138C18 105 26 68 47 39 66 12 104 9 132 28c29 20 35 65 40 110l-27-17-22 17-20-17-21 17-24-17z" />
+        <ellipse cx="86" cy="65" rx="7" ry="12" fill="#0C0E10" />
+        <ellipse cx="108" cy="62" rx="7" ry="12" fill="#0C0E10" />
         <path d="M23 137l18-12 20 12 20-12 20 12 20-12 23 12" fill="none" stroke="#0C0E10" strokeWidth="5" />
       </svg>
     )
@@ -53,9 +53,9 @@ export function Ghost({
       viewBox="0 0 220 180"
       role={title ? 'img' : undefined}
     >
-      <path d="M12 170C25 132 31 74 66 33c27-31 76-28 101 5 26 35 18 91 41 132l-38-25-30 25-30-25-30 25z" />
-      <ellipse cx="105" cy="78" rx="10" ry="16" fill="#0C0E10" />
-      <ellipse cx="133" cy="78" rx="10" ry="16" fill="#0C0E10" />
+      <path d="M10 170C22 132 30 78 60 38 86 4 139 7 168 40c31 35 24 91 42 130l-40-26-31 26-31-26-31 26z" />
+      <ellipse cx="104" cy="80" rx="10" ry="16" fill="#0C0E10" />
+      <ellipse cx="134" cy="80" rx="10" ry="16" fill="#0C0E10" />
       <path d="M35 170l21-20 28 20 28-20 28 20 29-20 39 20" fill="none" stroke="#0C0E10" strokeWidth="7" />
     </svg>
   )

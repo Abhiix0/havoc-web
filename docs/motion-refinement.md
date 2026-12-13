@@ -40,3 +40,7 @@ The hero's Glacier field is a standalone SVG plane with one continuous edge. The
 ## R14 responsive compositions
 
 Tablet and short landscape use a shallower panel angle and independent headline and padding rules. Small portrait views retain the boundary review and comparison in a full-width console. The decorative duplicate file rail is omitted only at that size. Workspace tabs and MCP labels gain type size, and Uncharted uses a narrower, higher anchor above the portrait terrain. The viewport matrix checks text range rectangles in addition to document width. Review the 320 px portrait beside the 820 px tablet and 844 px landscape captures to see the composition changes.
+
+## R15 tactile and keyboard feedback
+
+All Workspace views now occupy the same grid area and contribute to its measured size. Hidden panels are invisible and inert, preserving one accessible tabpanel while keeping the frame steady. Native tabs and navigation retain focus behavior. The primary controls gain quiet hover and press feedback, with a directional arrow on the hero action and return link. In the browser, switch from Analysis through Evidence at 320 px and check that the frame stays put and Tab enters only the current panel.

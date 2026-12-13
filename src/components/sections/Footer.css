@@ -27,3 +27,8 @@
   .footer__bottom { display: grid; grid-template-columns: 1fr auto; }
   .footer__bottom small { grid-column: 1 / -1; }
 }
+
+.footer__bottom a span { transition: transform 160ms; }
+@media (hover: hover) {
+  .footer__bottom a:hover span { transform: translateY(-2px); }
+}

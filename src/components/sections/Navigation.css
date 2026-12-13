@@ -112,3 +112,12 @@
   .navigation__inner { gap: .55rem; }
   .navigation__download { white-space: nowrap; padding-inline: .65rem; }
 }
+
+.navigation__links a { display: inline-flex; align-items: center; min-height: 44px; transition: color 150ms; }
+.navigation__download { min-height: 44px; }
+.navigation__download, .navigation__menu { transition: background-color 160ms, color 160ms, border-color 160ms; }
+@media (hover: hover) {
+  .navigation__download:hover { background: var(--ghost-frost); }
+  .navigation__menu:hover { border-color: var(--ghost-glacier); }
+}
+.navigation__download:active, .navigation__menu:active { border-color: var(--ghost-porcelain); }

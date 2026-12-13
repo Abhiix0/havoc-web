@@ -86,9 +86,11 @@ export function Workspace() {
                 <span>src/limits.ts</span>
                 <span>tests/limits.test.ts</span>
               </div>
+            <div className="workspace__panels">
             {views.map(({ title, rows }, index) => (
               <div key={title} className="workspace__panel" id={`verification-panel-${index}`}
-                role="tabpanel" tabIndex={0} aria-labelledby={`verification-tab-${index}`} hidden={selected !== index}>
+                role="tabpanel" tabIndex={selected === index ? 0 : -1} aria-labelledby={`verification-tab-${index}`}
+                hidden={selected !== index} inert={selected !== index}>
                 <h3>{title}</h3>
                 <ul>
                   {rows.map(([label, detail, result]) => (
@@ -100,6 +102,7 @@ export function Workspace() {
                 </ul>
               </div>
             ))}
+            </div>
             </div>
           </div>
         </div>

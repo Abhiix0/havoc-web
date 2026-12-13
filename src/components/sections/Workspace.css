@@ -13,7 +13,7 @@
 .workspace__tabs { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); border-bottom: 1px solid var(--ghost-alloy); }
 .workspace__tabs button { position: relative; padding: .5rem .1rem; min-height: 44px; border: 0; color: var(--ghost-frost); background: transparent; font: 600 clamp(.65rem,1.1vw,.9rem) Inter,sans-serif; cursor: pointer; }
 .workspace__tabs button[aria-selected='true'] { background: var(--ghost-graphite); color: var(--ghost-glacier); box-shadow: inset 0 -2px var(--ghost-glacier); }
-.workspace__tabs button:focus-visible { z-index: 1; }
+.workspace__tabs button:focus-visible { z-index: 1; outline: 2px solid var(--ghost-glacier); outline-offset: -4px; }
 .workspace__panel { padding: 1rem; }
 .workspace__panel:focus-visible { outline: 2px solid var(--ghost-glacier); outline-offset: -3px; }
 .workspace__panel h3 { margin: 0 0 1rem; font-size: 1.1rem; }
@@ -58,3 +58,12 @@
   .workspace__tabs button { font-size: clamp(.67rem, 2.72vw, .83rem); }
   .workspace__tree { padding-block: .7rem; }
 }
+
+.workspace__panels { display: grid; grid-template-columns: minmax(0, 1fr); }
+.workspace__panel { grid-area: 1 / 1; }
+.workspace__panel[hidden] { display: block; visibility: hidden; }
+.workspace__tabs button { transition: background-color 140ms, color 140ms; }
+@media (hover: hover) {
+  .workspace__tabs button:hover { background: var(--ghost-slate); color: var(--ghost-porcelain); }
+}
+.workspace__tabs button:active { box-shadow: inset 0 -2px var(--ghost-ash); }

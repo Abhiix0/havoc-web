@@ -3,6 +3,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 import { GhostCharacter, GhostForegroundHands } from './GhostCharacter'
+import { clamp, curve, mix, poses, routes, windowProgress } from './ghostRoutes'
 
 export function GhostJourney() {
   const layer = useRef<HTMLDivElement>(null)
@@ -19,9 +20,15 @@ export function GhostJourney() {
 
     media.add('(prefers-reduced-motion: no-preference)', () => {
       let points: { x: number; y: number; width: number; stop: number; pose: string }[] = []
-      const ease = gsap.parseEase('power2.inOut')
       const svg = root.querySelector('svg')
+      const light = '#ecedef'
+      const dark = '#0c0e10'
+      const bodyColor = gsap.utils.interpolate(light, dark)
+      let viewport = innerWidth
+      let lastScroll = -1
       const measure = () => {
+        viewport = innerWidth
+        lastScroll = -1
         const scroll = window.scrollY
         const max = ScrollTrigger.maxScroll(window)
         points = anchorElements.map((anchor, index) => {
@@ -35,22 +42,54 @@ export function GhostJourney() {
         })
       }
       const render = (scroll: number) => {
+        if (scroll === lastScroll || points.length !== poses.length) return
+        lastScroll = scroll
         const next = points.findIndex((point) => point.stop > scroll)
-        const from = points[next < 0 ? points.length - 1 : Math.max(0, next - 1)]
-        const to = points[next < 0 ? points.length - 1 : next]
-        const progress = Math.min(1, Math.max(0, (scroll - from.stop) / Math.max(1, to.stop - from.stop)))
-        const t = ease(gsap.utils.clamp(0, 1, (progress - 0.08) / 0.84))
-        const arc = Math.sin(t * Math.PI)
-        const width = gsap.utils.interpolate(from.width, to.width, t)
-        const x = Math.min(innerWidth - width, gsap.utils.interpolate(from.x, to.x, t) + arc * Math.min(64, innerWidth * 0.06))
-        const y = gsap.utils.interpolate(from.y, to.y, t) - arc * Math.min(85, innerWidth * 0.08)
-        const pose = t < 0.5 ? from.pose : to.pose
-        const angle = arc * (innerWidth < 768 ? 4 : 12) - (pose === 'skeptical' ? 4 * (1 - arc) : 0)
-        const transform = `translate3d(${x}px, ${y}px, 0) rotate(${angle}deg) scale(${width / 260})`
+        const index = next < 0 ? routes.length - 1 : Math.max(0, next - 1)
+        const from = points[index]
+        const to = points[index + 1]
+        const route = routes[index]
+        const compact = viewport < 900 ? .38 : 1
+        const progress = clamp((scroll - from.stop) / Math.max(1, to.stop - from.stop))
+        const travel = windowProgress(progress, route.release, 1 - route.settle)
+        const shape = windowProgress(progress, route.change[0], route.change[1])
+        const scaleProgress = index === 2 ? windowProgress(progress, .08, .7) : travel
+        const width = mix(from.width, to.width, scaleProgress)
+        const x = Math.min(viewport - width, Math.max(0, curve(from.x, from.x + route.exit * compact,
+          to.x + route.entry * compact, to.x, travel)))
+        const distance = to.y - from.y
+        const y = curve(from.y, from.y + distance * .24 - route.lift * compact,
+          to.y - distance * .24 + route.lift * compact * .27, to.y, travel)
+        const float = Math.sin(Math.PI * travel)
+        const angle = float * route.angle * compact - 4 * (index === 0 ? shape : index === 1 ? 1 - shape : 0)
+        const transform = `translate3d(${x}px, ${y}px, 0) rotate(${angle}deg) scale(${width / 260}) scaleY(${1 + float * .045})`
+        const pose = shape < .5 ? from.pose : to.pose
         root.style.transform = transform
-        if (svg && svg.dataset.pose !== pose) svg.dataset.pose = pose
-        hands.hidden = pose !== 'farewell'
-        if (!hands.hidden) hands.style.transform = transform
+        const channel = (name: typeof poses[number]) =>
+          (from.pose === name ? 1 - shape : 0) + (to.pose === name ? shape : 0)
+        const symbol = channel('symbol')
+        const farewell = channel('farewell')
+        const scarf = channel('heroic') + farewell
+        const grip = Math.max(channel('curious'), farewell)
+        const wink = windowProgress(farewell, .82, 1)
+        if (svg) {
+          if (svg.dataset.pose !== pose) svg.dataset.pose = pose
+          svg.style.setProperty('--ghost-body', bodyColor(symbol))
+          svg.style.setProperty('--ghost-eye', bodyColor(1 - symbol))
+          svg.style.setProperty('--ghost-doubt', String(channel('skeptical')))
+          svg.style.setProperty('--ghost-lens', String(channel('detective')))
+          svg.style.setProperty('--ghost-scarf', String(scarf))
+          svg.style.setProperty('--ghost-tail-turn', `${(1 - scarf) * 26}deg`)
+          svg.style.setProperty('--ghost-wink', String(wink))
+          svg.style.setProperty('--ghost-hand-opacity', String((1 - symbol) * (1 - farewell)))
+          svg.style.setProperty('--ghost-hand-drop', `${(1 - grip) * float * 13}px`)
+          svg.style.setProperty('--ghost-mask', `${grip * 27}%`)
+        }
+        hands.hidden = farewell === 0
+        if (!hands.hidden) {
+          hands.style.transform = transform
+          hands.style.opacity = String(farewell)
+        }
       }
       const trigger = ScrollTrigger.create({
         start: 0,

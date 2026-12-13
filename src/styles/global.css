@@ -163,3 +163,16 @@ body {
   0%, 65% { opacity: 0; }
   85%, 100% { opacity: 1; }
 }
+
+/* The live SVG samples continuous channels. Anchor SVGs keep their discrete fallback poses. */
+.ghost-journey .journey-ghost { clip-path: none; }
+.ghost-journey .journey-body { fill: var(--ghost-body); clip-path: inset(0 0 var(--ghost-mask)); transition: none; }
+.ghost-journey .journey-eyes { fill: var(--ghost-eye); }
+.ghost-journey :is(.journey-brows,.journey-frown) { opacity: var(--ghost-doubt); }
+.ghost-journey .journey-lens { opacity: var(--ghost-lens); }
+.ghost-journey :is(.journey-mouth,.journey-scarf) { opacity: var(--ghost-scarf); }
+.ghost-journey .journey-scarf-tail { animation: none; transform: rotate(var(--ghost-tail-turn)); }
+.ghost-journey .journey-wink { opacity: var(--ghost-wink); animation: none; }
+.ghost-journey .journey-right-eye { opacity: calc(1 - var(--ghost-wink)); animation: none; }
+.ghost-journey .journey-hands { opacity: var(--ghost-hand-opacity); translate: 0 var(--ghost-hand-drop); }
+.ghost-journey :is(.journey-brows,.journey-frown,.journey-lens,.journey-mouth,.journey-scarf,.journey-wink,.journey-hands) { transition: none; }

@@ -20,3 +20,9 @@ These are trace-window aggregates, distinct from Lighthouse simulated TBT. The t
 The desktop render shows the Glacier interruption near the console, surplus empty panel space and terrain cutting across both Ghost hands. The mobile Workspace has small tabs and little repository context. Source inspection confirms that the animated Ghost changes its pose tag at one midpoint, with the same sine arc reused across all five transitions. Section CSS view timelines are guarded by feature queries. The previous 83 Lighthouse score and 711 ms TBT are historical values.
 
 Use the capture script under playwright-report/refinement to reproduce the viewport and interaction samples while the production preview runs on port 4173. Open the trace JSON in Chrome Performance to inspect event timing and main-thread attribution. Keep the generated captures and traces outside Git.
+
+The fresh R10 Lighthouse 13.8 mobile baseline returned Performance 82, Accessibility 100, Best Practices 100, SEO 100, LCP 0.767 s, CLS 0 and TBT 760 ms. Its raw report is baseline/lighthouse.json.
+
+## R11 continuous Ghost routes
+
+GhostJourney measures the same six anchor boxes and applies five endpoint-relative cubic curves from ghostRoutes.ts. The route controls describe departure, travel timing, the transformation window and arrival. SVG color, accessories, brows, hand visibility and the wink are sampled independently from scroll progress. Forward and reverse positions therefore resolve to the same fractional pose. Native scrolling remains the clock. A fixed smoothing delay would add lag during anchor navigation, so eased cubic travel and channel windows provide the continuity instead. The discrete pose tag remains available to existing selectors, but the visible channels are continuous. For manual review, stop partway from Hero to Problem, reverse, and inspect the brow and hand values in the live SVG.

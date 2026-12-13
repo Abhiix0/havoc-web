@@ -196,3 +196,27 @@ test('reduced motion presents static poses and a working verification panel', as
   await page.getByRole('tab', { name: 'Evidence' }).click()
   await expect(page.getByRole('tabpanel')).toContainText('Expected outcome')
 })
+
+test('Ghost channels are reversible within a transition and respond to live reduced motion', async ({ page }) => {
+  await page.goto('/')
+  const ghost = page.locator('.ghost-journey[data-active] svg')
+  await expect(ghost).toBeVisible()
+  const target = await page.locator('[data-ghost-pose="skeptical"]').evaluate(
+    (anchor) => Math.round((anchor.getBoundingClientRect().top + scrollY - innerHeight * .33) * .56),
+  )
+  async function seek(top: number) {
+    await page.evaluate(async (value) => {
+      scrollTo({ top: value, behavior: 'instant' })
+      await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))
+    }, top)
+    return ghost.evaluate((element) => Number((element as SVGElement).style.getPropertyValue('--ghost-doubt')))
+  }
+  const forward = await seek(target)
+  expect(forward).toBeGreaterThan(0)
+  expect(forward).toBeLessThan(1)
+  await seek(target + 200)
+  expect(await seek(target)).toBeCloseTo(forward, 5)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(ghost).toHaveCount(0)
+  await expect(page.locator('.problem__ghost svg')).toBeVisible()
+})

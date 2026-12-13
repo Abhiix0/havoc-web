@@ -1,0 +1,22 @@
+# HAVOC motion refinement
+
+## R10 baseline
+
+Inspected the V09 build at 30a9420 on main. The tracked tree was clean and the owner storyboard was untracked. The six-section storyboard remains the composition authority. Earlier reconstruction captures and Lighthouse JSON remain under playwright-report/reconstruction. Product metadata remains pre-release, and the Cloudflare and CI configuration were inspected.
+
+Fresh captures and Chromium DevTools Protocol traces are under playwright-report/refinement/baseline. The local production preview used Node 24.13.0 and headless Playwright Chromium. Capture sizes were 1440 × 900, 820 × 1180, 390 × 844 and 844 × 390. The cold trace spans navigation, Breach and hero entrance. Separate traces capture native scrolling, rapid reverse travel and Workspace interaction. Mobile traces used 4× CDP CPU throttling. No browser MCP or Context7 appeared in the active tool catalog. Local Playwright/CDP supplies captures and trace events.
+
+| Trace | Tasks over 50 ms | Blocking time in capture | Layout |
+| --- | ---: | ---: | ---: |
+| Desktop cold, Breach and hero | 2 | 256 ms | 293 ms |
+| Desktop native scroll | 0 | 0 ms | 3 ms |
+| Desktop reverse | 0 | 0 ms | 3 ms |
+| Desktop Workspace | 0 | 0 ms | 6 ms |
+| 4× mobile cold, Breach and hero | 9 | 3,494 ms | 2,429 ms |
+| 4× mobile native scroll | 0 | 0 ms | 2 ms |
+
+These are trace-window aggregates, distinct from Lighthouse simulated TBT. The two longest mobile Layout slices were about 1,780 and 642 ms. Paint totaled 139 ms in the same trace. Startup layout is the first area to bisect. The trace does not isolate font shaping, view timelines or ScrollTrigger initialization as the cause of those slices. The native-scroll sample supports keeping native input. A simple endpoint-relative curve per transition is sufficient for the desired routes, so MotionPathPlugin offers little here.
+
+The desktop render shows the Glacier interruption near the console, surplus empty panel space and terrain cutting across both Ghost hands. The mobile Workspace has small tabs and little repository context. Source inspection confirms that the animated Ghost changes its pose tag at one midpoint, with the same sine arc reused across all five transitions. Section CSS view timelines are guarded by feature queries. The previous 83 Lighthouse score and 711 ms TBT are historical values.
+
+Use the capture script under playwright-report/refinement to reproduce the viewport and interaction samples while the production preview runs on port 4173. Open the trace JSON in Chrome Performance to inspect event timing and main-thread attribution. Keep the generated captures and traces outside Git.

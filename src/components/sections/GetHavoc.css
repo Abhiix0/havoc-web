@@ -42,3 +42,13 @@
   .uncharted__ghost { bottom: 28%; right: 1%; }
   .uncharted__terrain { height: 44%; }
 }
+
+@media (max-width: 430px) {
+  .get-havoc__inner { min-height: 34rem; padding-top: 3.6rem; }
+  .get-havoc h2 { font-size: clamp(3.75rem, 17.6vw, 5rem); }
+  .uncharted__ghost { bottom: 27%; width: clamp(11rem, 61vw, 16rem); }
+}
+
+@media (max-width: 430px) {
+  .uncharted__ghost { bottom: 24%; }
+}

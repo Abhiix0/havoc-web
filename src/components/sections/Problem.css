@@ -41,3 +41,7 @@
   from { translate: 0 0.15em; clip-path: inset(0 0 100%); }
   to { clip-path: inset(0 -0.15em -0.3em); }
 }
+
+@media (max-width: 360px) {
+  .problem h2 { font-size: clamp(2.3rem, 10.8vw, 2.48rem); }
+}

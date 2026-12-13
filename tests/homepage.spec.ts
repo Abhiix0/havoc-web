@@ -145,12 +145,24 @@ test('production assets load under the configured Cloudflare headers', async ({ 
   expect(errors).toEqual([])
 })
 
-test('layout fits the seven review widths and an orientation change', async ({ page }) => {
+test('review viewports keep headline glyphs and essential controls within the viewport', async ({ page }) => {
   await page.goto('/')
-  for (const width of [360, 390, 768, 1024, 1280, 1440, 1920, 844]) {
-    await page.setViewportSize({ width, height: width === 844 ? 390 : 900 })
-    const documentWidth = await page.evaluate(() => document.documentElement.scrollWidth)
-    expect(documentWidth, `layout width at ${width}px`).toBeLessThanOrEqual(width)
+  await page.evaluate(() => document.fonts.ready)
+  for (const [width, height] of [[320,568],[360,800],[390,844],[430,932],[768,1024],[769,1024],
+    [820,1180],[1024,768],[1280,720],[1440,900],[1920,1080],[2560,1440],[844,390]]) {
+    await page.setViewportSize({ width, height })
+    const overflow = await page.evaluate(() => {
+      const outside = (box: DOMRect) => box.width > 0 && (box.left < -1 || box.right > innerWidth + 1)
+      const headings = Array.from(document.querySelectorAll('h1,h2')).filter((heading) => {
+        const text = document.createRange()
+        text.selectNodeContents(heading)
+        return Array.from(text.getClientRects()).some(outside)
+      }).map((heading) => heading.id)
+      const controls = Array.from(document.querySelectorAll('nav a, nav button, [role="tab"]'))
+        .filter((control) => outside(control.getBoundingClientRect())).map((control) => control.textContent)
+      return { document: Math.max(0, document.documentElement.scrollWidth - innerWidth), headings, controls }
+    })
+    expect(overflow, `geometry at ${width} × ${height}`).toEqual({ document: 0, headings: [], controls: [] })
   }
 })
 

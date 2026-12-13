@@ -53,3 +53,8 @@
   .workspace__body { grid-template-columns: 1fr; }
   .workspace__tree { display: flex; flex-wrap: wrap; gap: .45rem .85rem; border-right: 0; border-bottom: 1px solid var(--ghost-alloy); }
 }
+
+@media (max-width: 540px) {
+  .workspace__tabs button { font-size: clamp(.67rem, 2.72vw, .83rem); }
+  .workspace__tree { padding-block: .7rem; }
+}

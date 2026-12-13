@@ -36,3 +36,7 @@ Problem and Uncharted now use a one-shot arrival marker from the measured route.
 ## R13 editorial and verification composition
 
 The hero's Glacier field is a standalone SVG plane with one continuous edge. The reading column has no rectangular backing. The console puts the original comparison beside the survived mutation. The Workspace adds a fixed example-repository context beside the selected verification view. MCP uses lighter connector strokes and a distinct evidence label. Uncharted raises the character and quiets contour ink so the terrain reads as a foreground rather than a face mask. Compare the hero edge and panel at desktop size, then open the Workspace evidence view at a narrow width.
+
+## R14 responsive compositions
+
+Tablet and short landscape use a shallower panel angle and independent headline and padding rules. Small portrait views retain the boundary review and comparison in a full-width console. The decorative duplicate file rail is omitted only at that size. Workspace tabs and MCP labels gain type size, and Uncharted uses a narrower, higher anchor above the portrait terrain. The viewport matrix checks text range rectangles in addition to document width. Review the 320 px portrait beside the 820 px tablet and 844 px landscape captures to see the composition changes.

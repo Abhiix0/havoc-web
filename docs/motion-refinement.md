@@ -32,3 +32,7 @@ GhostJourney measures the same six anchor boxes and applies five endpoint-relati
 Breach keeps the HTML wordmark during the still opening. When the raster grid starts, it caches the title glyphs and samples only the overlapping glyph rectangle for each tile. Letter fragments share the Glacier fragments' translation and scale. Each frame terminates on elapsed time, with the existing session and reduced-motion controls. The hero's Glacier plane and actions now join the headline and console entrance. Inspect the breakup frame around 650 ms, then watch the stagger settle into the console and actions.
 
 Problem and Uncharted now use a one-shot arrival marker from the measured route. Their CSS effects have a visible resting fallback and avoid persistent view timelines. The contours and near ridge move independently. The Workspace scan and MCP signal retain their existing one-shot intersection scheduling and interactive controls.
+
+## R13 editorial and verification composition
+
+The hero's Glacier field is a standalone SVG plane with one continuous edge. The reading column has no rectangular backing. The console puts the original comparison beside the survived mutation. The Workspace adds a fixed example-repository context beside the selected verification view. MCP uses lighter connector strokes and a distinct evidence label. Uncharted raises the character and quiets contour ink so the terrain reads as a foreground rather than a face mask. Compare the hero edge and panel at desktop size, then open the Workspace evidence view at a narrow width.

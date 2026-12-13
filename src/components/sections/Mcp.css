@@ -38,3 +38,9 @@
 @keyframes mcp-node-touch {
   45% { stroke: var(--ink-accent); stroke-width: 4; }
 }
+
+.mcp__paths { stroke-width: 2.25; }
+.mcp__nodes { stroke-width: 1.5; }
+.mcp__labels { font-weight: 650; letter-spacing: -.42px; }
+.mcp__labels text:last-child { font: 600 21px var(--technical-face); letter-spacing: -.45px; }
+.mcp__signals { stroke-width: 4; }

@@ -36,3 +36,9 @@
 @keyframes uncharted-contours {
   from { opacity: .08; scale: .965; translate: 0 1rem; }
 }
+
+.uncharted__contours { opacity: .29; }
+@media (min-width: 769px) {
+  .uncharted__ghost { bottom: 28%; right: 1%; }
+  .uncharted__terrain { height: 44%; }
+}

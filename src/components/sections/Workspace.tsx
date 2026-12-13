@@ -80,6 +80,12 @@ export function Workspace() {
                 </button>
               ))}
             </div>
+            <div className="workspace__body">
+              <div className="workspace__tree">
+                <b>EXAMPLE REPOSITORY</b>
+                <span>src/limits.ts</span>
+                <span>tests/limits.test.ts</span>
+              </div>
             {views.map(({ title, rows }, index) => (
               <div key={title} className="workspace__panel" id={`verification-panel-${index}`}
                 role="tabpanel" tabIndex={0} aria-labelledby={`verification-tab-${index}`} hidden={selected !== index}>
@@ -94,6 +100,7 @@ export function Workspace() {
                 </ul>
               </div>
             ))}
+            </div>
           </div>
         </div>
       </div>

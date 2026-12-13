@@ -44,3 +44,12 @@
   from { transform: translateY(0); opacity: .65; }
   to { transform: translateY(98%); opacity: 0; }
 }
+
+.workspace__body { display: grid; grid-template-columns: minmax(8rem, .28fr) minmax(0, 1fr); }
+.workspace__tree { display: grid; align-content: start; gap: .75rem; padding: 1rem .7rem; border-right: 1px solid var(--ghost-alloy); background: var(--ghost-graphite); color: var(--ghost-frost); font: .68rem/1.45 var(--technical-face); overflow-wrap: anywhere; }
+.workspace__tree b { color: var(--ghost-ash); font-size: .6rem; letter-spacing: .08em; }
+.workspace__tree span { border-left: 1px solid var(--ink-accent); padding-left: .45rem; }
+@media (max-width: 640px) {
+  .workspace__body { grid-template-columns: 1fr; }
+  .workspace__tree { display: flex; flex-wrap: wrap; gap: .45rem .85rem; border-right: 0; border-bottom: 1px solid var(--ghost-alloy); }
+}

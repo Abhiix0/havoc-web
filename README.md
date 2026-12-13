@@ -35,6 +35,8 @@ HAVOC distribution metadata is maintained in `src/config/product.ts`. The curren
 
 See [Creative reconstruction](docs/creative-reconstruction.md) for the V00–V09 engineering notes, browser artifacts and owner review procedure.
 
+See [Motion refinement](docs/motion-refinement.md) for the R10–R17 engineering notes, performance measurements and review artifacts.
+
 ## Cloudflare Pages
 
 - Build command: `npm ci && npm run build`

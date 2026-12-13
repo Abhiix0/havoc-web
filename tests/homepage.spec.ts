@@ -236,3 +236,32 @@ test('Ghost channels are reversible within a transition and respond to live redu
   await expect(ghost).toHaveCount(0)
   await expect(page.locator('.problem__ghost svg')).toBeVisible()
 })
+
+test('Breach falls back when Canvas 2D is unavailable', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', { value: () => null })
+  })
+  await page.goto('/')
+  await expect(page.locator('.pixel-breach')).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: /Your code works/ })).toBeVisible()
+  await page.getByRole('link', { name: 'Get HAVOC' }).first().click()
+  await expect(page).toHaveURL(/#download$/)
+})
+
+test('the Ghost aligns after landscape resize during travel', async ({ page }) => {
+  await page.goto('/')
+  const ghost = page.locator('.ghost-journey[data-active] svg')
+  await expect(ghost).toBeVisible()
+  await page.evaluate(() => window.scrollTo({ top: innerHeight * .55, behavior: 'instant' }))
+  await page.setViewportSize({ width: 844, height: 390 })
+  const anchor = page.locator('[data-ghost-pose="symbol"]')
+  await anchor.evaluate((element) => window.scrollTo({
+    top: element.getBoundingClientRect().top + scrollY - innerHeight * .33 + 2,
+    behavior: 'instant',
+  }))
+  await expect(ghost).toHaveAttribute('data-pose', 'symbol')
+  await expect.poll(async () => {
+    const [live, target] = await Promise.all([ghost.boundingBox(), anchor.boundingBox()])
+    return live && target ? Math.abs(live.width - target.width) : Infinity
+  }).toBeLessThan(2)
+})

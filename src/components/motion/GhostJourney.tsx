@@ -15,6 +15,7 @@ export function GhostJourney() {
     if (!root || !hands) return
     const anchorElements = Array.from(document.querySelectorAll<HTMLElement>('[data-ghost-pose]'))
     if (!anchorElements.length) return
+    const sections = anchorElements.map((element) => element.closest('section, footer'))
     gsap.registerPlugin(ScrollTrigger)
     const media = gsap.matchMedia()
 
@@ -51,6 +52,8 @@ export function GhostJourney() {
         const route = routes[index]
         const compact = viewport < 900 ? .38 : 1
         const progress = clamp((scroll - from.stop) / Math.max(1, to.stop - from.stop))
+        const arrival = sections[progress > .55 ? index + 1 : index]
+        if (arrival && !arrival.hasAttribute('data-ghost-arrival')) arrival.setAttribute('data-ghost-arrival', '')
         const travel = windowProgress(progress, route.release, 1 - route.settle)
         const shape = windowProgress(progress, route.change[0], route.change[1])
         const scaleProgress = index === 2 ? windowProgress(progress, .08, .7) : travel

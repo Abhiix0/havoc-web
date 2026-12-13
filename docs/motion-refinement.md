@@ -26,3 +26,9 @@ The fresh R10 Lighthouse 13.8 mobile baseline returned Performance 82, Accessibi
 ## R11 continuous Ghost routes
 
 GhostJourney measures the same six anchor boxes and applies five endpoint-relative cubic curves from ghostRoutes.ts. The route controls describe departure, travel timing, the transformation window and arrival. SVG color, accessories, brows, hand visibility and the wink are sampled independently from scroll progress. Forward and reverse positions therefore resolve to the same fractional pose. Native scrolling remains the clock. A fixed smoothing delay would add lag during anchor navigation, so eased cubic travel and channel windows provide the continuity instead. The discrete pose tag remains available to existing selectors, but the visible channels are continuous. For manual review, stop partway from Hero to Problem, reverse, and inspect the brow and hand values in the live SVG.
+
+## R12 cinematic entrance
+
+Breach keeps the HTML wordmark during the still opening. When the raster grid starts, it caches the title glyphs and samples only the overlapping glyph rectangle for each tile. Letter fragments share the Glacier fragments' translation and scale. Each frame terminates on elapsed time, with the existing session and reduced-motion controls. The hero's Glacier plane and actions now join the headline and console entrance. Inspect the breakup frame around 650 ms, then watch the stagger settle into the console and actions.
+
+Problem and Uncharted now use a one-shot arrival marker from the measured route. Their CSS effects have a visible resting fallback and avoid persistent view timelines. The contours and near ridge move independently. The Workspace scan and MCP signal retain their existing one-shot intersection scheduling and interactive controls.

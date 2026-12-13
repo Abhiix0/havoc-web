@@ -73,7 +73,11 @@ export function PixelBreach({ onComplete }: PixelBreachProps) {
 
       let width = window.innerWidth
       let height = window.innerHeight
-      const cellSize = width < 768 ? 30 : 36
+      const title = document.createElement('canvas')
+      const ink = title.getContext('2d')
+      let titleX = 0
+      let titleY = 0
+      let fragmenting = false
       let cells: Cell[] = []
 
       const buildCells = () => {
@@ -82,6 +86,7 @@ export function PixelBreach({ onComplete }: PixelBreachProps) {
         canvas.style.width = `${width}px`
         canvas.style.height = `${height}px`
 
+        const cellSize = width < 768 ? 32 : 40
         cells = []
         for (let y = 0; y < height + cellSize; y += cellSize) {
           for (let x = 0; x < width + cellSize; x += cellSize) {
@@ -99,6 +104,21 @@ export function PixelBreach({ onComplete }: PixelBreachProps) {
         }
       }
 
+      const cacheTitle = () => {
+        if (!ink) return
+        const fontSize = Math.min(352, Math.max(64, width * .18))
+        ink.font = `900 ${fontSize}px Fraunces, Georgia, serif`
+        title.width = Math.ceil(ink.measureText('HAVOC').width + 12)
+        title.height = Math.ceil(fontSize * 1.25)
+        titleX = Math.round((width - title.width) / 2)
+        titleY = Math.round((height - title.height) / 2)
+        ink.font = `900 ${fontSize}px Fraunces, Georgia, serif`
+        ink.fillStyle = '#0c0e10'
+        ink.textAlign = 'center'
+        ink.textBaseline = 'middle'
+        ink.fillText('HAVOC', title.width / 2, title.height / 2)
+      }
+
       const resize = () => {
         width = window.innerWidth
         height = window.innerHeight
@@ -109,29 +129,37 @@ export function PixelBreach({ onComplete }: PixelBreachProps) {
       window.addEventListener('resize', resize)
 
       const start = performance.now()
-      const duration = 1450
+      const duration = 1320
 
       const draw = (now: number) => {
         if (disposed) return
 
         const elapsed = now - start
+        if (elapsed > 0 && !fragmenting) {
+          cacheTitle()
+          fragmenting = true
+          canvas.dataset.fragmenting = ''
+        }
         context.clearRect(0, 0, width, height)
         context.fillStyle = '#8BD4E3'
-        for (const cell of cells) {
-          const age = elapsed - cell.delay
-          if (age < 0) {
-            context.fillRect(cell.x, cell.y, cell.size, cell.size)
-            continue
-          }
+        if (!fragmenting) {
+          context.fillRect(0, 0, width, height)
+        } else for (const cell of cells) {
+          const progress = Math.max(0, (elapsed - cell.delay) / 390)
+          if (progress >= 1) continue
 
-          const progress = Math.min(1, age / 520)
-          if (progress < 1) {
-            context.fillRect(
-              cell.x + cell.driftX * progress,
-              cell.y + cell.driftY * progress,
-              cell.size * (1 - progress * 0.35),
-              cell.size * (1 - progress * 0.35),
-            )
+          const x = cell.x + cell.driftX * progress
+          const y = cell.y + cell.driftY * progress
+          const scale = 1 - progress * .45
+          context.fillRect(x, y, cell.size * scale, cell.size * scale)
+          const left = Math.max(cell.x, titleX)
+          const top = Math.max(cell.y, titleY)
+          const right = Math.min(cell.x + cell.size, titleX + title.width)
+          const bottom = Math.min(cell.y + cell.size, titleY + title.height)
+          if (ink && left < right && top < bottom) {
+            context.drawImage(title, left - titleX, top - titleY, right - left, bottom - top,
+              x + (left - cell.x) * scale, y + (top - cell.y) * scale,
+              (right - left) * scale, (bottom - top) * scale)
           }
         }
 

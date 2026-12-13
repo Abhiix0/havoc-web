@@ -25,21 +25,14 @@
   .uncharted__terrain { height: 32%; }
 }
 
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .uncharted__contours { animation: uncharted-contours linear both; animation-timeline: view(); animation-range: entry 4% cover 45%; }
-    .uncharted__contours g { stroke-dasharray: 1; animation: uncharted-trace linear both; animation-timeline: view(); animation-range: entry 2% cover 37%; }
-    .get-havoc h2 { animation: uncharted-heading linear both; animation-timeline: view(); animation-range: entry 5% cover 25%; }
-  }
+@media (prefers-reduced-motion: no-preference) {
+  .get-havoc[data-ghost-arrival] .uncharted__contours { animation: uncharted-contours 720ms ease-out both; }
+  .get-havoc[data-ghost-arrival] .uncharted__terrain { animation: terrain-arrival 520ms cubic-bezier(.2,.7,.3,1) both; }
 }
 
+@keyframes terrain-arrival {
+  from { translate: 0 8px; }
+}
 @keyframes uncharted-contours {
   from { opacity: .08; scale: .965; translate: 0 1rem; }
-}
-@keyframes uncharted-trace {
-  from { stroke-dashoffset: 1; }
-  to { stroke-dashoffset: 0; }
-}
-@keyframes uncharted-heading {
-  from { translate: 0 .16em; }
 }

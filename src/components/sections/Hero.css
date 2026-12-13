@@ -90,3 +90,12 @@
 @keyframes hero-positioning {
   from { opacity: 0; translate: 0 0.35rem; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero[data-entered='true'] .hero__glacier { animation: glacier-entrance 500ms cubic-bezier(.18,.72,.28,1) both; }
+  .hero[data-entered='true'] .hero__actions { animation: hero-positioning 360ms 205ms both; }
+  .hero__actions:focus-within { animation: none !important; }
+}
+@keyframes glacier-entrance {
+  from { translate: 5% 3%; opacity: .65; }
+}

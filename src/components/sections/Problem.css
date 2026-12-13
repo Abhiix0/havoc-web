@@ -32,13 +32,11 @@
   .problem__ghost { justify-self: end; margin: -0.25rem 0 0; width: clamp(9rem, 48vw, 15rem); }
 }
 
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .problem h2 > * { animation: problem-line linear both; animation-timeline: view(); animation-range: entry 5% cover 22%; }
-    .problem h2 em { animation-range: entry 10% cover 29%; }
-  }
+@media (prefers-reduced-motion: no-preference) {
+  .problem[data-ghost-arrival] h2 > * { animation: problem-line 420ms cubic-bezier(.2,.65,.3,1) both; }
+  .problem[data-ghost-arrival] h2 > :nth-child(2) { animation-delay: 65ms; }
+  .problem[data-ghost-arrival] h2 em { animation-delay: 135ms; }
 }
-
 @keyframes problem-line {
   from { translate: 0 0.15em; clip-path: inset(0 0 100%); }
   to { clip-path: inset(0 -0.15em -0.3em); }

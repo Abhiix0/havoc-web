@@ -27,9 +27,11 @@ export function GhostJourney() {
       const bodyColor = gsap.utils.interpolate(light, dark)
       let viewport = innerWidth
       let lastScroll = -1
+      let lastSample = ''
       const measure = () => {
         viewport = innerWidth
         lastScroll = -1
+        lastSample = ''
         const scroll = window.scrollY
         const max = ScrollTrigger.maxScroll(window)
         points = anchorElements.map((anchor, index) => {
@@ -57,6 +59,9 @@ export function GhostJourney() {
         const travel = windowProgress(progress, route.release, 1 - route.settle)
         const shape = windowProgress(progress, route.change[0], route.change[1])
         const scaleProgress = index === 2 ? windowProgress(progress, .08, .7) : travel
+        const sample = `${index}:${travel}:${shape}:${scaleProgress}`
+        if (sample === lastSample) return
+        lastSample = sample
         const width = mix(from.width, to.width, scaleProgress)
         const x = Math.min(viewport - width, Math.max(0, curve(from.x, from.x + route.exit * compact,
           to.x + route.entry * compact, to.x, travel)))

@@ -44,3 +44,21 @@ Tablet and short landscape use a shallower panel angle and independent headline 
 ## R15 tactile and keyboard feedback
 
 All Workspace views now occupy the same grid area and contribute to its measured size. Hidden panels are invisible and inert, preserving one accessible tabpanel while keeping the frame steady. Native tabs and navigation retain focus behavior. The primary controls gain quiet hover and press feedback, with a directional arrow on the hero action and return link. In the browser, switch from Analysis through Evidence at 320 px and check that the frame stays put and Tab enters only the current panel.
+
+## R16 startup and frame work
+
+The Uncharted contours are now a static, lazy-decoded SVG. This takes contour generation and 29 path nodes out of the React startup render and leaves the foreground ridge as an inline layer. The Breach caps the raster's longest side at 1,440 pixels and redraws its still surface after resize. The Ghost controller skips render writes when the sampled route channels remain identical. Reduced-motion users retain the anchor poses without downloading the controller.
+
+A GSAP core-only trial lowered the motion chunk to 38.73 kB gzip but failed on ScrollTrigger's checkPrefix dependency in Chromium. The supported GSAP entry point was restored. The production build measures 76.17 kB gzip initial JS, 46.14 kB gzip deferred motion JS and 6.70 kB gzip CSS. The package manifest and lockfile stayed at their existing versions. Compare the raw reports and trace windows in the refinement artifact directory.
+
+Lighthouse 13.8 ran three serial mobile audits against the production preview with headless Chromium, Lighthouse simulated 150 ms RTT, 1,638.4 kbps throughput and 4× CPU slowdown.
+
+| Run | Performance | Accessibility | Best Practices | SEO | LCP | CLS | TBT |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| R10 baseline | 82 | 100 | 100 | 100 | .767 s | 0 | 760 ms |
+| R16 1 | 73 | 100 | 100 | 100 | .782 s | 0 | 1,699 ms |
+| R16 2 | 84 | 100 | 100 | 100 | .765 s | .00443 | 631 ms |
+| R16 3 | 84 | 100 | 100 | 100 | .757 s | .00030 | 636 ms |
+| R16 median per metric | 84 | 100 | 100 | 100 | .765 s | .00030 | 636 ms |
+
+LCP and CLS meet their targets. Startup main-thread blocking remains above 200 ms and the median Performance score remains below 90. The large variation in TBT is present in the raw reports. The accepted changes reduce contour startup work, redundant channel writes and wide-display raster area. The core-only bundle trial was rejected because it broke ScrollTrigger.

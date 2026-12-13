@@ -81,8 +81,10 @@ export function PixelBreach({ onComplete }: PixelBreachProps) {
       let cells: Cell[] = []
 
       const buildCells = () => {
-        canvas.width = width
-        canvas.height = height
+        const raster = Math.min(1, 1440 / Math.max(width, height))
+        canvas.width = Math.round(width * raster)
+        canvas.height = Math.round(height * raster)
+        context.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0)
         canvas.style.width = `${width}px`
         canvas.style.height = `${height}px`
 
@@ -123,6 +125,11 @@ export function PixelBreach({ onComplete }: PixelBreachProps) {
         width = window.innerWidth
         height = window.innerHeight
         buildCells()
+        if (fragmenting) cacheTitle()
+        else {
+          context.fillStyle = '#8BD4E3'
+          context.fillRect(0, 0, width, height)
+        }
       }
 
       buildCells()

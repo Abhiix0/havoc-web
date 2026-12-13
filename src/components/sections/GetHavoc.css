@@ -13,7 +13,7 @@
 .uncharted__action:hover span { transform: translate(2px,-2px); }
 .uncharted__ghost { position: absolute; width: clamp(16rem, 36vw, 33rem); right: -2%; bottom: 22%; }
 .uncharted__contours, .uncharted__terrain { position: absolute; width: 100%; pointer-events: none; }
-.uncharted__contours { inset: 0; height: 100%; stroke: var(--ink-accent); stroke-width: 1.15; opacity: .43; }
+.uncharted__contours { inset: 0; height: 100%; object-fit: cover; opacity: .43; }
 .uncharted__terrain { bottom: 0; left: 0; height: 48%; z-index: 3; }
 .uncharted__terrain-lines { fill: none; stroke: var(--ghost-glacier); stroke-width: 1.2; opacity: .58; }
 

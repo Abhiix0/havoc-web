@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useState, type ComponentType } from 'react'
+import { lazy, Suspense, useCallback, useState, useSyncExternalStore, type ComponentType } from 'react'
 import { Hero } from './components/sections/Hero'
 import { Problem } from './components/sections/Problem'
 import { Workspace } from './components/sections/Workspace'
@@ -11,8 +11,21 @@ const GhostJourney = lazy<ComponentType>(() => import('./components/motion/Ghost
   () => ({ default: () => null }),
 ))
 
+const motionQuery = '(prefers-reduced-motion: reduce)'
+
+function watchMotionPreference(change: () => void) {
+  const media = window.matchMedia(motionQuery)
+  media.addEventListener('change', change)
+  return () => media.removeEventListener('change', change)
+}
+
+function canAnimate() {
+  return !window.matchMedia(motionQuery).matches
+}
+
 function App() {
   const [breachComplete, setBreachComplete] = useState(false)
+  const motionEnabled = useSyncExternalStore(watchMotionPreference, canAnimate)
   const completeBreach = useCallback(() => setBreachComplete(true), [])
 
   return (
@@ -27,7 +40,7 @@ function App() {
         <GetHavoc />
       </main>
       <Footer />
-      {breachComplete && (
+      {breachComplete && motionEnabled && (
         <Suspense fallback={null}>
           <GhostJourney />
         </Suspense>

@@ -2,30 +2,12 @@ import { GhostAnchor } from '../motion/GhostCharacter'
 import { product } from '../../config/product'
 import './GetHavoc.css'
 
-function contour(cx: number, cy: number, radius: number, flattening: number) {
-  const samples = 65
-  return Array.from({ length: samples }, (_, index) => {
-    const angle = (index / (samples - 1)) * 2 * Math.PI
-    const relief = 1 + .2 * Math.cos(3 * angle + .85) + .09 * Math.sin(5 * angle - .4)
-    const x = cx + radius * Math.cos(angle) * relief
-    const y = cy + radius * Math.sin(angle) * relief * flattening - (x - cx) * .21
-    return `${index === 0 ? 'M' : 'L'}${x.toFixed(1)} ${y.toFixed(1)}`
-  }).join(' ') + 'Z'
-}
-
-const summitContours = Array.from({ length: 16 }, (_, index) => contour(1070, 190, 55 + index * 27, .66))
-const valleyContours = Array.from({ length: 13 }, (_, index) => contour(370, 730, 68 + index * 34, .59))
-
 export function GetHavoc() {
   const { distribution, productRepositoryUrl } = product
   const download = distribution.releaseState === 'available' ? distribution.releaseUrl : null
   return (
     <section className="get-havoc" id="download" tabIndex={-1} aria-labelledby="download-heading">
-      <svg aria-hidden="true" className="uncharted__contours" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice">
-        <g fill="none" vectorEffect="non-scaling-stroke">
-          {[...summitContours, ...valleyContours].map((path) => <path d={path} pathLength="1" key={path} />)}
-        </g>
-      </svg>
+      <img className="uncharted__contours" src="/uncharted-contours.svg" alt="" loading="lazy" decoding="async" />
       <div className="get-havoc__inner">
         <h2 id="download-heading"><span>Get</span>{' '}<em>HAVOC.</em></h2>
         <div className="uncharted__copy">

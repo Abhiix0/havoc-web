@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { useRef, useState, type KeyboardEvent } from 'react'
 import { GhostAnchor } from '../motion/GhostCharacter'
 import './Workspace.css'
 
@@ -33,31 +33,17 @@ export function Workspace() {
   const [selected, setSelected] = useState(0)
   const tabs = useRef<HTMLDivElement>(null)
 
-  const frame = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const element = frame.current
-    if (!element || !('IntersectionObserver' in window)) return
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return
-      element.dataset.investigated = ''
-      observer.disconnect()
-    }, { threshold: 0.35 })
-    observer.observe(element)
-    return () => observer.disconnect()
-  }, [])
-
   function navigate(event: KeyboardEvent<HTMLButtonElement>) {
-    const index = {
+    const next = {
       ArrowRight: (selected + 1) % views.length,
       ArrowLeft: (selected + views.length - 1) % views.length,
       Home: 0,
       End: views.length - 1,
     }[event.key]
-    if (index === undefined) return
+    if (next === undefined) return
     event.preventDefault()
-    setSelected(index)
-    tabs.current?.querySelectorAll('button')[index]?.focus()
+    setSelected(next)
+    tabs.current?.querySelectorAll('button')[next]?.focus()
   }
 
   return (
@@ -69,41 +55,51 @@ export function Workspace() {
         </div>
         <div className="workspace__visual">
           <GhostAnchor pose="detective" className="workspace__ghost" />
-          <div className="workspace__frame" ref={frame}>
-            <div className="workspace__topbar"><b>HAVOC / WORKSPACE</b><span>Illustrative demo</span></div>
-            <div ref={tabs} className="workspace__tabs" role="tablist" aria-label="Verification views">
-              {views.map(({ tab }, index) => (
-                <button key={tab} id={`verification-tab-${index}`} role="tab" type="button"
-                  aria-selected={selected === index} aria-controls={`verification-panel-${index}`}
-                  tabIndex={selected === index ? 0 : -1} onClick={() => setSelected(index)} onKeyDown={navigate}>
-                  {tab}
-                </button>
+          <div className="workspace__frame">
+            <svg className="workspace__circuit" viewBox="0 0 1120 400" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M4 58h240l65 100h344l48 130h416M5 120h176l66 94h330l43 123h500M6 340h183l108-79h530l86-100h204" />
+              <circle cx="309" cy="158" r="5" /><circle cx="701" cy="288" r="5" /><circle cx="913" cy="161" r="5" />
+            </svg>
+            <div className="workspace__repository">
+              <span className="workspace__kicker">Example repository</span>
+              <code>src/limits.ts</code>
+              <code>tests/limits.test.ts</code>
+              <span className="workspace__passing">Existing assertions pass</span>
+            </div>
+            <div className="workspace__instrument">
+              <div className="workspace__topbar"><b>Boundary investigation</b><span>Illustrative demo</span></div>
+              <div className="workspace__tabs" ref={tabs} role="tablist" aria-label="Verification views">
+                {views.map(({ tab }, index) => (
+                  <button key={tab} id={`verification-tab-${index}`} role="tab" type="button"
+                    aria-selected={selected === index} aria-controls={`verification-panel-${index}`}
+                    tabIndex={selected === index ? 0 : -1} onClick={() => setSelected(index)} onKeyDown={navigate}>
+                    {tab}
+                  </button>
+                ))}
+              </div>
+              {views.map(({ title, rows }, index) => (
+                <div key={title} className="workspace__panel" id={`verification-panel-${index}`}
+                  role="tabpanel" tabIndex={selected === index ? 0 : -1} aria-labelledby={`verification-tab-${index}`}
+                  hidden={selected !== index}>
+                  <h3>{title}</h3>
+                  <ul>
+                    {rows.map(([label, detail, result]) => (
+                      <li key={label}>
+                        <div><b>{label}</b><small>{detail}</small></div>
+                        <span data-review={['Review', 'Survived', 'Missing'].includes(result)}>{result}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               ))}
             </div>
-            <div className="workspace__body">
-              <div className="workspace__tree">
-                <b>EXAMPLE REPOSITORY</b>
-                <span>src/limits.ts</span>
-                <span>tests/limits.test.ts</span>
-              </div>
-            <div className="workspace__panels">
-            {views.map(({ title, rows }, index) => (
-              <div key={title} className="workspace__panel" id={`verification-panel-${index}`}
-                role="tabpanel" tabIndex={selected === index ? 0 : -1} aria-labelledby={`verification-tab-${index}`}
-                hidden={selected !== index} inert={selected !== index}>
-                <h3>{title}</h3>
-                <ul>
-                  {rows.map(([label, detail, result]) => (
-                    <li key={label}>
-                      <div><b>{label}</b><small>{detail}</small></div>
-                      <span data-review={['Review', 'Survived', 'Missing'].includes(result)}>{result}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-            </div>
-            </div>
+            <aside className="workspace__receipt" aria-label="Illustrative evidence artifact">
+              <span className="workspace__kicker">Evidence artifact</span>
+              <strong>Equality boundary</strong>
+              <div><span>ORIGINAL</span><code>value &lt;= max</code></div>
+              <div><span>MUTATION</span><code>value &lt; max</code></div>
+              <p>Missing assertion at the limit.</p>
+            </aside>
           </div>
         </div>
       </div>

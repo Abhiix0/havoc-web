@@ -35,3 +35,7 @@ PhantomWorld.tsx renders three persistent projected planes. PhantomMotion.tsx re
 ## C03 Breach and Hero
 
 The Canvas opener uses a cached portrait wordmark surface and shared irregular triangles. It samples only each fragment's bounding rectangle and caps raster size to 1,200 pixels on the long side. The HTML still appears before fragmentation. The hero uses a wide two-line editorial composition and a stacked boundary review with a detached evidence warning. SplitText masks the lines and reverts the wrappers after the entrance. Pointer depth is scoped to fine desktop pointers and cleaned up with the scene. The first rest capture exposed white display ink crossing the brightest facet, so the hero stage was shifted toward the right before moving to the next scene.
+
+## C04 Illusion and Investigation
+
+Problem is one oversized typographic surface. The right edge exposes angled strata and a single amber anomaly. The transition can enter an intact surface and uncover its cut along the shared scroll position. The Workspace spreads repository, inspection instrument and evidence artifact across an interconnected stage. Their layout recomposes into a narrow investigation sequence on mobile. The tab panels retain native buttons, roving focus and a stable frame. Hidden views are now outside layout, replacing the R17 all-panels sizing grid. The desktop arrival capture identified a brief overlap between the evidence ticket and the instrument, so the ticket now approaches from the outside edge.

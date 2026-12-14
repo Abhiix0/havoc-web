@@ -43,3 +43,7 @@ Problem is one oversized typographic surface. The right edge exposes angled stra
 ## C05 Intelligence Loop
 
 Four floating architectural terminals sit above a projected circuit plane. The signal follows the agent, MCP, repository and evidence return over four drawn paths. The one-shot sequence requires both a diagram intersection and the Ghost arrival marker. Its caption and full accessible description identify the flow as conceptual. An HTML terminal makes the mark's anchor responsive and lets mobile labels retain their own font size. Prototype desktop and mobile captures show the plate and its connectors independently of the character motion.
+
+## C06 Uncharted
+
+Uncharted layers translucent distant ranges, lit angular summit facets and a darker near ridge with contours. Four surfaces receive distinct travel amplitudes from the shared timeline, with less travel on compact screens. The near ridge overlaps the character's lower silhouette. The mobile capture showed a gap between the Ghost and the peak, so the portrait anchor was lowered. The release state remains unavailable and is given the visual weight of the focal action without inventing a download.

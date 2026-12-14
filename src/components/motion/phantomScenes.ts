@@ -31,6 +31,13 @@ export function worldTimeline(world: HTMLElement, compact: boolean) {
       else timeline.to(layer, pose, index - 1)
     })
   })
+  const terrain = document.querySelectorAll('.landscape-depth')
+  terrain.forEach((plane, index) => {
+    const parallax = (index + 1) * (compact ? 1.4 : 3.7)
+    timeline.fromTo(plane, { yPercent: parallax, xPercent: parallax * .25 },
+      { yPercent: 0, xPercent: 0, immediateRender: false }, 3)
+    timeline.to(plane, { yPercent: -parallax * .37, scale: 1.035 + index * .022 }, 4)
+  })
   return timeline
 }
 

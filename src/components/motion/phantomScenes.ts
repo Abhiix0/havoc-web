@@ -4,7 +4,7 @@ import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
 
 export const scenes = [
-  { id: 'top', ink: '#0c0e10', camera: [0, 0, 1, 0], light: 1 },
+  { id: 'top', ink: '#0c0e10', camera: [10, 0, 1, 0], light: 1 },
   { id: 'problem', ink: '#8bd4e3', camera: [-42, -5, 1.85, -7], light: .7 },
   { id: 'workspace', ink: '#14181c', camera: [17, 14, 1.38, 15], light: .37 },
   { id: 'mcp', ink: '#ecedef', camera: [-20, -19, 1.42, -15], light: .23 },

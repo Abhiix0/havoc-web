@@ -31,3 +31,7 @@ Lenis 1.3.30, Three.js 0.187.0, R3F 9.8.2 and Drei 10.7.9 were verified as MIT v
 ## C02 motion engine
 
 PhantomWorld.tsx renders three persistent projected planes. PhantomMotion.tsx replaces GhostJourney and drives the scene timeline and character from one ScrollTrigger. The scene registry defines palette and camera states. Section geometry normalizes a position into a scene interval. MotionPathPlugin samples cached cubic routes between measured anchors, while MorphSVG compresses the body into the MCP mark. Lenis only intercepts desktop wheel input. Its GSAP ticker subscription ends when smooth motion settles. Touch, keyboard, hashes and reduced motion retain native behavior. The initial world and anchor SVGs render before the controller. C02 captures verify the world visibly extends beyond the old hero console.
+
+## C03 Breach and Hero
+
+The Canvas opener uses a cached portrait wordmark surface and shared irregular triangles. It samples only each fragment's bounding rectangle and caps raster size to 1,200 pixels on the long side. The HTML still appears before fragmentation. The hero uses a wide two-line editorial composition and a stacked boundary review with a detached evidence warning. SplitText masks the lines and reverts the wrappers after the entrance. Pointer depth is scoped to fine desktop pointers and cleaned up with the scene. The first rest capture exposed white display ink crossing the brightest facet, so the hero stage was shifted toward the right before moving to the next scene.

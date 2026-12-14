@@ -24,3 +24,5 @@
 }
 
 .pixel-breach__canvas[data-fragmenting] + .pixel-breach__wordmark { visibility: hidden; }
+
+.pixel-breach__wordmark { background: var(--ghost-glacier); }

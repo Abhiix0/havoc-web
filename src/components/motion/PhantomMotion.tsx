@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
+import { heroEntrance } from './heroEntrance'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { MotionPathPlugin } from 'gsap/MotionPathPlugin'
 import { MorphSVGPlugin } from 'gsap/MorphSVGPlugin'
@@ -43,6 +44,7 @@ export function PhantomMotion() {
         disconnect = connectDesktopScroll()
       }
       mediaQuery.addEventListener('change', syncInput)
+      const releaseHero = heroEntrance()
       const light = '#ecedef'
       const dark = '#0c0e10'
       const bodyColor = gsap.utils.interpolate(light, dark)
@@ -163,6 +165,7 @@ export function PhantomMotion() {
         observer.disconnect()
         mediaQuery.removeEventListener('change', syncInput)
         disconnect?.()
+        releaseHero?.()
         stage.revert()
         morph?.revert()
         delete world.dataset.scene

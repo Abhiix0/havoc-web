@@ -39,3 +39,7 @@ The Canvas opener uses a cached portrait wordmark surface and shared irregular t
 ## C04 Illusion and Investigation
 
 Problem is one oversized typographic surface. The right edge exposes angled strata and a single amber anomaly. The transition can enter an intact surface and uncover its cut along the shared scroll position. The Workspace spreads repository, inspection instrument and evidence artifact across an interconnected stage. Their layout recomposes into a narrow investigation sequence on mobile. The tab panels retain native buttons, roving focus and a stable frame. Hidden views are now outside layout, replacing the R17 all-panels sizing grid. The desktop arrival capture identified a brief overlap between the evidence ticket and the instrument, so the ticket now approaches from the outside edge.
+
+## C05 Intelligence Loop
+
+Four floating architectural terminals sit above a projected circuit plane. The signal follows the agent, MCP, repository and evidence return over four drawn paths. The one-shot sequence requires both a diagram intersection and the Ghost arrival marker. Its caption and full accessible description identify the flow as conceptual. An HTML terminal makes the mark's anchor responsive and lets mobile labels retain their own font size. Prototype desktop and mobile captures show the plate and its connectors independently of the character motion.

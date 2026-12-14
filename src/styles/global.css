@@ -144,26 +144,6 @@ body {
 [data-pose='farewell'] .journey-hands { opacity: 0; }
 [data-pose='farewell'] .journey-body { clip-path: inset(0 0 27%); }
 
-@media (prefers-reduced-motion: no-preference) {
-  .ghost-journey [data-pose='heroic'] .journey-scarf-tail { animation: scarf-unfurl 550ms ease-out both; }
-  .ghost-journey [data-pose='farewell'] .journey-right-eye { animation: farewell-eye 520ms both; }
-  .ghost-journey [data-pose='farewell'] .journey-wink { animation: farewell-wink 520ms both; }
-}
-
-@keyframes scarf-unfurl {
-  from { transform: rotate(22deg) scaleX(.65); }
-}
-
-@keyframes farewell-eye {
-  0%, 65% { opacity: 1; }
-  85%, 100% { opacity: 0; }
-}
-
-@keyframes farewell-wink {
-  0%, 65% { opacity: 0; }
-  85%, 100% { opacity: 1; }
-}
-
 /* The live SVG samples continuous channels. Anchor SVGs keep their discrete fallback poses. */
 .ghost-journey .journey-ghost { clip-path: none; }
 .ghost-journey .journey-body { fill: var(--ghost-body); clip-path: inset(0 0 var(--ghost-mask)); transition: none; }

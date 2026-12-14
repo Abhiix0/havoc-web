@@ -1,11 +1,14 @@
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { MotionPathPlugin } from 'gsap/MotionPathPlugin'
+import { MorphSVGPlugin } from 'gsap/MorphSVGPlugin'
+import { connectDesktopScroll, scenes, worldTimeline } from './phantomScenes'
 
 import { GhostCharacter, GhostForegroundHands } from './GhostCharacter'
-import { clamp, curve, mix, poses, routes, windowProgress } from './ghostRoutes'
+import { clamp, mix, poses, routes, windowProgress } from './ghostRoutes'
 
-export function GhostJourney() {
+export function PhantomMotion() {
   const layer = useRef<HTMLDivElement>(null)
   const foreground = useRef<HTMLDivElement>(null)
 
@@ -15,13 +18,31 @@ export function GhostJourney() {
     if (!root || !hands) return
     const anchorElements = Array.from(document.querySelectorAll<HTMLElement>('[data-ghost-pose]'))
     if (!anchorElements.length) return
-    const sections = anchorElements.map((element) => element.closest('section, footer'))
-    gsap.registerPlugin(ScrollTrigger)
+    const sections = scenes.map(({ id }) => document.getElementById(id))
+    const world = document.querySelector<HTMLElement>('[data-phantom-world]')
+    if (!world) return
+    gsap.registerPlugin(ScrollTrigger, MotionPathPlugin, MorphSVGPlugin)
     const media = gsap.matchMedia()
 
     media.add('(prefers-reduced-motion: no-preference)', () => {
       let points: { x: number; y: number; width: number; stop: number; pose: string }[] = []
       const svg = root.querySelector('svg')
+      let paths: ReturnType<typeof MotionPathPlugin.stringToRawPath>[] = []
+      let sceneStops: number[] = []
+      let stage = worldTimeline(world, innerWidth < 900)
+      const body = svg?.querySelector<SVGPathElement>('.journey-body')
+      const morph = body ? gsap.to(body, {
+        morphSVG: 'M18 167C43 149 52 69 82 43 108 19 148 18 174 44 195 69 185 139 218 167 199 171 182 168 171 159 158 171 142 170 129 159 114 172 98 170 82 159 63 173 40 174 18 167Z',
+        paused: true,
+        ease: 'none',
+      }) : null
+      const mediaQuery = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 900px)')
+      let disconnect = connectDesktopScroll()
+      const syncInput = () => {
+        disconnect?.()
+        disconnect = connectDesktopScroll()
+      }
+      mediaQuery.addEventListener('change', syncInput)
       const light = '#ecedef'
       const dark = '#0c0e10'
       const bodyColor = gsap.utils.interpolate(light, dark)
@@ -29,6 +50,7 @@ export function GhostJourney() {
       let lastScroll = -1
       let lastSample = ''
       const measure = () => {
+        if ((viewport < 900) !== (innerWidth < 900)) { stage.kill(); stage = worldTimeline(world, innerWidth < 900) }
         viewport = innerWidth
         lastScroll = -1
         lastSample = ''
@@ -43,10 +65,27 @@ export function GhostJourney() {
             pose: anchor.dataset.ghostPose ?? '',
           }
         })
+        sceneStops = sections.map((section, index) => index === 0 ? 0 : index === sections.length - 1 ? max :
+          Math.min(max, Math.max(0, (section?.getBoundingClientRect().top ?? 0) + scroll - innerHeight * .24)))
+        const compact = viewport < 900 ? .38 : 1
+        paths = routes.map((route, index) => {
+          const from = points[index]
+          const to = points[index + 1]
+          const dy = to.y - from.y
+          return MotionPathPlugin.cacheRawPathMeasurements(MotionPathPlugin.stringToRawPath(
+            `M${from.x},${from.y} C${from.x + route.exit * compact},${from.y + dy * .24 - route.lift * compact} ${to.x + route.entry * compact},${to.y - dy * .24 + route.lift * compact * .27} ${to.x},${to.y}`,
+          ))
+        })
       }
       const render = (scroll: number) => {
         if (scroll === lastScroll || points.length !== poses.length) return
         lastScroll = scroll
+        const boundary = sceneStops.findIndex((stop) => stop > scroll)
+        const sceneIndex = boundary < 0 ? scenes.length - 2 : Math.max(0, boundary - 1)
+        const sceneProgress = clamp((scroll - sceneStops[sceneIndex]) /
+          Math.max(1, sceneStops[sceneIndex + 1] - sceneStops[sceneIndex]))
+        stage.time(sceneIndex + sceneProgress)
+        world.dataset.scene = scenes[sceneIndex + (sceneProgress > .5 ? 1 : 0)].id
         const next = points.findIndex((point) => point.stop > scroll)
         const index = next < 0 ? routes.length - 1 : Math.max(0, next - 1)
         const from = points[index]
@@ -63,11 +102,9 @@ export function GhostJourney() {
         if (sample === lastSample) return
         lastSample = sample
         const width = mix(from.width, to.width, scaleProgress)
-        const x = Math.min(viewport - width, Math.max(0, curve(from.x, from.x + route.exit * compact,
-          to.x + route.entry * compact, to.x, travel)))
-        const distance = to.y - from.y
-        const y = curve(from.y, from.y + distance * .24 - route.lift * compact,
-          to.y - distance * .24 + route.lift * compact * .27, to.y, travel)
+        const point = MotionPathPlugin.getPositionOnPath(paths[index], travel)
+        const x = Math.min(viewport - width, Math.max(0, point.x))
+        const y = point.y
         const float = Math.sin(Math.PI * travel)
         const angle = float * route.angle * compact - 4 * (index === 0 ? shape : index === 1 ? 1 - shape : 0)
         const transform = `translate3d(${x}px, ${y}px, 0) rotate(${angle}deg) scale(${width / 260}) scaleY(${1 + float * .045})`
@@ -76,6 +113,7 @@ export function GhostJourney() {
         const channel = (name: typeof poses[number]) =>
           (from.pose === name ? 1 - shape : 0) + (to.pose === name ? shape : 0)
         const symbol = channel('symbol')
+        morph?.progress(symbol)
         const farewell = channel('farewell')
         const scarf = channel('heroic') + farewell
         const grip = Math.max(channel('curious'), farewell)
@@ -123,6 +161,11 @@ export function GhostJourney() {
       return () => {
         mounted = false
         observer.disconnect()
+        mediaQuery.removeEventListener('change', syncInput)
+        disconnect?.()
+        stage.revert()
+        morph?.revert()
+        delete world.dataset.scene
         trigger.kill()
         delete root.dataset.active
         hands.hidden = true

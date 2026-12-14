@@ -6,8 +6,9 @@ import { Mcp } from './components/sections/Mcp'
 import { GetHavoc } from './components/sections/GetHavoc'
 import { Footer } from './components/sections/Footer'
 import { PixelBreach } from './components/motion/PixelBreach'
-const GhostJourney = lazy<ComponentType>(() => import('./components/motion/GhostJourney').then(
-  ({ GhostJourney }) => ({ default: GhostJourney }),
+import { PhantomWorld } from './components/motion/PhantomWorld'
+const PhantomMotion = lazy<ComponentType>(() => import('./components/motion/PhantomMotion').then(
+  ({ PhantomMotion }) => ({ default: PhantomMotion }),
   () => ({ default: () => null }),
 ))
 
@@ -32,6 +33,7 @@ function App() {
     <>
       {!breachComplete && <PixelBreach onComplete={completeBreach} />}
       <a className="skip-link" href="#main-content">Skip to content</a>
+      <PhantomWorld />
       <main id="main-content" tabIndex={-1}>
         <Hero entered={breachComplete} />
         <Problem />
@@ -42,7 +44,7 @@ function App() {
       <Footer />
       {breachComplete && motionEnabled && (
         <Suspense fallback={null}>
-          <GhostJourney />
+          <PhantomMotion />
         </Suspense>
       )}
     </>

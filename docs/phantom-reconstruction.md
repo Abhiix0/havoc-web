@@ -55,3 +55,43 @@ The scene timeline carries the Workspace receipt into the MCP pathways and compr
 ## C08 responsive composition and access
 
 A mobile screenshot caught italic descenders clipped during the SplitText reveal. The line mask now gives the Fraunces glyphs extra room and starts the line farther outside that mask. Short landscape viewports use a lower scene height and smaller evidence object. The 17-width DOM matrix checks text ranges and essential control bounds from 320 to 2560 pixels and includes breakpoint neighbors. The revised mobile frame preserves the full italic word during entry. An end-to-end regression exercises scene reversal and live reduced-motion fallback.
+
+## C09 production verification
+
+The cold trace still spends most of its main-thread time in full-document layout. The final build requests both critical Fraunces styles early and lets the browser select its ordinary text-rendering policy. The world controller writes its scene marker only when the scene changes. The second journey review showed the compact MCP-to-Uncharted route crossing the download title, so that route now travels farther right and expands later.
+
+### Review index
+
+All captures are local and ignored by Git. Paths are relative to the repository.
+
+| Artifact | Path |
+| --- | --- |
+| R17 baseline screenshots, recordings and CDP traces | playwright-report/phantom/baseline/ |
+| Three rendering prototypes | playwright-report/phantom/prototype-comparison.json and playwright-report/phantom/lab/ |
+| First full motion pass and section captures | playwright-report/phantom/c07/ |
+| Responsive matrix and 17 reduced-motion full-page captures | playwright-report/phantom/c08/ |
+| Final section captures, Breach fragments and transition frames | playwright-report/phantom/final/ |
+| Desktop and mobile journey recordings | playwright-report/phantom/video/desktop.webm and playwright-report/phantom/video/mobile.webm |
+| Accessibility results | playwright-report/phantom/desktop-axe.json and playwright-report/phantom/mobile-axe.json |
+| Frame pacing | playwright-report/phantom/frame-pacing.json |
+
+### Owner review
+
+Run npm ci and npm run dev. Open the displayed URL in a fresh tab for Breach. Scroll from Hero through the footer, reverse at each material boundary, then jump from the navigation to Product, MCP and Get HAVOC. Verify all five investigation views with pointer and arrow keys. Watch the evidence circuit complete once as Ghost arrives. In Uncharted, check the character landing and the unavailable release state. Activate the footer Ghost, then use Back to top. Repeat at 390 px portrait and 844 px landscape, and emulate reduced motion to inspect the static compositions and keyboard operation. For the production build, run npm run build and npm run preview. Owner visual acceptance is pending.
+
+### Performance gate
+
+Three mobile audits of the final production preview used Lighthouse 13.8.0, headless Chromium, simulated 4× CPU, a 412 × 823 viewport, 150 ms RTT and 1,638.4 Kbps throughput. The machine was also running parts of browser verification, so the runs include host contention. The raw reports are in playwright-report/phantom/lighthouse-final-mobile-1.json through lighthouse-final-mobile-3.json. Earlier exploratory reports straddled a rebuild and are excluded from the final series.
+
+| Run | Performance | Accessibility | Best Practices | SEO | TBT (ms) | LCP (s) | CLS |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 70 | 100 | 100 | 100 | 3413 | 0.760 | 0 |
+| 2 | 70 | 100 | 100 | 100 | 2721 | 0.761 | 0 |
+| 3 | 67 | 100 | 100 | 100 | 5972 | 0.766 | 0.00091 |
+| Median | 70 | 100 | 100 | 100 | 3413 | 0.761 | 0 |
+
+The prior R17 reported median was 84 performance, 636 ms TBT, 0.765 s LCP and 0.00030 CLS. LCP and CLS meet their targets. Performance and TBT miss their targets. The CDP cold trace still shows full-document layout as a major cost. Scroll frame pacing is variable in this environment. The post-entrance sweep measured a desktop median of 66.7 ms and p95 of 116.7 ms, and a 4×-throttled mobile median of 16.7 ms and p95 of 33.4 ms. The raw sweep intervals are summarized in frame-pacing.json and frame-pacing-warm.json under playwright-report/phantom/.
+
+### Test commands
+
+npm run lint, npm run typecheck, npm test (3 passed), npm run build and npm run test:e2e (34 Chromium checks passed) ran on the production implementation. The optional Firefox and WebKit suite completed 32 of 34 checks on its first pass. The WebKit motion check passed individually on retry. The Firefox Breach check initially timed out when setting up a page, then exposed that the assertion could miss an already-completed opener after navigation. The regression now records actual Canvas fragmentation at document start and verifies its absence after the controller initializes on reload. Full axe reports contain 45 passing rules and zero violations on desktop and mobile. Browser emulation covers portrait, landscape and the recorded viewport matrix. Physical mobile devices were outside this run.

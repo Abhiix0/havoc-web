@@ -78,15 +78,24 @@ test('mobile navigation expands accessibly', async ({ page }) => {
 })
 
 test('Pixel Breach completes and replay is session-gated', async ({ page }) => {
+  test.setTimeout(60_000)
+  await page.addInitScript(() => {
+    const observer = new MutationObserver((records) => {
+      if (!records.some((record) => (record.target as Element).matches('canvas.pixel-breach__canvas'))) return
+      document.documentElement.dataset.sawBreach = ''
+      observer.disconnect()
+    })
+    observer.observe(document, { subtree: true, attributes: true, attributeFilter: ['data-fragmenting'] })
+  })
   await page.goto('/')
-  await page.evaluate(() => sessionStorage.clear())
-  await page.reload()
 
-  await expect(page.locator('.pixel-breach')).toBeAttached()
+  await expect(page.locator('html')).toHaveAttribute('data-saw-breach', '')
   await expect(page.locator('.pixel-breach')).toBeHidden({ timeout: 3000 })
 
   await page.reload()
+  await expect(page.locator('.ghost-journey[data-active]')).toBeAttached()
   await expect(page.locator('.pixel-breach')).toHaveCount(0)
+  await expect(page.locator('html')).not.toHaveAttribute('data-saw-breach', '')
 })
 
 test('reduced motion bypasses the Pixel Breach', async ({ page }) => {

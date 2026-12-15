@@ -77,8 +77,11 @@ export function PhantomMotion() {
           const from = points[index]
           const to = points[index + 1]
           const dy = to.y - from.y
+          const skirtHeadline = viewport < 900 && from.pose === 'symbol'
+          const exit = skirtHeadline ? viewport * .29 : route.exit * compact
+          const entry = skirtHeadline ? viewport * .26 : route.entry * compact
           return MotionPathPlugin.cacheRawPathMeasurements(MotionPathPlugin.stringToRawPath(
-            `M${from.x},${from.y} C${from.x + route.exit * compact},${from.y + dy * .24 - route.lift * compact} ${to.x + route.entry * compact},${to.y - dy * .24 + route.lift * compact * .27} ${to.x},${to.y}`,
+            `M${from.x},${from.y} C${from.x + exit},${from.y + dy * .24 - route.lift * compact} ${to.x + entry},${to.y - dy * .24 + route.lift * compact * .27} ${to.x},${to.y}`,
           ))
         })
       }
@@ -90,7 +93,8 @@ export function PhantomMotion() {
         const sceneProgress = clamp((scroll - sceneStops[sceneIndex]) /
           Math.max(1, sceneStops[sceneIndex + 1] - sceneStops[sceneIndex]))
         stage.time(sceneIndex + sceneProgress)
-        world.dataset.scene = scenes[sceneIndex + (sceneProgress > .5 ? 1 : 0)].id
+        const scene = scenes[sceneIndex + (sceneProgress > .5 ? 1 : 0)].id
+        if (world.dataset.scene !== scene) world.dataset.scene = scene
         const next = points.findIndex((point) => point.stop > scroll)
         const index = next < 0 ? routes.length - 1 : Math.max(0, next - 1)
         const from = points[index]
@@ -102,7 +106,9 @@ export function PhantomMotion() {
         if (arrival && !arrival.hasAttribute('data-ghost-arrival')) arrival.setAttribute('data-ghost-arrival', '')
         const travel = windowProgress(progress, route.release, 1 - route.settle)
         const shape = windowProgress(progress, route.change[0], route.change[1])
-        const scaleProgress = index === 2 ? windowProgress(progress, .08, .7) : travel
+        let scaleProgress = travel
+        if (from.pose === 'detective') scaleProgress = windowProgress(progress, .08, .7)
+        if (from.pose === 'symbol' && viewport < 900) scaleProgress = windowProgress(progress, .40, .84)
         const sample = `${index}:${travel}:${shape}:${scaleProgress}`
         if (sample === lastSample) return
         lastSample = sample

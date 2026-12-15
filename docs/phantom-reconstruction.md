@@ -51,3 +51,7 @@ Uncharted layers translucent distant ranges, lit angular summit facets and a dar
 ## C07 continuity
 
 The scene timeline carries the Workspace receipt into the MCP pathways and compresses the landscape contours into the footer baseline. Adjacent materials meet through a shared color range. The footer backdrop keeps the persistent world's bright facets outside the wordmark, while the hands remain above the letters. Breakpoint refreshes revert previous inline motion values before rebuilding the timeline. The mobile footer capture verifies the landscape-to-wordmark composition.
+
+## C08 responsive composition and access
+
+A mobile screenshot caught italic descenders clipped during the SplitText reveal. The line mask now gives the Fraunces glyphs extra room and starts the line farther outside that mask. Short landscape viewports use a lower scene height and smaller evidence object. The 17-width DOM matrix checks text ranges and essential control bounds from 320 to 2560 pixels and includes breakpoint neighbors. The revised mobile frame preserves the full italic word during entry. An end-to-end regression exercises scene reversal and live reduced-motion fallback.

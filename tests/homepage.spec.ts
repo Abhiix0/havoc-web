@@ -1,4 +1,20 @@
 import { expect, test } from '@playwright/test'
+
+test('the environment follows anchor jumps in both directions', async ({ page }) => {
+  await page.goto('/')
+  const world = page.locator('[data-phantom-world]')
+  await expect(world).toHaveAttribute('data-scene', 'top')
+
+  await page.locator('#mcp').evaluate((section) => section.scrollIntoView({ behavior: 'instant' }))
+  await expect(world).toHaveAttribute('data-scene', 'mcp')
+
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+  await expect(world).toHaveAttribute('data-scene', 'top')
+
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(world).not.toHaveAttribute('data-scene', /.+/)
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+})
 import AxeBuilder from '@axe-core/playwright'
 import { readFileSync } from 'node:fs'
 

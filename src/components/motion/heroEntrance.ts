@@ -9,9 +9,9 @@ export function heroEntrance() {
   gsap.registerPlugin(SplitText)
   const context = gsap.context(() => {
     if (window.scrollY < 80) {
-      const words = SplitText.create(heading, { type: 'lines', mask: 'lines' })
+      const words = SplitText.create(heading, { type: 'lines', mask: 'lines', linesClass: 'hero-line' })
       gsap.timeline({ defaults: { ease: 'power3.out' }, onComplete: () => words.revert() })
-        .from(words.lines, { yPercent: 108, duration: .54, stagger: .09 }, 0)
+        .from(words.lines, { yPercent: 142, duration: .54, stagger: .09 }, 0)
         .from('.hero__support', { y: 11, opacity: .24, duration: .33, clearProps: 'opacity,transform' }, .24)
         .from(object, { x: 23, y: 34, rotationY: -22, duration: .65, clearProps: 'transform' }, .07)
     }

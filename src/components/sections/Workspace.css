@@ -57,7 +57,7 @@
 .workspace__receipt p { margin: .6rem 0 0; color: #f5cb87; font-size: .72rem; line-height: 1.45; }
 @media (prefers-reduced-motion: no-preference) {
   .workspace[data-ghost-arrival] .workspace__circuit path { animation: trace-circuit .9s ease-out both; }
-  .workspace[data-ghost-arrival] .workspace__receipt { animation: issue-ticket .57s .23s cubic-bezier(.22,.72,.3,1) both; }
+  .workspace[data-ghost-arrival] .workspace__receipt { animation: issue-ticket .57s .23s cubic-bezier(.22,.72,.3,1) backwards; }
 }
 @keyframes trace-circuit { from { opacity: .1; stroke-dasharray: 6 15; stroke-dashoffset: 120; } }
 @keyframes issue-ticket { from { transform: translate(5%, 14%) rotate(-4deg); opacity: .6; } }

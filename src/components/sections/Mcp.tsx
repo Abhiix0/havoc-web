@@ -25,6 +25,9 @@ export function Mcp() {
 
   return (
     <section className="mcp" id="mcp" tabIndex={-1} aria-labelledby="mcp-heading">
+      <svg className="mcp__bridge" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M1440 12h-151c-190 0-139 161-401 161H211M1440 29h-134c-191 0-141 157-399 157H313M1440 48h-116c-192 0-140 147-387 147H405" />
+      </svg>
       <div className="mcp__inner">
         <div className="mcp__copy">
           <h2 id="mcp-heading"><span>Your agent builds.</span>{' '}<span><em>HAVOC</em> challenges it.</span></h2>

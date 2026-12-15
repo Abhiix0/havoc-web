@@ -38,6 +38,13 @@ export function worldTimeline(world: HTMLElement, compact: boolean) {
       { yPercent: 0, xPercent: 0, immediateRender: false }, 3)
     timeline.to(plane, { yPercent: -parallax * .37, scale: 1.035 + index * .022 }, 4)
   })
+  timeline.to('.workspace__receipt', {
+    xPercent: compact ? 3 : 15, yPercent: compact ? 4 : -12, duration: .42,
+  }, 2.58)
+  timeline.fromTo('.mcp__bridge', { opacity: .25, yPercent: -14 },
+    { opacity: .8, yPercent: 0, duration: .48, immediateRender: false }, 3.52)
+  timeline.fromTo('.footer__baseline', { scaleX: .57, opacity: .12 },
+    { scaleX: 1, opacity: .59, duration: .62, immediateRender: false }, 4.38)
   return timeline
 }
 

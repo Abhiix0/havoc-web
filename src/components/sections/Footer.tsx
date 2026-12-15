@@ -27,6 +27,7 @@ export function Footer() {
 
   return (
     <footer className="footer" id="footer">
+      <div className="footer__baseline" aria-hidden="true" />
       <div className="footer__inner">
         <div className="footer__top">
           <p>Built for the curious.</p>

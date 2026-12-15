@@ -47,3 +47,7 @@ Four floating architectural terminals sit above a projected circuit plane. The s
 ## C06 Uncharted
 
 Uncharted layers translucent distant ranges, lit angular summit facets and a darker near ridge with contours. Four surfaces receive distinct travel amplitudes from the shared timeline, with less travel on compact screens. The near ridge overlaps the character's lower silhouette. The mobile capture showed a gap between the Ghost and the peak, so the portrait anchor was lowered. The release state remains unavailable and is given the visual weight of the focal action without inventing a download.
+
+## C07 continuity
+
+The scene timeline carries the Workspace receipt into the MCP pathways and compresses the landscape contours into the footer baseline. Adjacent materials meet through a shared color range. The footer backdrop keeps the persistent world's bright facets outside the wordmark, while the hands remain above the letters. Breakpoint refreshes revert previous inline motion values before rebuilding the timeline. The mobile footer capture verifies the landscape-to-wordmark composition.

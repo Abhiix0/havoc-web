@@ -52,7 +52,10 @@ export function PhantomMotion() {
       let lastScroll = -1
       let lastSample = ''
       const measure = () => {
-        if ((viewport < 900) !== (innerWidth < 900)) { stage.kill(); stage = worldTimeline(world, innerWidth < 900) }
+        if ((viewport < 900) !== (innerWidth < 900)) {
+          stage.revert()
+          stage = worldTimeline(world, innerWidth < 900)
+        }
         viewport = innerWidth
         lastScroll = -1
         lastSample = ''

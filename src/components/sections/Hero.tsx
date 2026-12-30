@@ -12,6 +12,7 @@ export function Hero() {
   const mediaRef = useRef<HTMLDivElement>(null)
   const artworkRef = useRef<SVGSVGElement>(null)
   const scrollLayerRef = useRef<SVGGElement>(null)
+  const tileGroupRef = useRef<SVGGElement>(null)
   const ghostBodyRef = useRef<SVGGElement>(null)
   const ghostEyesRef = useRef<SVGGElement>(null)
   const ghostEyelidsRef = useRef<SVGGElement>(null)
@@ -25,13 +26,21 @@ export function Hero() {
     const section = sectionRef.current
     const media = mediaRef.current
     const artwork = artworkRef.current
+    const tile = tileGroupRef.current
     const body = ghostBodyRef.current
     const eyes = ghostEyesRef.current
     const eyelids = ghostEyelidsRef.current
     const rays = ghostRaysRef.current
     const hand = ghostHandRef.current
 
-    if (!section || !media || !artwork || !body || !eyes || !eyelids || !rays || !hand) return
+    if (!section || !media || !artwork || !tile || !body || !eyes || !eyelids || !rays || !hand) return
+
+    gsap.set(tile, {
+      x: 126,
+      y: 18,
+      rotation: 5,
+      svgOrigin: '440 330',
+    })
 
     const controller = createHeroGhostController({
       container: media,
@@ -214,7 +223,7 @@ export function Hero() {
               </defs>
 
               <g ref={scrollLayerRef} className="hero-art__scroll-layer">
-                {/* 1. Technical crosshairs and arc */}
+                {/* 1. BackgroundGeometry: Technical crosshairs and arc */}
                 <g className="hero-layer-guides" aria-hidden="true">
                   <path
                     d="M446 218 A162 162 0 0 1 638 82"
@@ -230,7 +239,7 @@ export function Hero() {
                   <line x1="230" y1="296" x2="230" y2="376" stroke="#F2EBE3" strokeOpacity="0.75" strokeWidth="1.4" />
                 </g>
 
-                {/* 2. Glacier geometry organized in 3 stepped groups */}
+                {/* 2. FixedGlacierSurface: 3 stepped architectural groups */}
                 <g className="hero-layer-glacier">
                   {/* Group 1: Lower-left stepped base */}
                   <g className="hero-glacier-group hero-glacier-base">
@@ -241,7 +250,7 @@ export function Hero() {
                     <polygon points="212,482 328,448 318,488 202,522" fill="#0C0E10" />
                   </g>
 
-                  {/* Group 2: Mid wall hosting breach opening */}
+                  {/* Group 2: Mid wall hosting the concealed breach opening */}
                   <g className="hero-glacier-group hero-glacier-mid">
                     <path
                       fill="#8BD4E3"
@@ -259,15 +268,23 @@ export function Hero() {
                   </g>
                 </g>
 
-                {/* 3. Breach dark portal opening */}
+                {/* 3. BreachOpening: Dark architectural cavity + restrained Vermilion inner bevel */}
                 <g className="hero-layer-breach">
-                  <polygon
-                    points="344,244 548,268 524,418 326,388"
+                  <path
+                    d="M348 338 L370 338 L380 298 L430 298 L440 258 L490 258 L500 240 L534 246 L518 412 L334 386 Z"
                     fill="#0C0E10"
+                  />
+                  <path
+                    d="M348 338 L334 386 L354 389"
+                    fill="none"
+                    stroke="#E4543C"
+                    strokeWidth="4.5"
+                    strokeOpacity="0.9"
+                    strokeLinejoin="miter"
                   />
                 </g>
 
-                {/* 4. Vermilion fracture edge */}
+                {/* 4. VermilionFault: Jagged fracture along the breach rim */}
                 <g className="hero-layer-fracture" aria-hidden="true">
                   <path
                     className="hero-fracture-stroke"
@@ -283,7 +300,7 @@ export function Hero() {
                   />
                 </g>
 
-                {/* 5. Ghost body clipped cleanly inside the breach opening */}
+                {/* 5. GhostBody + GhostEyes: Clipped cleanly inside the breach opening */}
                 <g clipPath="url(#breach-emergence-clip)">
                   <g ref={ghostBodyRef} className="hero-layer-ghost">
                     <path
@@ -334,8 +351,9 @@ export function Hero() {
                   </g>
                 </g>
 
-                {/* 6. Subtle foreground edge rim along bottom breach lip */}
+                {/* 6. ForegroundEdge: Crisp void rim along bottom breach lip */}
                 <line
+                  className="hero-layer-foreground-edge"
                   x1="324"
                   y1="388"
                   x2="528"
@@ -345,14 +363,53 @@ export function Hero() {
                   strokeLinecap="round"
                 />
 
-                {/* 7. Anchored gripping hand locked to breach edge */}
-                <g ref={ghostHandRef} className="hero-layer-hand" fill="#F2EBE3" stroke="#0C0E10" strokeWidth="7.5" strokeLinejoin="round">
-                  <ellipse cx="520" cy="292" rx="19" ry="11" transform="rotate(-12 520 292)" />
-                  <ellipse cx="525" cy="312" rx="20" ry="11" transform="rotate(-6 525 312)" />
-                  <ellipse cx="520" cy="332" rx="18" ry="10.5" transform="rotate(4 520 332)" />
+                {/* 7. MovableGlacierTile + GhostHand: Stepped architectural tile pushed outward by the Ghost */}
+                <g ref={tileGroupRef} className="hero-layer-tile">
+                  {/* Restrained Vermilion underlayer edge on the torn left/bottom side */}
+                  <path
+                    className="hero-tile__underlayer"
+                    d="M348 338 L334 386 L462 404"
+                    fill="none"
+                    stroke="#E4543C"
+                    strokeWidth="6"
+                    strokeLinejoin="miter"
+                  />
+                  {/* Main Glacier Blue architectural tile matching stepped wall geometry */}
+                  <path
+                    className="hero-tile__surface"
+                    d="M348 338 L370 338 L380 298 L430 298 L440 258 L490 258 L500 240 L534 246 L518 412 L334 386 Z"
+                    fill="#8BD4E3"
+                    stroke="#0C0E10"
+                    strokeWidth="3.5"
+                    strokeLinejoin="round"
+                  />
+                  {/* Subtle precision seam accent on tile face */}
+                  <line
+                    x1="380"
+                    y1="298"
+                    x2="372"
+                    y2="342"
+                    stroke="#0C0E10"
+                    strokeOpacity="0.24"
+                    strokeWidth="2"
+                  />
+
+                  {/* GhostHand anchored directly to the movable tile's left stepped edge */}
+                  <g
+                    ref={ghostHandRef}
+                    className="hero-layer-hand"
+                    fill="#F2EBE3"
+                    stroke="#0C0E10"
+                    strokeWidth="7.5"
+                    strokeLinejoin="round"
+                  >
+                    <ellipse cx="388" cy="274" rx="19" ry="11" transform="rotate(-12 388 274)" />
+                    <ellipse cx="393" cy="294" rx="20" ry="11" transform="rotate(-6 393 294)" />
+                    <ellipse cx="388" cy="314" rx="18" ry="10.5" transform="rotate(4 388 314)" />
+                  </g>
                 </g>
 
-                {/* 8. Vermilion expression marks */}
+                {/* 8. ExpressionMarks: Vermilion discovery marks */}
                 <g ref={ghostRaysRef} className="hero-layer-rays" stroke="#E4543C" strokeWidth="7.5" strokeLinecap="round">
                   <line className="hero-ray" x1="340" y1="168" x2="318" y2="148" />
                   <line className="hero-ray" x1="366" y1="148" x2="354" y2="118" />

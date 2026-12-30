@@ -48,9 +48,49 @@ test('workspace tabs support click, roving focus, and evidence jump', async ({ p
   await expect(page.getByRole('tab', { name: 'Findings', exact: true })).toBeFocused()
   await expect(page.getByRole('tabpanel')).toContainText('Equality boundary untested')
 
-  await page.getByRole('button', { name: /existing tests still pass/i }).click()
+  await page.getByRole('button', { name: /inspect evidence/i }).click()
   await expect(page.getByRole('tab', { name: 'Evidence', exact: true })).toHaveAttribute('aria-selected', 'true')
   await expect(page.getByRole('tabpanel')).toContainText('Boundary evidence artifact')
+})
+
+test('workspace investigation lab computes boundary cases, adds test, resets, and preserves state across tabs', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/#workspace')
+
+  // Default 10 = 10 shows discrepancy while mutation survives
+  await expect(page.locator('.ws-computed')).toContainText('Original: true')
+  await expect(page.locator('.ws-computed')).toContainText('Mutation: false')
+  await expect(page.locator('.ws-result-tag')).toHaveText('Mutation survived')
+
+  // Selecting 9 < 10 updates computed output without clearing the uncovered finding
+  await page.getByRole('button', { name: '9 < 10' }).click()
+  await expect(page.locator('.ws-computed')).toContainText('Original: true')
+  await expect(page.locator('.ws-computed')).toContainText('Mutation: true')
+  await expect(page.locator('.ws-result-tag')).toHaveText('Mutation survived')
+
+  // Selecting 11 > 10 updates computed output
+  await page.getByRole('button', { name: '11 > 10' }).click()
+  await expect(page.locator('.ws-computed')).toContainText('Original: false')
+  await expect(page.locator('.ws-computed')).toContainText('Mutation: false')
+  await expect(page.locator('.ws-result-tag')).toHaveText('Mutation survived')
+
+  // Adding boundary test detects mutation and persists across tabs
+  await page.locator('.ws-rail').getByRole('button', { name: /add boundary test/i }).click()
+  await expect(page.locator('.ws-result-tag')).toHaveText('Mutation detected')
+  await expect(page.locator('.ws-finding-card')).toContainText('Equality boundary covered')
+
+  // Repository file selection switches to Execution tab with 3 cases
+  await page.locator('.ws-tree').getByRole('button', { name: 'limits.test.ts' }).click()
+  await expect(page.getByRole('tab', { name: 'Execution', exact: true })).toHaveAttribute('aria-selected', 'true')
+  await expect(page.getByRole('tabpanel')).toContainText('Kills mutation')
+
+  // Reset restores initial two-test suite
+  await page.locator('.ws-rail').getByRole('button', { name: /reset example/i }).click()
+  await expect(page.locator('.ws-result-tag')).toHaveText('Mutation survived')
+
+  // Direct #mcp anchor resolves cleanly
+  await page.goto('/#mcp')
+  await expect(page.getByRole('heading', { name: /your agent builds/i })).toBeVisible()
 })
 
 test('download panel honestly communicates pre-release state', async ({ page }) => {

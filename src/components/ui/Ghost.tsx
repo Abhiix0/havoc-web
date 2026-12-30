@@ -90,8 +90,8 @@ export function Ghost({
         d="M8 58c6-12 8-28 16-39 7-10 20-11 27-2 7 9 6 26 11 40-5 2-10-1-13-4-4 5-11 6-16 1-5 5-12 6-17 1-3 3-5 4-8 3Z"
         fill="var(--havoc-ivory)"
       />
-      <ellipse cx="31" cy="31" rx="3.2" ry="6.2" fill="var(--havoc-void)" />
-      <ellipse cx="43" cy="31" rx="3.2" ry="6.2" fill="var(--havoc-void)" />
+      <ellipse className="ghost__eye" cx="31" cy="31" rx="3.2" ry="6.2" fill="var(--havoc-void)" />
+      <ellipse className="ghost__eye" cx="43" cy="31" rx="3.2" ry="6.2" fill="var(--havoc-void)" />
     </svg>
   )
 }

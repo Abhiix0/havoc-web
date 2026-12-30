@@ -123,7 +123,17 @@ export function Navigation() {
             href="#download"
             aria-current={activeSection === 'download' ? 'location' : undefined}
           >
-            Download
+            <span>Download</span>
+            <svg className="btn__arrow btn__arrow--down" viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M8 2.5v8.2m0 0L4.7 7.4M8 10.7l3.3-3.3M3 13.5h10"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
           </a>
         </div>
 

@@ -23,3 +23,33 @@
   height: 1.24em;
   transform: translateY(-0.08em);
 }
+
+.wordmark__ghost .ghost__eye {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.wordmark__ghost .ghost__sparks {
+  transition: transform 160ms var(--ease-out), stroke 160ms var(--ease-out);
+}
+
+.nav-header__brand:hover .wordmark__ghost .ghost__eye,
+.nav-header__brand:focus-visible .wordmark__ghost .ghost__eye {
+  animation: navGhostBlink 220ms var(--ease-out) 1;
+}
+
+.nav-header__brand:hover .wordmark__ghost .ghost__sparks,
+.nav-header__brand:focus-visible .wordmark__ghost .ghost__sparks {
+  transform: scale(1.12);
+  stroke: var(--havoc-vermilion);
+}
+
+@keyframes navGhostBlink {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  45% {
+    transform: scaleY(0.14);
+  }
+}

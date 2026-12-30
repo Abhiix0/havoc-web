@@ -231,10 +231,30 @@ input {
   color: var(--havoc-ivory);
 }
 
-.btn--secondary:hover:not(:disabled) {
+.btn--secondary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 12px;
+  height: 10px;
+  background: var(--havoc-vermilion);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 58% 100%, 58% 52%, 0 52%);
+  transform: translate(100%, -100%);
+  transition: transform 180ms var(--ease-out);
+  pointer-events: none;
+}
+
+.btn--secondary:hover:not(:disabled),
+.btn--secondary:focus-visible {
   border-color: var(--havoc-ivory);
   background: rgba(242, 235, 227, 0.08);
   transform: translateY(-1px);
+}
+
+.btn--secondary:hover:not(:disabled)::after,
+.btn--secondary:focus-visible::after {
+  transform: translate(0, 0);
 }
 
 .btn:disabled,

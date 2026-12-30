@@ -1,79 +1,152 @@
-import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
+import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { usePrefersReducedMotion } from '../motion/useReducedMotion'
+import { createHeroGhostController, type GhostController } from '../motion/heroGhostController'
 import './Hero.css'
+
+gsap.registerPlugin(ScrollTrigger)
 
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null)
+  const mediaRef = useRef<HTMLDivElement>(null)
   const artworkRef = useRef<SVGSVGElement>(null)
-  const eyesRef = useRef<SVGGElement>(null)
+  const scrollLayerRef = useRef<SVGGElement>(null)
+  const ghostBodyRef = useRef<SVGGElement>(null)
+  const ghostEyesRef = useRef<SVGGElement>(null)
+  const ghostEyelidsRef = useRef<SVGGElement>(null)
+  const ghostRaysRef = useRef<SVGGElement>(null)
+  const ghostHandRef = useRef<SVGGElement>(null)
+  const handoffSeamRef = useRef<SVGPathElement>(null)
+  const controllerRef = useRef<GhostController | null>(null)
   const reducedMotion = usePrefersReducedMotion()
-  const [ghostHovered, setGhostHovered] = useState(false)
 
   useEffect(() => {
     const section = sectionRef.current
-    if (!section || reducedMotion) return
+    const media = mediaRef.current
+    const artwork = artworkRef.current
+    const body = ghostBodyRef.current
+    const eyes = ghostEyesRef.current
+    const eyelids = ghostEyelidsRef.current
+    const rays = ghostRaysRef.current
+    const hand = ghostHandRef.current
+
+    if (!section || !media || !artwork || !body || !eyes || !eyelids || !rays || !hand) return
+
+    const controller = createHeroGhostController({
+      container: media,
+      artwork,
+      body,
+      eyes,
+      eyelids,
+      rays,
+      hand,
+      reducedMotion,
+    })
+    controllerRef.current = controller
+
+    if (reducedMotion) {
+      return () => {
+        controller.destroy()
+        controllerRef.current = null
+      }
+    }
 
     const ctx = gsap.context(() => {
+      // Coordinated ~1.55s hero entrance timeline (immediate DOM availability)
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
 
+      // 0–400ms: Headline reveals upward line by line
       tl.fromTo(
         '.hero__line-inner',
-        { yPercent: 105, opacity: 0 },
-        { yPercent: 0, opacity: 1, duration: 0.45, stagger: 0.09, clearProps: 'transform,opacity' },
+        { yPercent: 108, opacity: 0 },
+        { yPercent: 0, opacity: 1, duration: 0.4, stagger: 0.085, clearProps: 'transform,opacity' },
         0,
       )
+
+      // 150–650ms: Supporting copy & CTA group settle
       tl.fromTo(
         '.hero__support, .hero__actions',
         { y: 16, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.5, stagger: 0.08, clearProps: 'transform,opacity' },
+        { y: 0, opacity: 1, duration: 0.48, stagger: 0.08, clearProps: 'transform,opacity' },
         0.15,
       )
+
+      // 150–850ms: Glacier geometry assembles across 3 stepped groups
       tl.fromTo(
-        '.hero-art__step',
-        { opacity: 0, y: 22 },
-        { opacity: 1, y: 0, duration: 0.55, stagger: 0.04, clearProps: 'transform,opacity' },
-        0.18,
+        '.hero-glacier-group',
+        { y: 34, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.56, stagger: 0.1, clearProps: 'transform,opacity' },
+        0.15,
       )
+
+      // Precision crosshairs & arc settle quietly
       tl.fromTo(
-        '.hero-art__fracture',
-        { opacity: 0, scaleY: 0.6, transformOrigin: 'bottom left' },
-        { opacity: 1, scaleY: 1, duration: 0.35, clearProps: 'transform,opacity' },
-        0.45,
+        '.hero-layer-guides',
+        { opacity: 0 },
+        { opacity: 1, duration: 0.45, clearProps: 'opacity' },
+        0.4,
       )
+
+      // 550–950ms: Vermilion fracture draws into position
       tl.fromTo(
-        '.hero-art__ghost',
-        { opacity: 0, x: -24, y: 18 },
-        { opacity: 1, x: 0, y: 0, duration: 0.5, clearProps: 'transform,opacity' },
+        '.hero-fracture-stroke',
+        { strokeDashoffset: 1, opacity: 0.4 },
+        { strokeDashoffset: 0, opacity: 1, duration: 0.4, ease: 'power2.out' },
         0.55,
       )
+
+      // 750–1350ms: Hand grips rim, then Ghost emerges out of the breach
       tl.fromTo(
-        '.hero-art__rays',
-        { opacity: 0, scale: 0.7, transformOrigin: 'bottom right' },
-        { opacity: 1, scale: 1, duration: 0.3, clearProps: 'transform,opacity' },
-        0.78,
+        hand,
+        { opacity: 0, x: 10 },
+        { opacity: 1, x: 0, duration: 0.28, clearProps: 'opacity,transform' },
+        0.74,
       )
+      tl.fromTo(
+        body,
+        { y: 74, x: 18, opacity: 0 },
+        { y: 0, x: 0, opacity: 1, duration: 0.54, ease: 'power3.out', clearProps: 'opacity' },
+        0.82,
+      )
+
+      // 1350–1550ms: Single welcome blink + staggered vermilion rays
+      tl.add(() => {
+        controller.playBlink()
+      }, 1.34)
+      tl.fromTo(
+        '.hero-ray',
+        { scale: 0.4, opacity: 0, transformOrigin: 'bottom right' },
+        { scale: 1, opacity: 1, duration: 0.22, stagger: 0.055, ease: 'power2.out', clearProps: 'opacity' },
+        1.36,
+      )
+
+      // One scoped ScrollTrigger for restrained fracture handoff into Workspace
+      if (scrollLayerRef.current && handoffSeamRef.current) {
+        const handoffTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: section,
+            start: 'bottom bottom',
+            end: 'bottom top+=120',
+            scrub: 0.45,
+          },
+        })
+        handoffTl.to(scrollLayerRef.current, { y: 24, ease: 'none' }, 0)
+        handoffTl.fromTo(
+          handoffSeamRef.current,
+          { strokeDashoffset: 0.55 },
+          { strokeDashoffset: 0, ease: 'none' },
+          0,
+        )
+      }
     }, section)
 
-    return () => ctx.revert()
-  }, [reducedMotion])
-
-  function handlePointerMove(event: ReactPointerEvent<HTMLDivElement>) {
-    if (reducedMotion || !artworkRef.current || !eyesRef.current) return
-    const rect = artworkRef.current.getBoundingClientRect()
-    const nx = ((event.clientX - rect.left) / rect.width - 0.52) * 2
-    const ny = ((event.clientY - rect.top) / rect.height - 0.56) * 2
-    const dx = Math.max(-4.5, Math.min(4.5, nx * 4.5))
-    const dy = Math.max(-3.5, Math.min(3.5, ny * 3.5))
-    eyesRef.current.style.transform = `translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px)`
-  }
-
-  function handlePointerLeave() {
-    setGhostHovered(false)
-    if (eyesRef.current) {
-      eyesRef.current.style.transform = 'translate(0px, 0px)'
+    return () => {
+      ctx.revert()
+      controller.destroy()
+      controllerRef.current = null
     }
-  }
+  }, [reducedMotion])
 
   return (
     <section
@@ -96,134 +169,227 @@ export function Hero() {
           <p className="hero__support">Production readiness. Backed by evidence.</p>
           <div className="hero__actions">
             <a className="btn btn--primary" href="#download">
-              Get HAVOC
+              <span>Get HAVOC</span>
+              <svg className="btn__arrow btn__arrow--down" viewBox="0 0 16 16" aria-hidden="true">
+                <path
+                  d="M8 2.5v8.2m0 0L4.7 7.4M8 10.7l3.3-3.3M3 13.5h10"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
             </a>
             <a className="btn btn--secondary" href="#workspace">
-              Explore product
+              <span>Explore product</span>
+              <svg className="btn__arrow btn__arrow--right" viewBox="0 0 16 16" aria-hidden="true">
+                <path
+                  d="M3 8h9.5m0 0L8.8 4.3M12.5 8l-3.7 3.7"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
             </a>
           </div>
         </div>
 
-        <div
-          className={`hero__media${ghostHovered ? ' hero__media--hovered' : ''}`}
-          onPointerMove={handlePointerMove}
-          onPointerLeave={handlePointerLeave}
-        >
-          <svg
-            ref={artworkRef}
-            className="hero-art"
-            viewBox="0 0 760 560"
-            role="img"
-            aria-label="HAVOC ghost mascot emerging from a stepped glacier-blue breach accented with vermilion fracture marks"
-          >
-            {/* Precision dashed arc and crosshairs */}
-            <g className="hero-art__guides" aria-hidden="true">
-              <path
-                d="M510 218 A150 150 0 0 1 655 96"
-                fill="none"
-                stroke="#F2EBE3"
-                strokeOpacity="0.65"
-                strokeWidth="1.5"
-                strokeDasharray="6 6"
-              />
-              <line x1="652" y1="68" x2="652" y2="210" stroke="#F2EBE3" strokeOpacity="0.72" strokeWidth="1.4" />
-              <line x1="600" y1="126" x2="706" y2="126" stroke="#F2EBE3" strokeOpacity="0.72" strokeWidth="1.4" />
-              <line x1="252" y1="342" x2="410" y2="342" stroke="#F2EBE3" strokeOpacity="0.75" strokeWidth="1.4" />
-              <line x1="292" y1="306" x2="292" y2="378" stroke="#F2EBE3" strokeOpacity="0.75" strokeWidth="1.4" />
-            </g>
-
-            {/* Stepped glacier-blue architectural monolith */}
-            <g className="hero-art__glacier">
-              <path
-                className="hero-art__step"
-                fill="#8BD4E3"
-                d="M110 560 L118 524 L158 524 L166 490 L208 490 L218 456 L258 456 L266 420 L310 420 L318 384 L362 384 L370 348 L416 348 L424 310 L470 310 L478 272 L526 272 L534 232 L582 232 L592 190 L638 190 L648 148 L692 148 L702 104 L742 104 L750 62 L760 62 L760 560 Z"
-              />
-              {/* Dark geometric cutout vents matching brand graphic */}
-              <polygon
-                className="hero-art__step"
-                points="286,478 398,448 390,486 276,518"
-                fill="#0C0E10"
-              />
-              <polygon
-                className="hero-art__step"
-                points="566,220 644,196 636,228 558,252"
-                fill="#0C0E10"
-              />
-            </g>
-
-            {/* Vermilion fracture accent seam */}
-            <path
-              className="hero-art__fracture"
-              d="M358 394 L372 356 L402 362 L408 338 L420 296 L432 296 L418 360 L388 370 L376 402 Z"
-              fill="#E4543C"
-            />
-
-            {/* Dark breach portal cut out of glacier wall */}
-            <polygon
-              className="hero-art__portal"
-              points="402,258 594,282 572,424 388,396"
-              fill="#0C0E10"
-            />
-
-            {/* Expressive Ghost mascot emerging from breach */}
-            <g
-              className="hero-art__ghost"
-              onPointerEnter={() => setGhostHovered(true)}
-              onPointerLeave={() => setGhostHovered(false)}
+        <div className="hero__media" ref={mediaRef}>
+          <div className="hero__stage">
+            <svg
+              ref={artworkRef}
+              className="hero-art"
+              viewBox="0 0 780 570"
+              role="img"
+              aria-label="HAVOC ghost mascot emerging from a stepped glacier-blue breach accented with vermilion fracture marks"
             >
-              {/* Vermilion exclamation marks */}
-              <g className="hero-art__rays" stroke="#E4543C" strokeWidth="7" strokeLinecap="round">
-                <line x1="398" y1="186" x2="380" y2="168" />
-                <line x1="422" y1="168" x2="412" y2="142" />
-                <line x1="448" y1="168" x2="452" y2="144" />
-              </g>
+              <defs>
+                {/* Clips lower ghost body cleanly inside the dark breach opening while allowing head to emerge upward */}
+                <clipPath id="breach-emergence-clip">
+                  <path d="M250 110 H552 V418 L328 386 L250 374 Z" />
+                </clipPath>
+              </defs>
 
-              {/* Ghost silhouette */}
-              <path
-                d="M424 220c-19 18-17 50-10 78 6 24 14 55 24 85 5 14 22 28 36 16 14-12 20-26 36-20 14 5 22-5 36-18 16-14 22-26 20-44-2-24-26-44-42-64-16-20-34-44-62-44-16 0-28 4-38 11Z"
-                fill="#F2EBE3"
-                stroke="#0C0E10"
-                strokeWidth="9"
-                strokeLinejoin="round"
-              />
+              <g ref={scrollLayerRef} className="hero-art__scroll-layer">
+                {/* 1. Technical crosshairs and arc */}
+                <g className="hero-layer-guides" aria-hidden="true">
+                  <path
+                    d="M446 218 A162 162 0 0 1 638 82"
+                    fill="none"
+                    stroke="#F2EBE3"
+                    strokeOpacity="0.6"
+                    strokeWidth="1.5"
+                    strokeDasharray="6 6"
+                  />
+                  <line x1="636" y1="48" x2="636" y2="206" stroke="#F2EBE3" strokeOpacity="0.72" strokeWidth="1.4" />
+                  <line x1="576" y1="114" x2="700" y2="114" stroke="#F2EBE3" strokeOpacity="0.72" strokeWidth="1.4" />
+                  <line x1="184" y1="336" x2="348" y2="336" stroke="#F2EBE3" strokeOpacity="0.75" strokeWidth="1.4" />
+                  <line x1="230" y1="296" x2="230" y2="376" stroke="#F2EBE3" strokeOpacity="0.75" strokeWidth="1.4" />
+                </g>
 
-              {/* Ghost eyes with subtle desktop pointer tracking */}
-              <g ref={eyesRef} className="hero-ghost__eyes">
-                <ellipse
-                  cx="438"
-                  cy="266"
-                  rx="8.5"
-                  ry="16.5"
-                  transform="rotate(-22 438 266)"
-                  fill="#0C0E10"
+                {/* 2. Glacier geometry organized in 3 stepped groups */}
+                <g className="hero-layer-glacier">
+                  {/* Group 1: Lower-left stepped base */}
+                  <g className="hero-glacier-group hero-glacier-base">
+                    <path
+                      fill="#8BD4E3"
+                      d="M42 570 L52 530 L96 530 L106 492 L152 492 L162 454 L208 454 L218 416 L264 416 L274 378 L340 378 L340 570 Z"
+                    />
+                    <polygon points="212,482 328,448 318,488 202,522" fill="#0C0E10" />
+                  </g>
+
+                  {/* Group 2: Mid wall hosting breach opening */}
+                  <g className="hero-glacier-group hero-glacier-mid">
+                    <path
+                      fill="#8BD4E3"
+                      d="M320 570 L320 338 L370 338 L380 298 L430 298 L440 258 L490 258 L500 218 L570 218 L570 570 Z"
+                    />
+                  </g>
+
+                  {/* Group 3: Upper-right crown + vent cutout */}
+                  <g className="hero-glacier-group hero-glacier-crown">
+                    <path
+                      fill="#8BD4E3"
+                      d="M550 570 L550 180 L602 180 L612 138 L664 138 L674 96 L722 96 L732 54 L780 54 L780 570 Z"
+                    />
+                    <polygon points="560,210 644,186 636,220 552,244" fill="#0C0E10" />
+                  </g>
+                </g>
+
+                {/* 3. Breach dark portal opening */}
+                <g className="hero-layer-breach">
+                  <polygon
+                    points="344,244 548,268 524,418 326,388"
+                    fill="#0C0E10"
+                  />
+                </g>
+
+                {/* 4. Vermilion fracture edge */}
+                <g className="hero-layer-fracture" aria-hidden="true">
+                  <path
+                    className="hero-fracture-stroke"
+                    pathLength="1"
+                    strokeDasharray="1"
+                    strokeDashoffset="0"
+                    d="M300 398 L314 358 L342 362 L356 306 L372 288"
+                    fill="none"
+                    stroke="#E4543C"
+                    strokeWidth="12"
+                    strokeLinejoin="miter"
+                    strokeLinecap="butt"
+                  />
+                </g>
+
+                {/* 5. Ghost body clipped cleanly inside the breach opening */}
+                <g clipPath="url(#breach-emergence-clip)">
+                  <g ref={ghostBodyRef} className="hero-layer-ghost">
+                    <path
+                      d="M368 202c-22 20-18 56-10 86 7 26 16 62 28 96 6 16 25 32 42 18 16-14 23-30 42-22 16 6 26-6 42-22 18-16 26-30 23-52-3-28-30-50-48-74-18-24-40-50-72-50-18 0-34 6-47 20Z"
+                      fill="#F2EBE3"
+                      stroke="#0C0E10"
+                      strokeWidth="10"
+                      strokeLinejoin="round"
+                    />
+
+                    {/* Eyes with dampened pointer tracking + eyelids for blink */}
+                    <g ref={ghostEyesRef} className="hero-ghost__eyes">
+                      <ellipse
+                        cx="388"
+                        cy="256"
+                        rx="9.5"
+                        ry="18.5"
+                        transform="rotate(-22 388 256)"
+                        fill="#0C0E10"
+                      />
+                      <ellipse
+                        cx="428"
+                        cy="242"
+                        rx="9.5"
+                        ry="18.5"
+                        transform="rotate(-22 428 242)"
+                        fill="#0C0E10"
+                      />
+                      <g ref={ghostEyelidsRef} className="hero-ghost__eyelids">
+                        <ellipse
+                          cx="388"
+                          cy="256"
+                          rx="11"
+                          ry="19.5"
+                          transform="rotate(-22 388 256)"
+                          fill="#F2EBE3"
+                        />
+                        <ellipse
+                          cx="428"
+                          cy="242"
+                          rx="11"
+                          ry="19.5"
+                          transform="rotate(-22 428 242)"
+                          fill="#F2EBE3"
+                        />
+                      </g>
+                    </g>
+                  </g>
+                </g>
+
+                {/* 6. Subtle foreground edge rim along bottom breach lip */}
+                <line
+                  x1="324"
+                  y1="388"
+                  x2="528"
+                  y2="419"
+                  stroke="#0C0E10"
+                  strokeWidth="6"
+                  strokeLinecap="round"
                 />
-                <ellipse
-                  cx="474"
-                  cy="254"
-                  rx="8.5"
-                  ry="16.5"
-                  transform="rotate(-22 474 254)"
-                  fill="#0C0E10"
-                />
-              </g>
 
-              {/* Gripping hand holding the breach edge */}
-              <g fill="#F2EBE3" stroke="#0C0E10" strokeWidth="7" strokeLinejoin="round">
-                <ellipse cx="566" cy="300" rx="18" ry="10.5" transform="rotate(-12 566 300)" />
-                <ellipse cx="570" cy="318" rx="19" ry="10.5" transform="rotate(-6 570 318)" />
-                <ellipse cx="566" cy="336" rx="17" ry="10" transform="rotate(4 566 336)" />
+                {/* 7. Anchored gripping hand locked to breach edge */}
+                <g ref={ghostHandRef} className="hero-layer-hand" fill="#F2EBE3" stroke="#0C0E10" strokeWidth="7.5" strokeLinejoin="round">
+                  <ellipse cx="520" cy="292" rx="19" ry="11" transform="rotate(-12 520 292)" />
+                  <ellipse cx="525" cy="312" rx="20" ry="11" transform="rotate(-6 525 312)" />
+                  <ellipse cx="520" cy="332" rx="18" ry="10.5" transform="rotate(4 520 332)" />
+                </g>
+
+                {/* 8. Vermilion expression marks */}
+                <g ref={ghostRaysRef} className="hero-layer-rays" stroke="#E4543C" strokeWidth="7.5" strokeLinecap="round">
+                  <line className="hero-ray" x1="340" y1="168" x2="318" y2="148" />
+                  <line className="hero-ray" x1="366" y1="148" x2="354" y2="118" />
+                  <line className="hero-ray" x1="396" y1="148" x2="402" y2="120" />
+                </g>
               </g>
-            </g>
-          </svg>
+            </svg>
+
+            {/* Scoped interactive button strictly covering the Ghost silhouette */}
+            <button
+              type="button"
+              className="hero__ghost-hit"
+              aria-label="Play HAVOC ghost peek"
+              onMouseEnter={() => controllerRef.current?.setHovered(true)}
+              onMouseLeave={() => controllerRef.current?.setHovered(false)}
+              onFocus={() => controllerRef.current?.setHovered(true)}
+              onBlur={() => controllerRef.current?.setHovered(false)}
+              onClick={() => controllerRef.current?.triggerPeek()}
+            />
+          </div>
         </div>
       </div>
 
-      {/* Stepped fracture handoff into Workspace */}
-      <div className="hero__seam" aria-hidden="true">
-        <svg viewBox="0 0 1440 24" preserveAspectRatio="none">
-          <path d="M0 24H1440V0H1260V12H1210V20H0Z" fill="#0C0E10" />
-          <path d="M1140 20H1210V12H1260V0H1310" fill="none" stroke="#E4543C" strokeWidth="2.5" />
+      {/* Responsive stepped fracture handoff into Workspace */}
+      <div className="hero__handoff" aria-hidden="true">
+        <svg viewBox="0 0 1440 28" preserveAspectRatio="none">
+          <path d="M0 28H1440V0H1236V12H1180V22H0Z" fill="#0C0E10" />
+          <path
+            ref={handoffSeamRef}
+            pathLength="1"
+            strokeDasharray="1"
+            strokeDashoffset="0"
+            d="M1080 22H1180V12H1236V0H1312"
+            fill="none"
+            stroke="#E4543C"
+            strokeWidth="3"
+          />
         </svg>
       </div>
     </section>

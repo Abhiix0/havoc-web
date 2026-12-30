@@ -3,13 +3,62 @@ import { product } from '../../config/product'
 import { Wordmark } from '../ui/Wordmark'
 import './Navigation.css'
 
+type SectionId = 'workspace' | 'mcp' | 'download' | null
+
 export function Navigation() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [activeSection, setActiveSection] = useState<SectionId>(null)
   const menuButton = useRef<HTMLButtonElement>(null)
   const navRef = useRef<HTMLElement>(null)
 
   const docsUrl = product.distribution.documentationUrl
   const repoUrl = product.productRepositoryUrl
+
+  // Lightweight IntersectionObserver for active-section indicator (no scroll listener)
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return
+    const targets: { id: Exclude<SectionId, null>; el: Element | null }[] = [
+      { id: 'workspace', el: document.getElementById('workspace') },
+      { id: 'mcp', el: document.getElementById('mcp') },
+      { id: 'download', el: document.getElementById('download') },
+    ]
+    const visible = new Map<string, number>()
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            visible.set(entry.target.id, entry.intersectionRatio)
+          } else {
+            visible.delete(entry.target.id)
+          }
+        }
+        if (visible.size === 0) {
+          setActiveSection(null)
+          return
+        }
+        let best: SectionId = null
+        let bestRatio = -1
+        for (const [id, ratio] of visible) {
+          if (ratio > bestRatio) {
+            bestRatio = ratio
+            best = id as Exclude<SectionId, null>
+          }
+        }
+        setActiveSection(best)
+      },
+      {
+        rootMargin: '-25% 0px -45% 0px',
+        threshold: [0, 0.25, 0.5, 0.75],
+      },
+    )
+
+    for (const target of targets) {
+      if (target.el) observer.observe(target.el)
+    }
+
+    return () => observer.disconnect()
+  }, [])
 
   useEffect(() => {
     if (!menuOpen) return
@@ -44,16 +93,36 @@ export function Navigation() {
 
         <div className="nav-header__desktop">
           <div className="nav-header__links">
-            <a className="nav-header__link" href="#workspace">Product</a>
-            <a className="nav-header__link" href="#mcp">MCP</a>
+            <a
+              className="nav-header__link"
+              href="#workspace"
+              aria-current={activeSection === 'workspace' ? 'location' : undefined}
+            >
+              Product
+            </a>
+            <a
+              className="nav-header__link"
+              href="#mcp"
+              aria-current={activeSection === 'mcp' ? 'location' : undefined}
+            >
+              MCP
+            </a>
             {docsUrl && (
-              <a className="nav-header__link" href={docsUrl} rel="noreferrer">Docs</a>
+              <a className="nav-header__link" href={docsUrl} rel="noreferrer">
+                Docs
+              </a>
             )}
             {repoUrl && (
-              <a className="nav-header__link" href={repoUrl} rel="noreferrer">GitHub</a>
+              <a className="nav-header__link" href={repoUrl} rel="noreferrer">
+                GitHub
+              </a>
             )}
           </div>
-          <a className="btn btn--primary nav-header__cta" href="#download">
+          <a
+            className="btn btn--primary nav-header__cta"
+            href="#download"
+            aria-current={activeSection === 'download' ? 'location' : undefined}
+          >
             Download
           </a>
         </div>
@@ -78,13 +147,24 @@ export function Navigation() {
       <div
         id="mobile-primary-menu"
         className={`nav-header__mobile${menuOpen ? ' nav-header__mobile--open' : ''}`}
-        hidden={!menuOpen}
+        aria-hidden={!menuOpen}
+        inert={!menuOpen}
       >
         <div className="container nav-header__mobile-inner">
-          <a className="nav-header__mobile-link" href="#workspace" onClick={closeMenu}>
+          <a
+            className="nav-header__mobile-link"
+            href="#workspace"
+            aria-current={activeSection === 'workspace' ? 'location' : undefined}
+            onClick={closeMenu}
+          >
             Product
           </a>
-          <a className="nav-header__mobile-link" href="#mcp" onClick={closeMenu}>
+          <a
+            className="nav-header__mobile-link"
+            href="#mcp"
+            aria-current={activeSection === 'mcp' ? 'location' : undefined}
+            onClick={closeMenu}
+          >
             MCP
           </a>
           {docsUrl && (

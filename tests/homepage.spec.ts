@@ -68,10 +68,10 @@ test('responsive viewports have no horizontal overflow or clipped headings', asy
 
   for (const [width, height] of [
     [320, 568],
-    [375, 812],
     [390, 844],
     [768, 1024],
     [1024, 768],
+    [1280, 720],
     [1440, 900],
     [1920, 1080],
     [844, 390],

@@ -132,7 +132,7 @@ export function Workspace() {
         defaults: { ease: 'power3.out' },
         scrollTrigger: {
           trigger: section,
-          start: 'top 78%',
+          start: 'top 84%',
           once: true,
         },
       })

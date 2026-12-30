@@ -62,6 +62,12 @@ describe('HAVOC V2 homepage', () => {
     expect(screen.getAllByRole('link', { name: 'Product' })[0]).toHaveAttribute('href', '#workspace')
     expect(screen.getAllByRole('link', { name: 'MCP' })[0]).toHaveAttribute('href', '#mcp')
     expect(screen.getAllByRole('link', { name: 'Download' })[0]).toHaveAttribute('href', '#download')
+    expect(screen.getByRole('link', { name: /get havoc/i })).toHaveAttribute('href', '#download')
+    expect(screen.getByRole('link', { name: /explore product/i })).toHaveAttribute('href', '#workspace')
+
+    const ghostBtn = screen.getByRole('button', { name: /play havoc ghost peek/i })
+    await user.click(ghostBtn)
+    expect(ghostBtn).toBeEnabled()
 
     const toggle = screen.getByRole('button', { name: 'Navigation menu' })
     await user.click(toggle)

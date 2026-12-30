@@ -12,6 +12,9 @@ export function Hero() {
   const mediaRef = useRef<HTMLDivElement>(null)
   const artworkRef = useRef<SVGSVGElement>(null)
   const scrollLayerRef = useRef<SVGGElement>(null)
+  const handoffGhostRef = useRef<SVGGElement>(null)
+  const handoffTileRef = useRef<SVGGElement>(null)
+  const glacierLayerRef = useRef<SVGGElement>(null)
   const tileGroupRef = useRef<SVGGElement>(null)
   const ghostBodyRef = useRef<SVGGElement>(null)
   const ghostEyesRef = useRef<SVGGElement>(null)
@@ -156,20 +159,41 @@ export function Hero() {
         1.42,
       )
 
-      // One scoped ScrollTrigger for restrained fracture handoff into Workspace
+      // One scoped, reversible ScrollTrigger for breach-to-evidence handoff into Workspace
       if (scrollLayerRef.current && handoffSeamRef.current) {
         const handoffTl = gsap.timeline({
           scrollTrigger: {
             trigger: section,
             start: 'bottom bottom',
-            end: 'bottom top+=120',
+            end: 'bottom top+=110',
             scrub: 0.45,
           },
         })
-        handoffTl.to(scrollLayerRef.current, { y: 24, ease: 'none' }, 0)
+        handoffTl.to(scrollLayerRef.current, { y: 20, ease: 'none' }, 0)
+        if (handoffGhostRef.current) {
+          handoffTl.to(
+            handoffGhostRef.current,
+            { y: 24, x: 8, opacity: 0.35, ease: 'none' },
+            0,
+          )
+        }
+        if (handoffTileRef.current) {
+          handoffTl.to(
+            handoffTileRef.current,
+            { x: -34, y: -4, rotation: -1.6, svgOrigin: '566 348', ease: 'none' },
+            0,
+          )
+        }
+        if (glacierLayerRef.current) {
+          handoffTl.to(
+            glacierLayerRef.current,
+            { y: 12, opacity: 0.82, ease: 'none' },
+            0,
+          )
+        }
         handoffTl.fromTo(
           handoffSeamRef.current,
-          { strokeDashoffset: 0.55 },
+          { strokeDashoffset: 0.65 },
           { strokeDashoffset: 0, ease: 'none' },
           0,
         )
@@ -266,7 +290,7 @@ export function Hero() {
                 </g>
 
                 {/* 2. FixedGlacierSurface: 3 stepped architectural groups */}
-                <g className="hero-layer-glacier">
+                <g ref={glacierLayerRef} className="hero-layer-glacier">
                   {/* Group 1: Lower-left stepped base */}
                   <g className="hero-glacier-group hero-glacier-base">
                     <path
@@ -328,7 +352,8 @@ export function Hero() {
 
                 {/* 5. GhostBody + GhostEyes: Clipped cleanly inside the breach opening */}
                 <g clipPath="url(#breach-emergence-clip)">
-                  <g ref={ghostBodyRef} className="hero-layer-ghost">
+                  <g ref={handoffGhostRef} className="hero-handoff-ghost">
+                    <g ref={ghostBodyRef} className="hero-layer-ghost">
                     <path
                       d="M368 202c-22 20-18 56-10 86 7 26 16 62 28 96 6 16 25 32 42 18 16-14 23-30 42-22 16 6 26-6 42-22 18-16 26-30 23-52-3-28-30-50-48-74-18-24-40-50-72-50-18 0-34 6-47 20Z"
                       fill="#F2EBE3"
@@ -374,6 +399,7 @@ export function Hero() {
                         />
                       </g>
                     </g>
+                    </g>
                   </g>
                 </g>
 
@@ -390,7 +416,8 @@ export function Hero() {
                 />
 
                 {/* 7. MovableGlacierTile + GhostHand: Stepped architectural tile pushed outward by the Ghost */}
-                <g ref={tileGroupRef} className="hero-layer-tile">
+                <g ref={handoffTileRef} className="hero-handoff-tile">
+                  <g ref={tileGroupRef} className="hero-layer-tile">
                   {/* Restrained Vermilion underlayer edge on the torn left/bottom side */}
                   <path
                     className="hero-tile__underlayer"
@@ -432,6 +459,7 @@ export function Hero() {
                     <ellipse cx="388" cy="274" rx="19" ry="11" transform="rotate(-12 388 274)" />
                     <ellipse cx="393" cy="294" rx="20" ry="11" transform="rotate(-6 393 294)" />
                     <ellipse cx="388" cy="314" rx="18" ry="10.5" transform="rotate(4 388 314)" />
+                  </g>
                   </g>
                 </g>
 

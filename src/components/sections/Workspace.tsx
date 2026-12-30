@@ -143,6 +143,12 @@ export function Workspace() {
         { y: 0, opacity: 1, duration: 0.42, stagger: 0.08, clearProps: 'transform,opacity' },
       )
       tl.fromTo(
+        '.ws-header__title em',
+        { opacity: 0.4 },
+        { opacity: 1, duration: 0.32, clearProps: 'opacity' },
+        '-=0.28',
+      )
+      tl.fromTo(
         '.ws-frame',
         { y: 22, opacity: 0 },
         { y: 0, opacity: 1, duration: 0.5, clearProps: 'transform,opacity' },

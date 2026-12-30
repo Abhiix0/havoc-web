@@ -214,7 +214,7 @@ export function Workspace() {
               <span className="ws-frame__slash" aria-hidden="true">/</span>
               <span className="ws-frame__context">Boundary investigation</span>
             </div>
-            <span className="ws-frame__label">Illustrative workspace</span>
+            <span className="ws-frame__label">Interactive example</span>
           </div>
 
           <div

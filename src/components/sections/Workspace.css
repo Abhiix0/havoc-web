@@ -566,6 +566,38 @@
   background: rgba(228, 84, 60, 0.2);
 }
 
+/* Vermilion Evidence Trace connecting Mutation line 14 -> Findings card */
+.ws-trace {
+  position: absolute;
+  top: 0.75rem;
+  right: calc(18.25rem - 18px);
+  width: 38px;
+  height: 140px;
+  pointer-events: none;
+  z-index: 3;
+  color: var(--havoc-vermilion);
+  opacity: 0.16;
+  transition:
+    opacity 220ms var(--ease-out),
+    color 260ms var(--ease-out);
+}
+
+.ws-trace--active {
+  opacity: 1;
+}
+
+.ws-trace--covered {
+  color: var(--havoc-glacier);
+}
+
+.ws-trace__path {
+  stroke: currentColor;
+}
+
+.ws-trace__dot {
+  fill: currentColor;
+}
+
 /* Right summary rail */
 .ws-rail {
   padding: 1.2rem;
@@ -879,6 +911,10 @@
     grid-template-columns: minmax(0, 1fr) 16.5rem;
   }
 
+  .ws-trace {
+    right: calc(16.5rem - 18px);
+  }
+
   .ws-tree {
     display: none;
   }
@@ -892,6 +928,10 @@
 @media (max-width: 860px) {
   .ws-body {
     grid-template-columns: 1fr;
+  }
+
+  .ws-trace {
+    display: none;
   }
 
   .ws-rail {

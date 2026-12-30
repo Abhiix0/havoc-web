@@ -145,6 +145,8 @@ export function Workspace() {
 
   const tabsRef = useRef<HTMLDivElement>(null)
   const sectionRef = useRef<HTMLElement>(null)
+  const tracePathRef = useRef<SVGPathElement>(null)
+  const prevTraceActiveRef = useRef<boolean>(false)
   const copyTimerRef = useRef<number | null>(null)
   const reducedMotion = usePrefersReducedMotion()
 
@@ -190,18 +192,71 @@ export function Workspace() {
         '.ws-frame',
         { y: 20, opacity: 0 },
         { y: 0, opacity: 1, duration: 0.48, clearProps: 'transform,opacity' },
-        '-=0.22',
+        0.14,
+      )
+      tl.fromTo(
+        '.ws-code-line--original',
+        { opacity: 0.35 },
+        { opacity: 1, duration: 0.38, clearProps: 'opacity' },
+        0.38,
+      )
+      tl.fromTo(
+        '.ws-code-line--mutation',
+        { opacity: 0.35 },
+        { opacity: 1, duration: 0.36, clearProps: 'opacity' },
+        0.56,
+      )
+      if (tracePathRef.current) {
+        tl.fromTo(
+          tracePathRef.current,
+          { strokeDashoffset: 1 },
+          { strokeDashoffset: 0, duration: 0.38, ease: 'power2.out' },
+          0.76,
+        )
+      }
+      tl.fromTo(
+        '.ws-finding-card',
+        { boxShadow: '0 0 0 0 rgba(228, 84, 60, 0)' },
+        {
+          boxShadow: '0 0 0 2px rgba(228, 84, 60, 0.38)',
+          duration: 0.32,
+          yoyo: true,
+          repeat: 1,
+          clearProps: 'boxShadow',
+        },
+        0.96,
       )
       tl.fromTo(
         '.ws-cap',
         { y: 14, opacity: 0 },
         { y: 0, opacity: 1, duration: 0.4, stagger: 0.07, clearProps: 'transform,opacity' },
-        '-=0.2',
+        0.42,
       )
     }, section)
 
     return () => ctx.revert()
   }, [reducedMotion])
+
+  // Replay Evidence Trace cleanly when visitor activates the equality case (10 = 10)
+  const activeKey = TABS[selected].key
+  const traceActive = activeKey === 'mutation' && state.hasDiscrepancy
+
+  useEffect(() => {
+    const pathEl = tracePathRef.current
+    if (!pathEl || reducedMotion) {
+      prevTraceActiveRef.current = traceActive
+      return
+    }
+
+    if (traceActive && !prevTraceActiveRef.current) {
+      gsap.fromTo(
+        pathEl,
+        { strokeDashoffset: 1 },
+        { strokeDashoffset: 0, duration: 0.36, ease: 'power2.out', overwrite: 'auto' },
+      )
+    }
+    prevTraceActiveRef.current = traceActive
+  }, [traceActive, reducedMotion])
 
   function handleTabKeyDown(event: KeyboardEvent<HTMLButtonElement>, currentIndex: number) {
     const map: Record<string, number> = {
@@ -250,7 +305,6 @@ export function Workspace() {
     }
   }
 
-  const activeKey = TABS[selected].key
   const isCovered = state.mutationStatus === 'detected'
 
   return (
@@ -605,6 +659,28 @@ export function Workspace() {
                 </div>
               )}
             </div>
+
+            {/* Vermilion Evidence Trace: stepped connector from Mutation line 14 to Findings */}
+            <svg
+              className={`ws-trace${traceActive ? ' ws-trace--active' : ''}${isCovered ? ' ws-trace--covered' : ''}`}
+              viewBox="0 0 38 140"
+              aria-hidden="true"
+            >
+              <circle cx="3" cy="122" r="2.8" className="ws-trace__dot" />
+              <path
+                ref={tracePathRef}
+                className="ws-trace__path"
+                pathLength="1"
+                strokeDasharray="1"
+                strokeDashoffset="0"
+                d="M3 122 H18 V30 H35"
+                fill="none"
+                strokeWidth="2.2"
+                strokeLinecap="square"
+                strokeLinejoin="miter"
+              />
+              <circle cx="35" cy="30" r="2.5" className="ws-trace__dot" />
+            </svg>
 
             {/* Right findings rail */}
             <aside className="ws-rail" aria-label="Investigation summary">

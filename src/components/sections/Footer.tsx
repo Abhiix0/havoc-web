@@ -1,53 +1,73 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { product } from '../../config/product'
-import { GhostAnchor } from '../motion/GhostCharacter'
+import { Wordmark } from '../ui/Wordmark'
+import { usePrefersReducedMotion } from '../motion/useReducedMotion'
 import './Footer.css'
 
 export function Footer() {
-  const duck = useRef<Animation[]>([])
+  const reducedMotion = usePrefersReducedMotion()
+  const [peeking, setPeeking] = useState(false)
+  const timerRef = useRef<number | null>(null)
 
-  useEffect(() => () => duck.current.forEach((animation) => animation.cancel()), [])
+  useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current)
+    }
+  }, [])
 
-  function playFarewell() {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const layers = document.querySelectorAll(
-      '.ghost-journey[data-active] [data-pose="farewell"], .ghost-journey__hands:not([hidden]) svg',
-    )
-    duck.current.forEach((animation) => animation.cancel())
-    duck.current = Array.from(layers, (layer) => layer.animate(
-      [
-        { transform: 'translateY(0)', opacity: 1 },
-        { transform: 'translateY(65%)', opacity: 0, offset: .39 },
-        { transform: 'translateY(65%)', opacity: 0, offset: .55 },
-        { transform: 'translateY(0)', opacity: 1 },
-      ],
-      { duration: 660, easing: 'ease-in-out' },
-    ))
+  const docsUrl = product.distribution.documentationUrl
+  const repoUrl = product.productRepositoryUrl
+
+  function playPeek() {
+    if (reducedMotion) return
+    setPeeking(false)
+    requestAnimationFrame(() => {
+      setPeeking(true)
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current)
+      timerRef.current = window.setTimeout(() => setPeeking(false), 520)
+    })
   }
 
   return (
     <footer className="footer" id="footer">
-      <div className="footer__baseline" aria-hidden="true" />
-      <div className="footer__inner">
-        <div className="footer__top">
-          <p>Built for the curious.</p>
-          <nav aria-label="Footer navigation">
-            <a href="#workspace">Product</a>
-            <a href="#mcp">MCP</a>
-            {product.productRepositoryUrl && <a href={product.productRepositoryUrl}>GitHub</a>}
-          </nav>
-        </div>
-        <div className="footer__signature">
-          <GhostAnchor pose="farewell" className="footer__ghost" />
-          <button className="footer__farewell" type="button" onClick={playFarewell} aria-label="Play Ghost farewell" />
-          <svg className="footer__wordmark" viewBox="0 0 1000 220" role="img" aria-label="HAVOC">
-            <text x="4" y="204" textLength="963" lengthAdjust="spacingAndGlyphs">HAVOC</text>
+      <div className="container">
+        <div className="footer__rule" aria-hidden="true">
+          <svg viewBox="0 0 1200 18" preserveAspectRatio="none">
+            <line x1="0" y1="12" x2="730" y2="12" stroke="#F2EBE3" strokeOpacity="0.85" strokeWidth="2" />
+            <polyline
+              points="726,12 742,12 742,8 756,8 756,4 774,4"
+              fill="none"
+              stroke="#E4543C"
+              strokeWidth="2.8"
+              strokeLinecap="square"
+            />
+            <line x1="774" y1="4" x2="1200" y2="4" stroke="#F2EBE3" strokeOpacity="0.85" strokeWidth="2" />
           </svg>
         </div>
-        <div className="footer__bottom">
-          <p>Production readiness.<br />Backed by evidence.</p>
-          <a href="#top"><span aria-hidden="true">↑</span> Back to top</a>
-          <small>© HAVOC 2026</small>
+
+        <div className="footer__row">
+          <button
+            type="button"
+            className={`footer__brand-btn${peeking ? ' footer__brand-btn--peek' : ''}`}
+            onClick={playPeek}
+            aria-label="HAVOC — play Ghost peek animation"
+          >
+            <Wordmark size="footer" wink />
+          </button>
+
+          <nav className="footer__nav" aria-label="Footer navigation">
+            <a href="#workspace">Product</a>
+            <a href="#mcp">MCP</a>
+            {docsUrl && <a href={docsUrl} rel="noreferrer">Docs</a>}
+            {repoUrl && <a href={repoUrl} rel="noreferrer">GitHub</a>}
+          </nav>
+        </div>
+
+        <div className="footer__meta">
+          <small>© HAVOC 2026 · Production readiness. Backed by evidence.</small>
+          <a className="footer__top" href="#top">
+            <span aria-hidden="true">↑</span> Back to top
+          </a>
         </div>
       </div>
     </footer>

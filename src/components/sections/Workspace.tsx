@@ -146,6 +146,7 @@ export function Workspace() {
   const tabsRef = useRef<HTMLDivElement>(null)
   const sectionRef = useRef<HTMLElement>(null)
   const tracePathRef = useRef<SVGPathElement>(null)
+  const mcpHandoffSeamRef = useRef<SVGPathElement>(null)
   const prevTraceActiveRef = useRef<boolean>(false)
   const copyTimerRef = useRef<number | null>(null)
   const reducedMotion = usePrefersReducedMotion()
@@ -232,6 +233,24 @@ export function Workspace() {
         { y: 0, opacity: 1, duration: 0.4, stagger: 0.07, clearProps: 'transform,opacity' },
         0.42,
       )
+
+      // Reversible local ScrollTrigger for stepped Vermilion seam into MCP
+      if (mcpHandoffSeamRef.current) {
+        gsap.fromTo(
+          mcpHandoffSeamRef.current,
+          { strokeDashoffset: 0.72 },
+          {
+            strokeDashoffset: 0,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '.ws-to-mcp',
+              start: 'top 94%',
+              end: 'bottom 58%',
+              scrub: 0.45,
+            },
+          },
+        )
+      }
     }, section)
 
     return () => ctx.revert()
@@ -782,6 +801,10 @@ export function Workspace() {
             fill="#F2EBE3"
           />
           <path
+            ref={mcpHandoffSeamRef}
+            pathLength="1"
+            strokeDasharray="1"
+            strokeDashoffset="0"
             d="M1080 43 H1160 V34 H1220 V22 H1290"
             fill="none"
             stroke="#E4543C"

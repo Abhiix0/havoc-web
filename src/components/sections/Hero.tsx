@@ -35,13 +35,6 @@ export function Hero() {
 
     if (!section || !media || !artwork || !tile || !body || !eyes || !eyelids || !rays || !hand) return
 
-    gsap.set(tile, {
-      x: 126,
-      y: 18,
-      rotation: 5,
-      svgOrigin: '440 330',
-    })
-
     const controller = createHeroGhostController({
       container: media,
       artwork,
@@ -55,6 +48,12 @@ export function Hero() {
     controllerRef.current = controller
 
     if (reducedMotion) {
+      gsap.set(tile, {
+        x: 126,
+        y: 18,
+        rotation: 5,
+        svgOrigin: '440 330',
+      })
       return () => {
         controller.destroy()
         controllerRef.current = null
@@ -62,72 +61,98 @@ export function Hero() {
     }
 
     const ctx = gsap.context(() => {
-      // Coordinated ~1.55s hero entrance timeline (immediate DOM availability)
+      // Coordinated ~1.65s ghost-driven breach discovery timeline
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
 
-      // 0–400ms: Headline reveals upward line by line
+      // State 01 setup: tile starts flush inside the stepped wall, ghost concealed behind it
+      gsap.set(tile, { x: 0, y: 0, rotation: 0, svgOrigin: '440 330' })
+
+      // 0–350ms: First headline line reveals ("Your code works.")
       tl.fromTo(
-        '.hero__line-inner',
+        '.hero__line:first-child .hero__line-inner',
         { yPercent: 108, opacity: 0 },
-        { yPercent: 0, opacity: 1, duration: 0.4, stagger: 0.085, clearProps: 'transform,opacity' },
+        { yPercent: 0, opacity: 1, duration: 0.35, clearProps: 'transform,opacity' },
         0,
       )
 
-      // 150–650ms: Supporting copy & CTA group settle
+      // 180–550ms: Second headline line reveals ("But is it ready?")
+      tl.fromTo(
+        '.hero__line--accent .hero__line-inner',
+        { yPercent: 108, opacity: 0 },
+        { yPercent: 0, opacity: 1, duration: 0.37, clearProps: 'transform,opacity' },
+        0.18,
+      )
+
+      // 250–700ms: Supporting copy & CTA group settle
       tl.fromTo(
         '.hero__support, .hero__actions',
         { y: 16, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.48, stagger: 0.08, clearProps: 'transform,opacity' },
-        0.15,
+        { y: 0, opacity: 1, duration: 0.45, stagger: 0.08, clearProps: 'transform,opacity' },
+        0.25,
       )
 
-      // 150–850ms: Glacier geometry assembles across 3 stepped groups
+      // 200–850ms: Glacier architectural structure assembles (appearing intact)
       tl.fromTo(
-        '.hero-glacier-group',
+        '.hero-glacier-group, .hero-layer-tile',
         { y: 34, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.56, stagger: 0.1, clearProps: 'transform,opacity' },
-        0.15,
+        { y: 0, opacity: 1, duration: 0.56, stagger: 0.08, clearProps: 'opacity' },
+        0.2,
       )
+      tl.set('.hero-glacier-group', { clearProps: 'transform' }, 0.85)
 
       // Precision crosshairs & arc settle quietly
       tl.fromTo(
         '.hero-layer-guides',
         { opacity: 0 },
-        { opacity: 1, duration: 0.45, clearProps: 'opacity' },
-        0.4,
+        { opacity: 1, duration: 0.42, clearProps: 'opacity' },
+        0.38,
       )
 
-      // 550–950ms: Vermilion fracture draws into position
+      // 620–950ms (State 02 — The anomaly): As "But is it ready?" completes, Vermilion fault appears
       tl.fromTo(
         '.hero-fracture-stroke',
-        { strokeDashoffset: 1, opacity: 0.4 },
-        { strokeDashoffset: 0, opacity: 1, duration: 0.4, ease: 'power2.out' },
-        0.55,
+        { strokeDashoffset: 1, opacity: 0 },
+        { strokeDashoffset: 0, opacity: 1, duration: 0.34, ease: 'power2.out' },
+        0.62,
       )
 
-      // 750–1350ms: Hand grips rim, then Ghost emerges out of the breach
+      // 780–940ms: Concealed tile nudges outward under hidden pressure before the breach
+      tl.to(
+        tile,
+        { x: 14, y: 3, rotation: 0.9, duration: 0.16, ease: 'power2.inOut', svgOrigin: '440 330' },
+        0.78,
+      )
+
+      // 900–1,220ms (State 03 — The breach): Hand grips tile edge and pushes it open
       tl.fromTo(
         hand,
-        { opacity: 0, x: 10 },
-        { opacity: 1, x: 0, duration: 0.28, clearProps: 'opacity,transform' },
-        0.74,
+        { opacity: 0, x: -10 },
+        { opacity: 1, x: 0, duration: 0.24, ease: 'power2.out', clearProps: 'opacity,transform' },
+        0.88,
       )
-      tl.fromTo(
-        body,
-        { y: 74, x: 18, opacity: 0 },
-        { y: 0, x: 0, opacity: 1, duration: 0.54, ease: 'power3.out', clearProps: 'opacity' },
-        0.82,
+      tl.to(
+        tile,
+        { x: 126, y: 18, rotation: 5, duration: 0.34, ease: 'power3.out', svgOrigin: '440 330' },
+        0.92,
       )
 
-      // 1350–1550ms: Single welcome blink + staggered vermilion rays
+      // 1,000–1,450ms: Ghost emerges through the exposed breach opening
+      tl.fromTo(
+        body,
+        { y: 82, x: 16, opacity: 0 },
+        { y: 0, x: 0, opacity: 1, duration: 0.45, ease: 'power3.out', clearProps: 'opacity' },
+        1.0,
+      )
+
+      // 1,400–1,650ms (State 04 — Discovery): Ghost blinks and Vermilion expression marks appear
       tl.add(() => {
         controller.playBlink()
-      }, 1.34)
+      }, 1.4)
       tl.fromTo(
         '.hero-ray',
         { scale: 0.4, opacity: 0, transformOrigin: 'bottom right' },
-        { scale: 1, opacity: 1, duration: 0.22, stagger: 0.055, ease: 'power2.out', clearProps: 'opacity' },
-        1.36,
+        { scale: 1, opacity: 1, duration: 0.22, stagger: 0.05, ease: 'power2.out', clearProps: 'opacity' },
+        1.42,
       )
 
       // One scoped ScrollTrigger for restrained fracture handoff into Workspace

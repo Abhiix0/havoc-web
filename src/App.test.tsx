@@ -89,10 +89,10 @@ describe('HAVOC V2 homepage', () => {
     render(<App />)
 
     expect(screen.getByRole('tab', { name: 'Mutation' })).toHaveAttribute('aria-selected', 'true')
-    expect(screen.getByText(/value <= max/)).toBeInTheDocument()
-    expect(screen.getByText(/value < max/)).toBeInTheDocument()
+    expect(screen.getByRole('tabpanel')).toHaveTextContent(/value <= max/)
+    expect(screen.getByRole('tabpanel')).toHaveTextContent(/value < max/)
 
-    await user.click(screen.getByRole('button', { name: /existing tests still pass/i }))
+    await user.click(screen.getByRole('button', { name: /inspect evidence/i }))
     expect(screen.getByRole('tab', { name: 'Evidence' })).toHaveAttribute('aria-selected', 'true')
     expect(screen.getByRole('tabpanel')).toHaveTextContent(/Boundary evidence artifact/i)
 

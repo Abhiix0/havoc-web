@@ -1,12 +1,18 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { usePrefersReducedMotion } from '../motion/useReducedMotion'
+import {
+  BOUNDARY_INPUTS,
+  deriveInvestigationState,
+  type BoundaryInput,
+} from '../workspace/investigationModel'
 import './Workspace.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
 type TabKey = 'analysis' | 'execution' | 'mutation' | 'findings' | 'evidence'
+type RepoFile = 'limits.ts' | 'limits.test.ts'
 
 const TABS: readonly { key: TabKey; label: string }[] = [
   { key: 'analysis', label: 'Analysis' },
@@ -76,14 +82,16 @@ function CapabilityIcon({ type }: { type: 'search' | 'shield' | 'layers' }) {
 function CodeBlock({
   variant,
   title,
-  lineHighlight,
+  operator,
+  isFocused,
 }: {
   variant: 'original' | 'mutation'
   title: string
-  lineHighlight: string
+  operator: '<=' | '<'
+  isFocused: boolean
 }) {
   return (
-    <div className="ws-code-pane">
+    <div className={`ws-code-pane${isFocused ? ' ws-code-pane--focused' : ''}`}>
       <div className="ws-code-pane__header">{title}</div>
       <pre className="ws-code-pane__body">
         <code>
@@ -105,7 +113,10 @@ function CodeBlock({
           </span>
           <span className={`ws-code-line ws-code-line--${variant}`}>
             <span className="ws-ln">14</span>
-            <span>{'  '}<span className="tok-kw">return</span> {lineHighlight};</span>
+            <span>
+              {'  '}<span className="tok-kw">return</span> value{' '}
+              <span className={`ws-op ws-op--${variant}`}>{operator}</span> max;
+            </span>
           </span>
           <span className="ws-code-line">
             <span className="ws-ln">15</span>
@@ -117,11 +128,38 @@ function CodeBlock({
   )
 }
 
+function formatInputChip(input: BoundaryInput): string {
+  if (input === 9) return '9 < 10'
+  if (input === 10) return '10 = 10'
+  return '11 > 10'
+}
+
 export function Workspace() {
-  const [selected, setSelected] = useState<number>(2) // Default: Mutation (matches approved reference)
+  const [selected, setSelected] = useState<number>(2) // Default: Mutation
+  const [selectedInput, setSelectedInput] = useState<BoundaryInput>(10)
+  const [boundaryTestAdded, setBoundaryTestAdded] = useState<boolean>(false)
+  const [selectedFile, setSelectedFile] = useState<RepoFile>('limits.ts')
+  const [srcExpanded, setSrcExpanded] = useState<boolean>(true)
+  const [testsExpanded, setTestsExpanded] = useState<boolean>(true)
+  const [copiedEvidence, setCopiedEvidence] = useState<boolean>(false)
+
   const tabsRef = useRef<HTMLDivElement>(null)
   const sectionRef = useRef<HTMLElement>(null)
+  const copyTimerRef = useRef<number | null>(null)
   const reducedMotion = usePrefersReducedMotion()
+
+  const state = useMemo(
+    () => deriveInvestigationState(selectedInput, boundaryTestAdded),
+    [selectedInput, boundaryTestAdded],
+  )
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current)
+      }
+    }
+  }, [])
 
   useEffect(() => {
     const section = sectionRef.current
@@ -150,15 +188,9 @@ export function Workspace() {
       )
       tl.fromTo(
         '.ws-frame',
-        { y: 22, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.5, clearProps: 'transform,opacity' },
+        { y: 20, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.48, clearProps: 'transform,opacity' },
         '-=0.22',
-      )
-      tl.fromTo(
-        '.ws-finding-card',
-        { boxShadow: '0 0 0 0 rgba(228, 84, 60, 0)' },
-        { boxShadow: '0 0 0 2px rgba(228, 84, 60, 0.35)', duration: 0.35, yoyo: true, repeat: 1, clearProps: 'boxShadow' },
-        '-=0.1',
       )
       tl.fromTo(
         '.ws-cap',
@@ -185,7 +217,41 @@ export function Workspace() {
     tabsRef.current?.querySelectorAll<HTMLButtonElement>('button')[next]?.focus()
   }
 
+  function handleSelectFile(file: RepoFile) {
+    setSelectedFile(file)
+    if (file === 'limits.ts') {
+      setSelected(2)
+    } else {
+      setSelected(1)
+    }
+  }
+
+  function handleAddBoundaryTest() {
+    setBoundaryTestAdded(true)
+    setSelectedInput(10)
+  }
+
+  function handleResetExample() {
+    setBoundaryTestAdded(false)
+    setSelectedInput(10)
+  }
+
+  async function handleCopyAssertion() {
+    if (typeof navigator === 'undefined' || !navigator.clipboard?.writeText) return
+    try {
+      await navigator.clipboard.writeText(state.evidenceAssertion)
+      setCopiedEvidence(true)
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current)
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopiedEvidence(false)
+      }, 1800)
+    } catch {
+      setCopiedEvidence(false)
+    }
+  }
+
   const activeKey = TABS[selected].key
+  const isCovered = state.mutationStatus === 'detected'
 
   return (
     <section
@@ -203,7 +269,7 @@ export function Workspace() {
           <p className="ws-header__subtitle">Investigate. Verify. Find the gaps.</p>
         </div>
 
-        <div className="ws-frame" aria-label="Illustrative HAVOC boundary investigation workspace">
+        <div className="ws-frame" aria-label="Interactive HAVOC boundary investigation workspace">
           <svg className="ws-frame__notch" viewBox="0 0 40 36" aria-hidden="true">
             <path d="M0 0 H40 V36 H28 V24 H14 V12 H0 Z" fill="#E4543C" />
           </svg>
@@ -241,29 +307,80 @@ export function Workspace() {
             ))}
           </div>
 
+          {/* Mobile compact repository switcher */}
+          <div className="ws-repo-bar" aria-label="Example repository files">
+            <span className="ws-repo-bar__label">repo/</span>
+            <button
+              type="button"
+              className="ws-repo-bar__btn"
+              aria-pressed={selectedFile === 'limits.ts'}
+              onClick={() => handleSelectFile('limits.ts')}
+            >
+              src/limits.ts
+            </button>
+            <button
+              type="button"
+              className="ws-repo-bar__btn"
+              aria-pressed={selectedFile === 'limits.test.ts'}
+              onClick={() => handleSelectFile('limits.test.ts')}
+            >
+              tests/limits.test.ts
+            </button>
+          </div>
+
           <div className="ws-body">
             {/* Repository sidebar */}
             <aside className="ws-tree" aria-label="Example repository files">
               <ul className="ws-tree__list">
-                <li className="ws-tree__item ws-tree__item--dir">
-                  <span aria-hidden="true">▸</span> repo/
+                <li>
+                  <span className="ws-tree__item ws-tree__item--dir ws-tree__item--static">
+                    <span aria-hidden="true">▾</span> repo/
+                  </span>
                 </li>
-                <li className="ws-tree__item ws-tree__item--dir ws-tree__indent-1">
-                  <span aria-hidden="true">▾</span> src/
+                <li>
+                  <button
+                    type="button"
+                    className="ws-tree__item ws-tree__item--dir ws-tree__indent-1"
+                    aria-expanded={srcExpanded}
+                    onClick={() => setSrcExpanded((v) => !v)}
+                  >
+                    <span aria-hidden="true">{srcExpanded ? '▾' : '▸'}</span> src/
+                  </button>
                 </li>
-                <li className="ws-tree__item ws-tree__item--dir ws-tree__indent-2">
-                  <span aria-hidden="true">▾</span> core/
+                {srcExpanded && (
+                  <li>
+                    <button
+                      type="button"
+                      className={`ws-tree__item ws-tree__indent-2${selectedFile === 'limits.ts' ? ' ws-tree__item--active' : ''}`}
+                      aria-pressed={selectedFile === 'limits.ts'}
+                      onClick={() => handleSelectFile('limits.ts')}
+                    >
+                      limits.ts
+                    </button>
+                  </li>
+                )}
+                <li>
+                  <button
+                    type="button"
+                    className="ws-tree__item ws-tree__item--dir ws-tree__indent-1"
+                    aria-expanded={testsExpanded}
+                    onClick={() => setTestsExpanded((v) => !v)}
+                  >
+                    <span aria-hidden="true">{testsExpanded ? '▾' : '▸'}</span> tests/
+                  </button>
                 </li>
-                <li className="ws-tree__item ws-tree__item--active ws-tree__indent-3">
-                  limits.ts
-                </li>
-                <li className="ws-tree__item ws-tree__indent-3">utils.ts</li>
-                <li className="ws-tree__item ws-tree__item--dir ws-tree__indent-1">
-                  <span aria-hidden="true">▾</span> tests/
-                </li>
-                <li className="ws-tree__item ws-tree__indent-2">limits.test.ts</li>
-                <li className="ws-tree__item ws-tree__indent-1">package.json</li>
-                <li className="ws-tree__item ws-tree__indent-1">README.md</li>
+                {testsExpanded && (
+                  <li>
+                    <button
+                      type="button"
+                      className={`ws-tree__item ws-tree__indent-2${selectedFile === 'limits.test.ts' ? ' ws-tree__item--active' : ''}`}
+                      aria-pressed={selectedFile === 'limits.test.ts'}
+                      onClick={() => handleSelectFile('limits.test.ts')}
+                    >
+                      limits.test.ts
+                    </button>
+                  </li>
+                )}
               </ul>
             </aside>
 
@@ -277,17 +394,60 @@ export function Workspace() {
               tabIndex={0}
             >
               {activeKey === 'mutation' && (
-                <div className="ws-diff">
-                  <CodeBlock
-                    variant="original"
-                    title="Original"
-                    lineHighlight="value <= max"
-                  />
-                  <CodeBlock
-                    variant="mutation"
-                    title="Mutation"
-                    lineHighlight="value < max"
-                  />
+                <div className="ws-mutation-view">
+                  <div className="ws-diff">
+                    <CodeBlock
+                      variant="original"
+                      title="Original"
+                      operator="<="
+                      isFocused={selectedFile === 'limits.ts'}
+                    />
+                    <CodeBlock
+                      variant="mutation"
+                      title="Mutation"
+                      operator="<"
+                      isFocused={selectedFile === 'limits.ts'}
+                    />
+                  </div>
+
+                  <div className="ws-lab-controls">
+                    <div className="ws-selector-row">
+                      <span id="ws-selector-label" className="ws-selector-row__label">
+                        Try a value against the limit of {state.limit}
+                      </span>
+                      <div className="ws-selector-group" role="group" aria-labelledby="ws-selector-label">
+                        {BOUNDARY_INPUTS.map((input) => (
+                          <button
+                            key={input}
+                            type="button"
+                            className="ws-chip"
+                            aria-pressed={selectedInput === input}
+                            onClick={() => setSelectedInput(input)}
+                          >
+                            {formatInputChip(input)}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="ws-computed" aria-live="polite">
+                      <div className="ws-computed__values">
+                        <span className="ws-computed__pill ws-computed__pill--original">
+                          Original: <strong>{String(state.originalResult)}</strong>
+                        </span>
+                        <span
+                          className={`ws-computed__pill ${
+                            state.hasDiscrepancy
+                              ? 'ws-computed__pill--discrepancy'
+                              : 'ws-computed__pill--match'
+                          }`}
+                        >
+                          Mutation: <strong>{String(state.mutationResult)}</strong>
+                        </span>
+                      </div>
+                      <p className="ws-computed__summary">{state.selectedComparisonSummary}</p>
+                    </div>
+                  </div>
                 </div>
               )}
 
@@ -297,24 +457,35 @@ export function Workspace() {
                   <ul className="ws-rows">
                     <li>
                       <div>
-                        <strong>Source target</strong>
-                        <span>src/core/limits.ts — withinLimits(value, max)</span>
+                        <strong>Implementation target</strong>
+                        <span>src/limits.ts — withinLimits(value, max)</span>
                       </div>
                       <span className="ws-state ws-state--neutral">Detected</span>
                     </li>
                     <li>
                       <div>
-                        <strong>Test suite</strong>
-                        <span>tests/limits.test.ts — unit assertions</span>
+                        <strong>Example test suite</strong>
+                        <span>
+                          tests/limits.test.ts — checks{' '}
+                          {state.boundaryTestAdded ? '9, 10, and 11' : '9 and 11'}
+                        </span>
                       </div>
-                      <span className="ws-state ws-state--neutral">Detected</span>
+                      <span className="ws-state ws-state--neutral">
+                        {state.suiteCases.length} cases
+                      </span>
                     </li>
                     <li>
                       <div>
-                        <strong>Verification focus</strong>
-                        <span>Inspect inclusive comparison at value == max</span>
+                        <strong>Equality boundary (value == 10)</strong>
+                        <span>
+                          {isCovered
+                            ? 'Covered by added boundary assertion withinLimits(10, 10) === true.'
+                            : 'Missing from existing suite; <= vs < mutation survives.'}
+                        </span>
                       </div>
-                      <span className="ws-state ws-state--alert">Review</span>
+                      <span className={`ws-state ${isCovered ? 'ws-state--pass' : 'ws-state--alert'}`}>
+                        {isCovered ? 'Covered' : 'Gap'}
+                      </span>
                     </li>
                   </ul>
                 </div>
@@ -324,27 +495,30 @@ export function Workspace() {
                 <div className="ws-list-view">
                   <h3>Example test execution</h3>
                   <ul className="ws-rows">
-                    <li>
-                      <div>
-                        <strong>Interior value</strong>
-                        <span>withinLimits(5, 10) expects true</span>
-                      </div>
-                      <span className="ws-state ws-state--pass">Passed</span>
-                    </li>
-                    <li>
-                      <div>
-                        <strong>Exterior value</strong>
-                        <span>withinLimits(12, 10) expects false</span>
-                      </div>
-                      <span className="ws-state ws-state--pass">Passed</span>
-                    </li>
-                    <li>
-                      <div>
-                        <strong>Boundary value</strong>
-                        <span>No assertion for withinLimits(10, 10)</span>
-                      </div>
-                      <span className="ws-state ws-state--alert">Missing</span>
-                    </li>
+                    {state.suiteCases.map((testCase) => (
+                      <li key={testCase.input}>
+                        <div>
+                          <strong>{testCase.label}</strong>
+                          <code>{testCase.assertion}</code>
+                        </div>
+                        <span
+                          className={`ws-state ${
+                            testCase.killsMutation ? 'ws-state--pass' : 'ws-state--neutral'
+                          }`}
+                        >
+                          {testCase.killsMutation ? 'Kills mutation' : 'Passed both'}
+                        </span>
+                      </li>
+                    ))}
+                    {!state.boundaryTestAdded && (
+                      <li>
+                        <div>
+                          <strong>Boundary value (10 = 10)</strong>
+                          <span>No assertion for withinLimits(10, 10) in existing suite</span>
+                        </div>
+                        <span className="ws-state ws-state--alert">Missing</span>
+                      </li>
+                    )}
                   </ul>
                 </div>
               )}
@@ -355,48 +529,79 @@ export function Workspace() {
                   <ul className="ws-rows">
                     <li>
                       <div>
-                        <strong>Equality boundary untested</strong>
-                        <span>Replacing &lt;= with &lt; leaves all existing assertions passing.</span>
+                        <strong>{state.findingTitle}</strong>
+                        <span>{state.findingSummary}</span>
                       </div>
-                      <span className="ws-state ws-state--alert">Survived</span>
+                      <span className={`ws-state ${isCovered ? 'ws-state--pass' : 'ws-state--alert'}`}>
+                        {state.mutationStatusLabel}
+                      </span>
                     </li>
                     <li>
                       <div>
-                        <strong>Reverse boundary checked</strong>
-                        <span>Replacing &lt;= with &gt;= is caught by the exterior assertion.</span>
+                        <strong>Discrepancy case</strong>
+                        <span>Input 10 against limit 10: original returns true, mutation returns false.</span>
                       </div>
-                      <span className="ws-state ws-state--pass">Killed</span>
+                      <span className="ws-state ws-state--neutral">10 = 10</span>
                     </li>
                   </ul>
+                  <div className="ws-list-view__actions">
+                    {!state.boundaryTestAdded ? (
+                      <button
+                        type="button"
+                        className="ws-action-btn ws-action-btn--primary"
+                        onClick={handleAddBoundaryTest}
+                      >
+                        Add boundary test
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        className="ws-action-btn ws-action-btn--secondary"
+                        onClick={handleResetExample}
+                      >
+                        Reset example
+                      </button>
+                    )}
+                  </div>
                 </div>
               )}
 
               {activeKey === 'evidence' && (
                 <div className="ws-list-view">
                   <h3>Boundary evidence artifact</h3>
-                  <ul className="ws-rows">
-                    <li>
-                      <div>
-                        <strong>Original behavior</strong>
-                        <code>withinLimits(10, 10) → true</code>
-                      </div>
-                      <span className="ws-state ws-state--neutral">Original</span>
-                    </li>
-                    <li>
-                      <div>
-                        <strong>Mutated behavior</strong>
-                        <code>withinLimits(10, 10) → false</code>
-                      </div>
-                      <span className="ws-state ws-state--alert">Mutated</span>
-                    </li>
-                    <li>
-                      <div>
-                        <strong>Observed suite outcome</strong>
-                        <span>All existing example tests still pass against the mutant.</span>
-                      </div>
-                      <span className="ws-state ws-state--alert">Survived</span>
-                    </li>
-                  </ul>
+                  <div className="ws-evidence-grid">
+                    <div className="ws-evidence-kv">
+                      <span>Input</span>
+                      <strong>{state.limit}</strong>
+                    </div>
+                    <div className="ws-evidence-kv">
+                      <span>Limit</span>
+                      <strong>{state.limit}</strong>
+                    </div>
+                    <div className="ws-evidence-kv">
+                      <span>Original result</span>
+                      <strong className="ws-text-glacier">true</strong>
+                    </div>
+                    <div className="ws-evidence-kv">
+                      <span>Mutation result</span>
+                      <strong className="ws-text-vermilion">false</strong>
+                    </div>
+                  </div>
+                  <div className="ws-evidence-assertion">
+                    <code>{state.evidenceAssertion}</code>
+                    <button
+                      type="button"
+                      className="ws-copy-btn"
+                      onClick={handleCopyAssertion}
+                    >
+                      {copiedEvidence ? 'Copied' : 'Copy assertion'}
+                    </button>
+                  </div>
+                  <p className="ws-evidence-note">
+                    {isCovered
+                      ? 'This assertion is now included in the example suite and detects the < mutation.'
+                      : 'Adding this assertion to tests/limits.test.ts exposes the surviving < mutation.'}
+                  </p>
                 </div>
               )}
             </div>
@@ -405,38 +610,73 @@ export function Workspace() {
             <aside className="ws-rail" aria-label="Investigation summary">
               <div className="ws-rail__group">
                 <h3 className="ws-rail__heading">Findings</h3>
-                <div className="ws-finding-card">
+                <div className={`ws-finding-card${isCovered ? ' ws-finding-card--covered' : ''}`}>
                   <svg className="ws-finding-card__icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                      d="M12 3.5 21.5 20h-19L12 3.5Z"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinejoin="round"
-                    />
-                    <line x1="12" y1="9.5" x2="12" y2="14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                    <circle cx="12" cy="17.1" r="1.1" fill="currentColor" />
+                    {isCovered ? (
+                      <>
+                        <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" strokeWidth="2" />
+                        <path
+                          d="m8.5 12.2 2.4 2.4 4.8-5"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </>
+                    ) : (
+                      <>
+                        <path
+                          d="M12 3.5 21.5 20h-19L12 3.5Z"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinejoin="round"
+                        />
+                        <line x1="12" y1="9.5" x2="12" y2="14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                        <circle cx="12" cy="17.1" r="1.1" fill="currentColor" />
+                      </>
+                    )}
                   </svg>
                   <div>
-                    <strong>Equality boundary untested</strong>
-                    <p>The inclusive boundary (value == max) is not covered by tests.</p>
+                    <strong>{state.findingTitle}</strong>
+                    <p>{state.findingSummary}</p>
                   </div>
                 </div>
               </div>
 
               <div className="ws-rail__group">
                 <h3 className="ws-rail__heading">Result</h3>
-                <div className="ws-result-tag">Mutation survived</div>
+                <div className={`ws-result-tag${isCovered ? ' ws-result-tag--covered' : ''}`}>
+                  {state.mutationStatusLabel}
+                </div>
               </div>
 
               <div className="ws-rail__group">
-                <h3 className="ws-rail__heading">Evidence</h3>
+                {!state.boundaryTestAdded ? (
+                  <button
+                    type="button"
+                    className="ws-action-btn ws-action-btn--primary"
+                    onClick={handleAddBoundaryTest}
+                  >
+                    Add boundary test
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    className="ws-action-btn ws-action-btn--secondary"
+                    onClick={handleResetExample}
+                  >
+                    Reset example
+                  </button>
+                )}
+
                 <button
                   type="button"
                   className="ws-evidence-btn"
                   onClick={() => setSelected(4)}
                 >
-                  <span>Existing tests still pass</span>
+                  <span>Inspect evidence</span>
                   <span aria-hidden="true">›</span>
                 </button>
               </div>

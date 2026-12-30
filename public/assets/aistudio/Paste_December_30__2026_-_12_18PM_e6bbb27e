@@ -1,0 +1,1217 @@
+
+# PROJECT HAVOC — THE VERMILION REFACTOR
+
+You are responsible for implementing a complete, production-quality reconstruction of the existing HAVOC website.
+
+This is not a minor CSS refresh. It is a deliberate redesign of the website's visual identity, information architecture, animation system, product presentation and installation experience.
+
+The approved direction is:
+
+**Technical editorial minimalism. Distinctive branding. Product-first communication. Exceptional motion without unnecessary complexity.**
+
+Your task is to execute the implementation end-to-end, verify the result visually and technically, and maintain an accurate, logically scoped Git commit history.
+
+---
+
+# 1. OPERATING RULES
+
+Work inside the existing `havoc-web` repository.
+
+Before modifying anything:
+
+1. Inspect the repository structure.
+2. Read `README.md`, applicable `AGENTS.md` files, `.github/copilot-instructions.md`, existing documentation and testing configuration.
+3. Inspect the current Git status, branch and recent commit history.
+4. Identify existing uncommitted user changes.
+5. Preserve all unrelated work.
+6. Discover and read the relevant installed frontend, GSAP, animation, accessibility and browser-verification skills.
+7. Inspect the current application architecture and existing components.
+8. Open and inspect every supplied design reference.
+
+Do not blindly follow obsolete reconstruction documentation when it conflicts with this approved V2 brief.
+
+Do not push, deploy, rewrite Git history, force-reset the repository or discard user changes.
+
+Do not introduce unnecessary dependencies, frameworks, backend services or architectural abstractions.
+
+Use scoped local commits throughout implementation.
+
+---
+
+# 2. APPROVED DESIGN REFERENCES
+
+Locate the following approved design images in the repository, the provided reference directory or the user's accessible Downloads folder:
+
+- `Ghost in the Fractured Blue.png`
+- `Havoc mutation testing workspace.png`
+- `HAVOC MCP evidence loop.png`
+- `Get HAVOC: Download and Install.png`
+
+The download image filename may have been normalized by Windows.
+
+These four images establish the approved visual direction.
+
+Inspect every image individually before proceeding with visual reconstruction.
+
+Earlier HAVOC brand moodboards may be used as secondary references for the wordmark and mascot identity, but the four new images take precedence for the website composition.
+
+If any approved image is inaccessible, identify the missing image and request its location rather than silently substituting an unrelated design.
+
+## Reference implementation rules
+
+- Reconstruct the supplied compositions using actual React components, semantic HTML, native CSS and SVG where appropriate.
+- Do not use the entire reference image as a flattened website background.
+- Do not rasterize headings, buttons, navigation or interactive diagrams.
+- Reuse the original HAVOC mascot assets and vector paths wherever suitable.
+- Preserve the intended design hierarchy.
+- Correct minor inconsistencies in the generated references rather than reproducing image-generation artifacts.
+- Do not introduce product screenshots into the hero.
+- The workspace must be the only major section displaying the HAVOC application interface.
+
+---
+
+# 3. CURRENT WEBSITE AUDIT AND BASELINE
+
+The existing implementation is built with:
+
+- React
+- TypeScript
+- Vite
+- Native CSS
+- GSAP
+- Lenis
+- Vitest
+- Playwright
+- ESLint
+
+The existing website contains:
+
+- Pixel Breach Canvas introduction
+- Hero
+- Problem manifesto
+- Verification workspace
+- MCP architecture diagram
+- Get HAVOC landscape
+- Oversized footer
+- Persistent PhantomWorld
+- Continuous animated Ghost journey
+- Scroll-dependent scene synchronization
+
+The previous reconstruction documentation reports substantial motion-related performance concerns, including a historical mobile Lighthouse performance score around 70 and high total blocking time.
+
+Do not assume these historical metrics are current.
+
+Establish a fresh baseline using the existing package scripts:
+
+```bash
+npm ci
+npm run lint
+npm run typecheck
+npm test
+npm run build
+npm run test:e2e
+```
+
+Use actual browser inspection to capture:
+
+- Desktop homepage
+- Mobile homepage
+- Existing navigation behavior
+- Workspace interaction
+- Download experience
+- Reduced-motion behavior
+
+Record existing failures and environmental blockers honestly.
+
+Do not fabricate successful test or screenshot results.
+
+---
+
+# 4. NEW WEBSITE ARCHITECTURE
+
+Reduce the website to four major content sections.
+
+## Required structure
+
+1. Persistent navigation
+2. Hero — The Breach
+3. Verification Workspace — The Investigation
+4. MCP Integration — The Signal
+5. Installation — The Resolution
+6. Compact footer
+
+Maintain the existing meaningful section anchors:
+
+- `#top`
+- `#workspace`
+- `#mcp`
+- `#download`
+- `#footer`
+
+Preserve compatibility with `#problem` where practical by integrating that anchor into the new workspace introduction.
+
+The standalone Problem section must no longer occupy an entire screen.
+
+Do not introduce a separate page merely to increase the number of routes.
+
+Dedicated install or documentation pages should only be introduced if the real product distribution and documentation requirements justify them.
+
+---
+
+# 5. APPROVED BRAND SYSTEM
+
+Implement the following exact primary palette:
+
+```css
+--havoc-void: #0C0E10;
+--havoc-glacier: #8BD4E3;
+--havoc-vermilion: #E4543C;
+--havoc-ivory: #F2EBE3;
+```
+
+## Color responsibilities
+
+**Void Black**
+
+- Main website foundation
+- Hero background
+- Workspace section
+- Installation section
+- Footer
+
+**Glacier Blue**
+
+- Main brand accent
+- Primary CTA
+- Hero geometry
+- Active controls
+- HAVOC MCP node
+
+**Vermilion**
+
+- Fracture details
+- Discovered problems
+- Verification findings
+- Evidence signals
+- Small expressive mascot marks
+
+**Ivory**
+
+- Primary typography
+- Ghost mascot
+- Contrasting light section
+- Selected technical linework
+
+Use vermilion strategically, not as a competing primary CTA color.
+
+Supporting graphite surfaces and neutral borders are permitted where necessary for readability and interface structure.
+
+Avoid:
+
+- Excessive gradients
+- Neon glows
+- Glassmorphism
+- Random purple or green decorative accents
+- Unnecessary badges
+- Generic SaaS card grids
+- Excessive borders
+- Oversized empty sections
+- Arbitrary decorative elements
+
+Semantic status colors within authentic product screenshots or illustrative verification examples may be retained where necessary.
+
+## Typography
+
+Reuse the existing locally hosted fonts:
+
+- Fraunces for editorial headlines and wordmarks
+- Inter for body copy, navigation and controls
+- JetBrains Mono for technical information
+
+The hero may use dramatic display typography.
+
+Subsequent headings must progressively become smaller and more practical.
+
+Navigation, controls and technical explanatory text must remain clean and readable.
+
+Establish consistent:
+
+- Typography scale
+- Content widths
+- Responsive gutters
+- Spacing tokens
+- Border treatment
+- Button hierarchy
+- Focus states
+- Section rhythm
+
+The site should feel premium through precision and composition, not visual excess.
+
+---
+
+# 6. NAVIGATION
+
+Build a compact, persistent navigation bar.
+
+Required visual hierarchy:
+
+- HAVOC wordmark
+- Small Ghost brand mark, if appropriate
+- Product
+- MCP
+- Docs
+- GitHub
+- Primary Download CTA
+
+Only display external links that have verified destinations.
+
+Do not use the website repository URL as a substitute for the product repository URL.
+
+The navigation should remain accessible throughout the page.
+
+Implement:
+
+- Responsive navigation
+- Accessible mobile menu
+- Escape-to-close behavior
+- Proper focus management
+- Native anchor navigation
+- Correct anchor offsets for the persistent header
+- Clear hover, focus and active states
+
+Do not implement elaborate navigation animations or complex scroll-direction detection.
+
+---
+
+# 7. SECTION 01 — HERO: THE BREACH
+
+Primary reference:
+
+`Ghost in the Fractured Blue.png`
+
+This section must be completely brand-led.
+
+## Content
+
+Preserve the headline:
+
+**Your code works.**
+
+**But is it ready?**
+
+Use warm ivory for the first statement and glacier-blue italic typography for the second.
+
+Supporting copy:
+
+**Production readiness. Backed by evidence.**
+
+Provide:
+
+- Primary CTA: `Get HAVOC`
+- Secondary CTA: `Explore product`
+
+The primary CTA must navigate to the installation section or an appropriate verified installation surface.
+
+The secondary CTA must navigate to the workspace.
+
+If releases remain unavailable, communicate the pre-release state honestly without pretending the product is downloadable.
+
+## Composition
+
+Create a strong asymmetric desktop composition:
+
+- Left: headline, supporting copy and CTA group.
+- Right: signature glacier-blue architectural geometry.
+- Ghost emerging from a stepped fracture in the geometry.
+- Vermilion emphasizing a narrow fractured edge and selected expression marks.
+- Restrained precision lines or crosshairs.
+
+The Ghost should visually embody the act of discovering a hidden gap.
+
+The composition must feel intentional and integrated, not like a mascot floating beside a generic marketing layout.
+
+## Critical prohibition
+
+Do not place any of the following in the hero:
+
+- IDE screenshots
+- Product dashboards
+- Terminal mockups
+- Code comparison panels
+- Verification tables
+- Duplicate workspace previews
+
+The actual product interface belongs exclusively in the workspace section.
+
+## Hero animation
+
+Create an independent, scoped entrance timeline.
+
+Suggested choreography:
+
+| Time | Action |
+|---|---|
+| 0–450 ms | Headline reveals through typography masks |
+| 150–650 ms | Supporting content and actions settle |
+| 200–750 ms | Glacier geometry assembles through stepped reveals |
+| 450–800 ms | Vermilion fracture becomes visible |
+| 600–1,100 ms | Ghost peeks through the breach |
+
+Animations should overlap organically.
+
+The CTA and essential content must remain available immediately.
+
+No full-screen loader or blocking introduction.
+
+## Hero micro-interactions
+
+Desktop only, where appropriate:
+
+- Ghost eyes subtly track pointer movement within the local hero artwork.
+- Hovering over the Ghost produces a small peek interaction.
+- Expression marks react briefly.
+- Buttons use restrained pixel-edge or arrow movement.
+
+Keep all movement small, controlled and purposeful.
+
+Do not introduce an always-running mascot animation.
+
+On mobile, preserve the visual idea with a simpler static or lightly animated composition.
+
+---
+
+# 8. HERO → WORKSPACE: THE FRACTURE TRANSITION
+
+The transition must visually connect the hero geometry to the investigation section.
+
+As the user scrolls naturally:
+
+1. Glacier geometry leaves the viewport along its stepped edge.
+2. A narrow vermilion seam emphasizes the fracture.
+3. The workspace heading appears.
+4. The product interface comes into view.
+
+The vermilion fracture from the hero symbolically becomes the discovered verification problem inside the workspace.
+
+Use matching geometry, static section boundaries and small local entrance animations to create continuity.
+
+Do not build an actual complicated cross-section morphing system.
+
+Do not pin the hero or hijack scrolling.
+
+The transition must work when:
+
+- Scrolling forward
+- Scrolling backward
+- Clicking navigation anchors
+- Reloading at a fragment URL
+- Resizing the viewport
+
+---
+
+# 9. SECTION 02 — WORKSPACE: THE INVESTIGATION
+
+Primary reference:
+
+`Havoc mutation testing workspace.png`
+
+Merge the current Problem and Workspace sections into one cohesive product presentation.
+
+## Content
+
+Primary headline:
+
+**Passing tests aren't proof.**
+
+Emphasize `proof.` in vermilion italic typography.
+
+Supporting statement:
+
+**Investigate. Verify. Find the gaps.**
+
+## Product presentation
+
+This is the primary product showcase and the only section displaying the application UI.
+
+Where available, inspect the actual HAVOC product repository and capture the genuine working interface.
+
+Use authentic screenshots, verified product capabilities and real verification outputs.
+
+Do not invent:
+
+- Product features
+- Supported languages
+- Benchmark figures
+- Test outcomes
+- Readiness scores
+- Product screenshots represented as genuine
+- Unsupported integrations
+
+If authentic product screenshots are not yet available, retain or reconstruct a clearly labeled illustrative example using the existing boundary-verification demonstration.
+
+The existing example is based on:
+
+```typescript
+value <= max
+```
+
+Compared with:
+
+```typescript
+value < max
+```
+
+The verification example demonstrates that existing tests can pass while an equality-boundary mutation survives.
+
+Make the illustrative status explicit.
+
+## Interface composition
+
+Use:
+
+- One prominent straight-on product showcase
+- Crisp readable technical typography
+- Clear visual hierarchy
+- Repository context
+- Original and mutated behavior
+- Findings and evidence
+- Existing meaningful verification tabs, where retained
+
+Do not tilt the interface excessively.
+
+Do not place several floating screenshot cards around it.
+
+Below the interface, communicate the essential capabilities in a compact aligned row:
+
+- Investigate changes
+- Challenge assumptions
+- Collect evidence
+
+Only include capabilities confirmed by the real product or accurately labeled conceptual material.
+
+## Workspace animation
+
+When the section enters view:
+
+1. Heading reveals.
+2. Product preview rises approximately 16–24 pixels.
+3. A single relevant finding receives a vermilion highlight.
+4. Supporting capability text settles.
+
+Where an interactive demo is retained, provide a short understandable investigation sequence:
+
+- Original behavior
+- Mutation
+- Existing tests pass
+- Verification gap exposed
+
+The sequence must not masquerade as a live execution of HAVOC.
+
+Tab transitions should take approximately 180–220 ms.
+
+Preserve functional and accessible tab navigation, including keyboard support.
+
+Do not animate fake typing, artificial logs or endless dashboard activity.
+
+---
+
+# 10. WORKSPACE → MCP: THE EVIDENCE TRANSITION
+
+Transition from Void Black to Warm Ivory using a crisp stepped boundary.
+
+Add a narrow vermilion line that visually follows a small portion of the boundary.
+
+The visual implication:
+
+**A discovered finding becomes evidence entering the next stage of the workflow.**
+
+Use a static SVG or CSS section separator with a small local reveal animation.
+
+Avoid:
+
+- Large gradient transitions
+- Full-page wipes
+- Background renderer synchronization
+- Scroll-dependent layout changes
+- Viewport-wide clipping animations
+
+The ivory section should provide a confident visual contrast with the dark workspace.
+
+---
+
+# 11. SECTION 03 — MCP: THE SIGNAL
+
+Primary reference:
+
+`HAVOC MCP evidence loop.png`
+
+Use Warm Ivory as the section background.
+
+## Content
+
+Headline:
+
+**Your agent builds.**
+
+**HAVOC challenges it.**
+
+Supporting copy:
+
+**Evidence, not another completion report.**
+
+Provide a link to verified MCP setup documentation if it exists.
+
+## Diagram
+
+Replace the current oversized isometric architecture with a precise, readable flat diagram.
+
+Conceptual flow:
+
+```text
+AI Coding Agent → HAVOC MCP → Repository
+       ↑                         |
+       └──── Verification Evidence
+```
+
+Verify the actual integration architecture against the product repository.
+
+Ensure the diagram does not misleadingly imply that a repository directly returns evidence to an agent if HAVOC is actually responsible for that process.
+
+Visual treatment:
+
+- Cleanly aligned nodes
+- Glacier-blue HAVOC MCP node
+- Small Ghost brand mark
+- Neutral outbound connectors
+- Vermilion evidence-return signal
+- Clear directional arrows
+
+No oversized mascot.
+
+No unnecessary architectural platforms or complex circuit scenery.
+
+## MCP animation
+
+Create one independent, approximately 2.4-second signal sequence.
+
+Suggested sequence:
+
+1. A request travels from the AI coding agent toward HAVOC.
+2. The HAVOC node briefly emphasizes its active state.
+3. The request proceeds to the repository.
+4. The evidence-return path draws back toward the agent through the appropriate verified workflow.
+
+Use simple SVG path drawing, opacity and transform animations.
+
+The diagram must communicate the full workflow even before animation starts or when animation is disabled.
+
+Play once when the section enters view.
+
+A keyboard-accessible replay action may be provided if it genuinely improves the experience.
+
+Do not run a perpetual animation.
+
+---
+
+# 12. MCP → INSTALLATION: THE RESOLUTION TRANSITION
+
+The transition should be quiet and decisive.
+
+Use the stepped graphical language and a restrained vermilion accent to return from Ivory to Void Black.
+
+Reveal the installation heading and functional controls.
+
+Do not add another major spectacle.
+
+By this point, the user should be ready to install the product.
+
+The installation CTA must never be visually obstructed or delayed by animation.
+
+---
+
+# 13. SECTION 04 — GET HAVOC
+
+Primary reference:
+
+`Get HAVOC: Download and Install.png`
+
+## Composition
+
+Create a compact two-column desktop layout.
+
+Left:
+
+**Get HAVOC.**
+
+Supporting copy:
+
+**Get started with your verification workflow.**
+
+Right:
+
+- Platform selection, when applicable
+- Verified download action
+- Installation guidance
+- Release notes
+- Relevant prerequisites
+- Clear release availability state
+
+On mobile, stack the content and controls in a natural reading order.
+
+## Distribution functionality
+
+Audit and expand `src/config/product.ts` as necessary.
+
+Maintain a centralized source of truth for:
+
+- Product repository URL
+- Website repository URL
+- Documentation URL
+- Release state
+- Release version
+- Installer availability
+- Supported platforms
+- Supported architectures
+- Verified release assets
+- Installation commands, if applicable
+- License, if verified
+
+The audited website snapshot currently has no verified distribution assets configured.
+
+Do not fabricate a downloadable release.
+
+If the actual HAVOC product repository or release information is available, verify it directly before integrating it into the website.
+
+Handle meaningful states:
+
+- Available release
+- Pre-release without installer
+- Unsupported platform
+- Missing release metadata
+- Download unavailable
+
+An unavailable installer must be communicated clearly.
+
+Do not present nonfunctional controls as if downloads are currently available.
+
+Where installation commands exist, provide accessible copy-to-clipboard behavior and clear success or failure feedback.
+
+The website's central purpose is to help people install HAVOC. Prioritize a truthful, usable distribution flow over decoration.
+
+## Remove
+
+Completely remove the current mountain landscape, oversized typography composition, terrain parallax and unnecessary full-screen installation scene.
+
+---
+
+# 14. FOOTER
+
+Use the approved compact footer composition.
+
+Include:
+
+- HAVOC wordmark
+- Small Ghost mascot
+- Product navigation
+- MCP navigation
+- Verified documentation and repository links
+
+Preserve a tasteful expression of the brand personality.
+
+Optional mascot interaction:
+
+- The Ghost winks.
+- On deliberate activation, it briefly ducks behind the wordmark and peeks back out.
+
+Use a small, locally controlled animation.
+
+No giant footer wordmark occupying another full viewport.
+
+No invisible interactive overlay.
+
+Ensure any interactive mascot has an appropriate accessible label and keyboard behavior.
+
+---
+
+# 15. REMOVE THE OLD CLUTTER
+
+This is a mandatory refactor requirement.
+
+Audit and remove obsolete implementations, including the following where no longer required:
+
+- Canvas Pixel Breach introduction
+- `PixelBreach.tsx` and associated CSS
+- `PhantomWorld.tsx` and associated CSS
+- `PhantomMotion.tsx`
+- Global Ghost journey layer
+- Ghost route measurements
+- Global scene registry
+- Continuous cross-section morphing
+- Old scene synchronization
+- Lenis smooth-scroll integration
+- Scroll-dependent world rendering
+- Old mountain landscape SVGs
+- Terrain contour assets
+- Obsolete isometric MCP artwork
+- Standalone oversized Problem scene
+- Redundant product mockups
+- Unused motion-specific CSS variables and keyframes
+- Dead components and imports
+- Unused runtime dependencies
+
+Inspect references before deleting files.
+
+Retain reusable mascot SVG artwork, established fonts, legitimate design tokens, functional interactions, product metadata and useful testing infrastructure.
+
+Do not delete unrelated source files, supplied reference images or valuable historical documentation.
+
+Archive or clearly mark superseded design documentation as historical where appropriate.
+
+Update the lockfile through the package manager when removing unused dependencies.
+
+---
+
+# 16. NEW MOTION ARCHITECTURE
+
+The new animation architecture must be substantially simpler than the old one.
+
+## Approved approach
+
+Use:
+
+- Native browser scrolling
+- GSAP for carefully scoped choreography
+- ScrollTrigger for local section entrances when needed
+- CSS transitions for simple interactive states
+- SVG for the signature geometric artwork and evidence diagram
+- IntersectionObserver where a lightweight visibility trigger is sufficient
+
+Do not use multiple tools to accomplish the same animation unnecessarily.
+
+## Requirements
+
+- Each section owns its own animation lifecycle.
+- No global scroll controller.
+- No shared global timeline connecting all sections.
+- No continuous position measurement across the entire document.
+- No recurring layout reads during scrolling.
+- No perpetual requestAnimationFrame loop when idle.
+- No animation-driven changes to document height.
+- No excessive DOM mutations.
+- No permanent `will-change` on large numbers of elements.
+- No unnecessary compositing layers.
+
+Prefer `transform` and `opacity` for motion.
+
+Use SVG stroke animation only for small purposeful diagrams and section accents.
+
+Use clipping masks selectively for local decorative artwork and typography.
+
+Clean up timelines, ScrollTriggers, observers and event listeners correctly when components unmount.
+
+Support React StrictMode without duplicate animation execution or accumulating listeners.
+
+The static website must remain complete and usable even if animation initialization fails.
+
+## Timing system
+
+Use these as initial targets:
+
+| Animation | Duration |
+|---|---:|
+| Hero choreography | About 1,100 ms |
+| Section handoffs | 400–600 ms |
+| Local content reveal | 350–450 ms |
+| Workspace tab transition | 180–220 ms |
+| MCP evidence sequence | About 2,400 ms |
+| Button feedback | 120–180 ms |
+| Ghost interactions | 350–500 ms |
+
+Use consistent easing with smooth acceleration and natural deceleration.
+
+Avoid unnecessary bounce, exaggerated springs and excessive delays.
+
+Tune the final timing by observing actual browser behavior.
+
+## Reduced motion
+
+Provide a complete `prefers-reduced-motion` experience.
+
+All text, buttons, diagrams and product previews must remain visible.
+
+Do not merely remove animation while leaving elements in their initial hidden states.
+
+Disable unnecessary pointer tracking, large movement and decorative transitions for users who prefer reduced motion.
+
+---
+
+# 17. RESPONSIVE DESIGN
+
+Implement genuinely responsive compositions rather than scaling desktop designs downward.
+
+Test at minimum:
+
+- 320 px
+- 375 px
+- 390 px
+- 768 px
+- 1024 px
+- 1440 px
+- 1920 px
+
+Also inspect a short landscape-mobile viewport.
+
+## Hero
+
+- Headline remains prominent.
+- CTA remains easy to reach.
+- Ghost geometry recomposes without obscuring text.
+- Avoid unnecessary viewport-height constraints.
+
+## Workspace
+
+- Product showcase remains readable.
+- Provide an appropriate responsive presentation for complex technical panels.
+- Avoid shrinking desktop screenshots until their content is illegible.
+- Preserve meaningful supporting text.
+
+## MCP
+
+- Diagram may recompose vertically on narrow screens.
+- Connection direction remains understandable.
+- Labels remain readable.
+
+## Installation
+
+- Platform selection and download actions remain easy to operate.
+- Prefer comfortably sized controls and touch targets.
+- Release status and prerequisites remain visible.
+
+Prevent:
+
+- Horizontal overflow
+- Clipped headline glyphs
+- Overlapping text
+- Inaccessible controls
+- Off-screen navigation
+- Unexpected layout shifts
+
+---
+
+# 18. VISUAL VERIFICATION
+
+Visual verification is mandatory.
+
+Do not declare the reconstruction finished based solely on successful compilation.
+
+Use an actual browser and compare the implementation against the approved section references.
+
+Capture screenshots for:
+
+```text
+hero-desktop.png
+hero-mobile.png
+
+workspace-desktop.png
+workspace-mobile.png
+
+mcp-desktop.png
+mcp-mobile.png
+
+download-desktop.png
+download-mobile.png
+
+homepage-desktop-full.png
+homepage-mobile-full.png
+```
+
+Also capture or record:
+
+- Hero entrance
+- Hero-to-workspace transition
+- Workspace-to-MCP transition
+- MCP evidence sequence
+- MCP-to-installation transition
+- Ghost interactions
+- Mobile navigation
+- Reduced-motion experience
+
+Review each screenshot for:
+
+- Composition
+- Typography
+- Alignment
+- Palette accuracy
+- Mascot consistency
+- Content density
+- Readability
+- Button hierarchy
+- Responsive behavior
+- Unintended overlap
+- Clipping
+- Empty space
+
+Use the supplied images as visual direction rather than claiming exact pixel fidelity to generated mockups.
+
+Fix discrepancies before completion.
+
+---
+
+# 19. PERFORMANCE AND ACCESSIBILITY
+
+Preserve and improve the existing testing infrastructure.
+
+Update obsolete tests that explicitly require removed Phantom animations, Canvas introductions or the old section hierarchy.
+
+Replace them with meaningful V2 regression tests.
+
+Do not weaken or delete valuable accessibility and functionality checks merely to obtain passing tests.
+
+## Required verification
+
+- Navigation and anchor behavior
+- Mobile menu
+- Keyboard navigation
+- Visible focus states
+- Workspace interactions
+- Release-availability states
+- Valid download destinations
+- Reduced motion
+- Responsive overflow
+- Animation cleanup
+- No serious or critical axe accessibility violations
+- No unexpected browser console errors
+
+Run the complete verification suite:
+
+```bash
+npm run lint
+npm run typecheck
+npm test
+npm run build
+npm run test:e2e
+```
+
+## Performance targets
+
+Aim for:
+
+- Mobile Lighthouse performance of 90+
+- Accessibility of at least 95, with a goal of 100
+- LCP below 2.5 seconds
+- CLS below 0.1
+- Total blocking time below 200 ms where feasible
+- Substantially lower animation-related main-thread overhead than the previous implementation
+
+Run repeatable representative benchmarks and report the measured results.
+
+Do not claim these targets were achieved without measurements.
+
+If tooling, dependencies or browser access prevent a check, document the limitation explicitly.
+
+---
+
+# 20. REQUIRED GIT COMMIT SEQUENCE
+
+Maintain clean, scoped commits.
+
+Do not dump the entire reconstruction into a single generic commit.
+
+Each commit should represent one coherent engineering change and leave the repository in a buildable state wherever practical.
+
+Use the following sequence as the implementation roadmap.
+
+## Commit 01
+
+```text
+refactor(web): remove phantom motion engine and restore native scrolling
+```
+
+Scope:
+
+- Remove the global motion controller.
+- Remove Canvas introduction.
+- Remove continuous Ghost travel.
+- Remove Lenis.
+- Preserve working static page content.
+- Remove obsolete motion requirements from affected tests.
+
+## Commit 02
+
+```text
+feat(web): establish vermilion design system and responsive navigation
+```
+
+Scope:
+
+- Introduce the approved four-color palette.
+- Consolidate visual tokens.
+- Establish typography and spacing.
+- Build shared controls.
+- Reconstruct persistent navigation.
+
+## Commit 03
+
+```text
+feat(web): build brand-led glacier breach hero
+```
+
+Scope:
+
+- Implement approved hero composition.
+- Reuse original mascot artwork.
+- Build stepped geometry and vermilion fracture.
+- Remove product mockups from the hero.
+- Implement responsive layout and CTA hierarchy.
+
+## Commit 04
+
+```text
+feat(web): unify manifesto and verification workspace
+```
+
+Scope:
+
+- Merge the standalone Problem section.
+- Rebuild the product showcase.
+- Integrate authentic product visuals where available.
+- Preserve or improve the accessible illustrative demo.
+- Simplify capability presentation.
+
+## Commit 05
+
+```text
+feat(web): simplify mcp integration into evidence workflow
+```
+
+Scope:
+
+- Rebuild the MCP section.
+- Introduce the ivory composition.
+- Implement the flat evidence diagram.
+- Verify integration messaging.
+
+## Commit 06
+
+```text
+feat(web): rebuild installation experience and compact footer
+```
+
+Scope:
+
+- Remove terrain and landscape clutter.
+- Expand distribution metadata and states.
+- Implement functional installation controls.
+- Add verified links.
+- Rebuild the footer.
+
+## Commit 07
+
+```text
+feat(motion): choreograph breach transitions and local interactions
+```
+
+Scope:
+
+- Hero entrance
+- Stepped section handoffs
+- Workspace finding reveal
+- MCP signal animation
+- Button interactions
+- Ghost micro-interactions
+- Reduced-motion handling
+
+Keep the animation architecture local and maintainable.
+
+## Commit 08
+
+```text
+test(web): cover v2 navigation distribution and responsive accessibility
+```
+
+Scope:
+
+- Update regression tests.
+- Add meaningful new coverage.
+- Verify accessibility and mobile behavior.
+- Resolve implementation defects found during testing.
+
+## Commit 09
+
+```text
+docs(web): document v2 architecture and verification results
+```
+
+Scope:
+
+- Document the new design system.
+- Document animation ownership.
+- Explain release metadata maintenance.
+- Record verification results and outstanding limitations.
+- Mark superseded reconstruction documentation appropriately.
+
+Adjust commit boundaries if actual implementation dependencies require it, but maintain the same logical separation of concerns.
+
+Before each commit:
+
+1. Inspect the diff.
+2. Run relevant checks.
+3. Stage only files belonging to that scope.
+4. Inspect the staged diff.
+5. Create the scoped commit.
+
+Do not include unrelated user modifications in implementation commits.
+
+Do not commit generated browser reports, videos, temporary files, dependency directories or unnecessary large artifacts.
+
+---
+
+# 21. FINAL ACCEPTANCE CRITERIA
+
+The reconstruction is complete only when:
+
+- The four approved section compositions are implemented.
+- The chosen brand palette is consistently applied.
+- Hero and workspace no longer duplicate product UI.
+- The application is significantly less cluttered.
+- The standalone giant Problem scene is removed.
+- Old global motion architecture is removed.
+- All four sections feel visually connected.
+- Scrolling is native, responsive and smooth.
+- Product information is truthful.
+- Installation controls reflect actual release availability.
+- The site works across mobile, tablet and desktop.
+- Reduced-motion users receive a complete experience.
+- Relevant tests and builds pass, or blockers are explicitly documented.
+- Actual browser screenshots have been captured and reviewed.
+- All implementation changes are committed in meaningful local commits.
+- No changes have been pushed or deployed.
+
+---
+
+# 22. FINAL REPORT
+
+At the end of implementation, provide:
+
+1. A concise summary of what was rebuilt.
+2. A list of obsolete systems removed.
+3. A list of changed components and architectural decisions.
+4. A summary of animation behavior.
+5. Screenshots and their locations.
+6. Actual build, lint, typecheck and test results.
+7. Actual performance and accessibility measurements.
+8. Remaining product-distribution or documentation requirements.
+9. Git commit hashes and commit messages.
+10. Final Git working-tree status.
+
+Identify any deviations from the supplied designs, assumptions made, unresolved issues or verification limitations.
+
+Do not declare unfinished or unverified work complete.
+
+The objective is not to make HAVOC louder.
+
+The objective is to make HAVOC sharper, more distinctive, more credible and substantially easier to install.
+
+Preserve the personality. Remove the clutter. Execute with precision.
+
+Begin the repository audit now, then implement the reconstruction phase by phase.

@@ -1,5 +1,9 @@
 .ghost {
   display: block;
-  fill: var(--ghost-porcelain);
   overflow: visible;
+  flex-shrink: 0;
+}
+
+.ghost__sparks {
+  transform-origin: 58px 26px;
 }

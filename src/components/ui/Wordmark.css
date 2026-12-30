@@ -1,22 +1,25 @@
 .wordmark {
   display: inline-flex;
   align-items: center;
-  gap: 0.12em;
-  color: var(--text-primary);
-  font-family: 'Fraunces', Georgia, serif;
-  font-size: clamp(2.5rem, 8vw, 7rem);
-  font-weight: 900;
-  letter-spacing: -0.072em;
-  line-height: 0.9;
+  gap: 0.24em;
+  color: var(--havoc-ivory);
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.wordmark--nav {
+  font-size: clamp(1.3rem, 2vw, 1.55rem);
+}
+
+.wordmark--footer {
+  font-size: clamp(1.45rem, 2.2vw, 1.75rem);
 }
 
 .wordmark__ghost {
-  width: 0.34em;
-  height: 0.34em;
-  align-self: flex-start;
-  transform: translateY(-0.16em);
-}
-
-.wordmark--compact {
-  font-size: clamp(1.75rem, 4vw, 3.25rem);
+  width: 1.45em;
+  height: 1.24em;
+  transform: translateY(-0.08em);
 }

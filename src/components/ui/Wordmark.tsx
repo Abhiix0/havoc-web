@@ -2,14 +2,15 @@ import { Ghost } from './Ghost'
 import './Wordmark.css'
 
 type WordmarkProps = {
-  compact?: boolean
+  size?: 'nav' | 'footer'
+  wink?: boolean
 }
 
-export function Wordmark({ compact = false }: WordmarkProps) {
+export function Wordmark({ size = 'nav', wink = false }: WordmarkProps) {
   return (
-    <div className={`wordmark${compact ? ' wordmark--compact' : ''}`}>
-      <span>HAVOC</span>
-      <Ghost variant="icon" className="wordmark__ghost" />
-    </div>
+    <span className={`wordmark wordmark--${size}`}>
+      <span className="wordmark__text">HAVOC</span>
+      <Ghost variant={wink ? 'wink' : 'mark'} className="wordmark__ghost" />
+    </span>
   )
 }

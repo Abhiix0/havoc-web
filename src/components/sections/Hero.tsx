@@ -38,6 +38,7 @@ export function Hero() {
     const controller = createHeroGhostController({
       container: media,
       artwork,
+      tile,
       body,
       eyes,
       eyelids,
@@ -443,7 +444,7 @@ export function Hero() {
               </g>
             </svg>
 
-            {/* Scoped interactive button strictly covering the Ghost silhouette */}
+            {/* Scoped interactive button covering the Ghost + movable tile */}
             <button
               type="button"
               className="hero__ghost-hit"
@@ -452,6 +453,13 @@ export function Hero() {
               onMouseLeave={() => controllerRef.current?.setHovered(false)}
               onFocus={() => controllerRef.current?.setHovered(true)}
               onBlur={() => controllerRef.current?.setHovered(false)}
+              onClick={() => controllerRef.current?.triggerPeek()}
+            />
+            <div
+              className="hero__tile-hit"
+              aria-hidden="true"
+              onMouseEnter={() => controllerRef.current?.setTileHovered(true)}
+              onMouseLeave={() => controllerRef.current?.setTileHovered(false)}
               onClick={() => controllerRef.current?.triggerPeek()}
             />
           </div>

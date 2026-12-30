@@ -3,6 +3,7 @@ import gsap from 'gsap'
 export type GhostControllerOptions = {
   container: HTMLElement
   artwork: SVGSVGElement
+  tile: SVGGElement
   body: SVGGElement
   eyes: SVGGElement
   eyelids: SVGGElement
@@ -14,13 +15,20 @@ export type GhostControllerOptions = {
 export type GhostController = {
   playBlink: () => gsap.core.Timeline | null
   setHovered: (hovered: boolean) => void
+  setTileHovered: (hovered: boolean) => void
   triggerPeek: () => void
   destroy: () => void
 }
 
+const TILE_OPEN = { x: 126, y: 18, rotation: 5 }
+const TILE_HOVER = { x: 138, y: 24, rotation: 6.8 }
+const TILE_CLOSED = { x: 0, y: 0, rotation: 0 }
+const TILE_ORIGIN = '440 330'
+
 export function createHeroGhostController({
   container,
   artwork,
+  tile,
   body,
   eyes,
   eyelids,
@@ -40,11 +48,14 @@ export function createHeroGhostController({
   let targetY = 0
   let rafId: number | null = null
   let isHovered = false
+  let isTileHovered = false
   let isPeeking = false
+  let inViewport = true
   let destroyed = false
   let blinkTimer: number | null = null
   let activePeek: gsap.core.Timeline | null = null
   let activeBlink: gsap.core.Timeline | null = null
+  let viewportObserver: IntersectionObserver | null = null
 
   const MAX_DX = 4.6
   const MAX_DY = 3.4
@@ -84,7 +95,7 @@ export function createHeroGhostController({
   }
 
   function ensureRaf() {
-    if (rafId === null && !reducedMotion && !destroyed) {
+    if (rafId === null && !reducedMotion && !destroyed && inViewport) {
       rafId = window.requestAnimationFrame(stepEyes)
     }
   }
@@ -94,12 +105,12 @@ export function createHeroGhostController({
   }
 
   function handlePointerEnter() {
-    if (!isFinePointer || reducedMotion) return
+    if (!isFinePointer || reducedMotion || !inViewport) return
     updateRect()
   }
 
   function handlePointerMove(event: PointerEvent) {
-    if (!isFinePointer || reducedMotion || isPeeking) return
+    if (!isFinePointer || reducedMotion || isPeeking || !inViewport) return
     if (!cachedRect) updateRect()
     if (!cachedRect || cachedRect.width === 0 || cachedRect.height === 0) return
 
@@ -116,6 +127,7 @@ export function createHeroGhostController({
     targetY = 0
     ensureRaf()
     setHovered(false)
+    setTileHovered(false)
   }
 
   function handleResize() {
@@ -123,7 +135,7 @@ export function createHeroGhostController({
   }
 
   function playBlink(): gsap.core.Timeline | null {
-    if (reducedMotion || destroyed || isPeeking) return null
+    if (reducedMotion || destroyed || isPeeking || !inViewport) return null
     activeBlink?.kill()
     const tl = gsap.timeline({
       onComplete: () => {
@@ -148,9 +160,9 @@ export function createHeroGhostController({
   function scheduleBlink() {
     if (reducedMotion || destroyed) return
     if (blinkTimer !== null) window.clearTimeout(blinkTimer)
-    const delay = 4200 + Math.random() * 2400
+    const delay = 4400 + Math.random() * 2400
     blinkTimer = window.setTimeout(() => {
-      if (destroyed || document.hidden) {
+      if (destroyed || document.hidden || !inViewport) {
         scheduleBlink()
         return
       }
@@ -182,10 +194,47 @@ export function createHeroGhostController({
     })
   }
 
+  function setTileHovered(hovered: boolean) {
+    if (reducedMotion || destroyed || isPeeking || isTileHovered === hovered) return
+    isTileHovered = hovered
+
+    const target = hovered ? TILE_HOVER : TILE_OPEN
+    gsap.to(tile, {
+      x: target.x,
+      y: target.y,
+      rotation: target.rotation,
+      svgOrigin: TILE_ORIGIN,
+      duration: hovered ? 0.26 : 0.34,
+      ease: 'power3.out',
+      overwrite: 'auto',
+    })
+
+    // Ghost reacts subtly when visitor disturbs the loose tile
+    if (!isHovered) {
+      gsap.to(body, {
+        x: hovered ? 4 : 0,
+        y: hovered ? -3 : 0,
+        rotation: hovered ? 1.4 : 0,
+        transformOrigin: '50% 85%',
+        duration: hovered ? 0.26 : 0.32,
+        ease: 'power3.out',
+        overwrite: 'auto',
+      })
+      gsap.to(rays, {
+        scale: hovered ? 1.08 : 1,
+        transformOrigin: 'bottom right',
+        duration: 0.24,
+        ease: 'power2.out',
+        overwrite: 'auto',
+      })
+    }
+  }
+
   function triggerPeek() {
     if (reducedMotion || destroyed || isPeeking) return
     isPeeking = true
     isHovered = false
+    isTileHovered = false
     activePeek?.kill()
 
     // Reset eyes cleanly during peek
@@ -200,45 +249,105 @@ export function createHeroGhostController({
       },
     })
 
-    // Hand tightens slightly on the rim while body ducks down into the breach
-    tl.to(rays, {
-      scale: 0.65,
-      opacity: 0,
-      duration: 0.14,
-      ease: 'power2.in',
-      transformOrigin: 'bottom right',
-    }, 0)
-    tl.to(body, {
-      x: 24,
-      y: 78,
-      rotation: 6,
-      duration: 0.2,
-      ease: 'power2.in',
-      transformOrigin: '50% 85%',
-    }, 0.02)
-    tl.to(hand, {
-      x: -2,
-      duration: 0.14,
-      ease: 'power2.out',
-      yoyo: true,
-      repeat: 1,
-    }, 0.08)
-    // Pop back out into resting pose with crisp blink
-    tl.to(body, {
-      x: 0,
-      y: 0,
-      rotation: 0,
-      duration: 0.34,
-      ease: 'power3.out',
-      transformOrigin: '50% 85%',
-    }, 0.28)
-    tl.to(rays, {
-      scale: 1,
-      opacity: 1,
-      duration: 0.22,
-      ease: 'power2.out',
-      transformOrigin: 'bottom right',
-    }, 0.44)
+    // 1. Expression marks retract & Ghost withdraws behind the surface
+    tl.to(
+      rays,
+      {
+        scale: 0.5,
+        opacity: 0,
+        duration: 0.14,
+        ease: 'power2.in',
+        transformOrigin: 'bottom right',
+      },
+      0,
+    )
+    tl.to(
+      body,
+      {
+        x: 18,
+        y: 86,
+        rotation: 5,
+        opacity: 0,
+        duration: 0.22,
+        ease: 'power2.in',
+        transformOrigin: '50% 85%',
+      },
+      0.02,
+    )
+
+    // 2. Tile slides back to closed position & hand tucks in
+    tl.to(
+      hand,
+      {
+        opacity: 0,
+        x: -8,
+        duration: 0.16,
+        ease: 'power2.in',
+      },
+      0.12,
+    )
+    tl.to(
+      tile,
+      {
+        x: TILE_CLOSED.x,
+        y: TILE_CLOSED.y,
+        rotation: TILE_CLOSED.rotation,
+        svgOrigin: TILE_ORIGIN,
+        duration: 0.26,
+        ease: 'power3.inOut',
+      },
+      0.12,
+    )
+
+    // 3. Structure briefly appears intact (~90ms), then 4. Tile is pushed open again
+    tl.to(
+      hand,
+      {
+        opacity: 1,
+        x: 0,
+        duration: 0.18,
+        ease: 'power2.out',
+      },
+      0.46,
+    )
+    tl.to(
+      tile,
+      {
+        x: TILE_OPEN.x,
+        y: TILE_OPEN.y,
+        rotation: TILE_OPEN.rotation,
+        svgOrigin: TILE_ORIGIN,
+        duration: 0.32,
+        ease: 'power3.out',
+      },
+      0.48,
+    )
+
+    // 5. Ghost peeks out & 6. Expression marks reappear
+    tl.to(
+      body,
+      {
+        x: 0,
+        y: 0,
+        rotation: 0,
+        opacity: 1,
+        duration: 0.34,
+        ease: 'power3.out',
+        transformOrigin: '50% 85%',
+      },
+      0.54,
+    )
+    tl.to(
+      rays,
+      {
+        scale: 1,
+        opacity: 1,
+        duration: 0.22,
+        ease: 'power2.out',
+        transformOrigin: 'bottom right',
+      },
+      0.7,
+    )
 
     activePeek = tl
   }
@@ -247,13 +356,32 @@ export function createHeroGhostController({
     if (document.hidden && blinkTimer !== null) {
       window.clearTimeout(blinkTimer)
       blinkTimer = null
-    } else if (!document.hidden && !reducedMotion && !destroyed) {
+    } else if (!document.hidden && !reducedMotion && !destroyed && inViewport) {
       scheduleBlink()
     }
   }
 
   // Initialize eyelids closed state (hidden)
   gsap.set(eyelids, { scaleY: 0, transformOrigin: 'center center' })
+
+  if (typeof IntersectionObserver !== 'undefined') {
+    viewportObserver = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0]
+        if (!entry) return
+        inViewport = entry.isIntersecting
+        if (!inViewport) {
+          stopRaf()
+          targetX = 0
+          targetY = 0
+          setHovered(false)
+          setTileHovered(false)
+        }
+      },
+      { threshold: 0.05 },
+    )
+    viewportObserver.observe(container)
+  }
 
   if (!reducedMotion && isFinePointer) {
     container.addEventListener('pointerenter', handlePointerEnter)
@@ -270,6 +398,7 @@ export function createHeroGhostController({
   return {
     playBlink,
     setHovered,
+    setTileHovered,
     triggerPeek,
     destroy() {
       destroyed = true
@@ -278,6 +407,8 @@ export function createHeroGhostController({
         window.clearTimeout(blinkTimer)
         blinkTimer = null
       }
+      viewportObserver?.disconnect()
+      viewportObserver = null
       activePeek?.kill()
       activeBlink?.kill()
       container.removeEventListener('pointerenter', handlePointerEnter)

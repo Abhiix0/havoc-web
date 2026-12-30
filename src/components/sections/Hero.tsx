@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { usePrefersReducedMotion } from '../motion/useReducedMotion'
@@ -25,7 +25,7 @@ export function Hero() {
   const controllerRef = useRef<GhostController | null>(null)
   const reducedMotion = usePrefersReducedMotion()
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const section = sectionRef.current
     const media = mediaRef.current
     const artwork = artworkRef.current

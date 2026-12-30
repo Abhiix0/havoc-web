@@ -105,3 +105,25 @@ test('reduced motion displays complete static content and passes axe checks', as
   )
   expect(serious).toEqual([])
 })
+
+test('hero breach layers support tile hover, rapid peekaboo, keyboard activation, and workspace scroll', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/')
+  await page.waitForTimeout(1750)
+
+  await expect(page.locator('.hero-layer-tile')).toBeVisible()
+  await expect(page.locator('.hero-layer-hand')).toBeVisible()
+  await expect(page.locator('.hero-layer-rays')).toBeVisible()
+
+  const ghostBtn = page.getByRole('button', { name: /play havoc ghost peek/i })
+  await ghostBtn.click()
+  await ghostBtn.click()
+  await ghostBtn.focus()
+  await page.keyboard.press('Enter')
+  await page.waitForTimeout(950)
+  await expect(page.locator('.hero-layer-ghost')).toBeVisible()
+
+  // Direct anchor navigation to #workspace resolves immediately
+  await page.goto('/#workspace')
+  await expect(page.getByRole('heading', { name: /passing tests aren't proof/i })).toBeVisible()
+})

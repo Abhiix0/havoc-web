@@ -67,7 +67,14 @@ describe('HAVOC V2 homepage', () => {
 
     const ghostBtn = screen.getByRole('button', { name: /play havoc ghost peek/i })
     await user.click(ghostBtn)
+    await user.click(ghostBtn)
     expect(ghostBtn).toBeEnabled()
+
+    expect(document.querySelector('.hero-layer-tile')).toBeInTheDocument()
+    expect(document.querySelector('.hero-layer-hand')).toBeInTheDocument()
+    expect(document.querySelector('.hero-layer-breach')).toBeInTheDocument()
+    expect(document.querySelector('.hero-layer-fracture')).toBeInTheDocument()
+    expect(document.querySelector('.hero-layer-rays')).toBeInTheDocument()
 
     const toggle = screen.getByRole('button', { name: 'Navigation menu' })
     await user.click(toggle)
